@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from soldtwice.checks import run_checks, verdict
-from soldtwice.loader import load
+from plottwist.checks import run_checks, verdict
+from plottwist.loader import load
 
 ROOT = Path(__file__).resolve().parents[1] / "packets"
 

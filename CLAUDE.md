@@ -1,10 +1,10 @@
-# SoldTwice: notes for Claude Code
+# Plot Twist: notes for Claude Code
 
 ## What this is
 Entry for the **Relate by Neo4j Hackathon** (Devpost). Deadline: Fri Dec 11, 2026,
 6:00 PM PST = **Sat Dec 12, 7:30 AM IST**. Aim to submit by Thu Dec 11, 9 PM IST.
 
-**Pitch:** Before you pay for land, SoldTwice checks the seller's paperwork
+**Pitch:** Before you pay for land, Plot Twist checks the seller's paperwork
 link by link and shows exactly which document breaks the chain.
 
 It loads a packet of property documents into a single Relate graph file
@@ -28,18 +28,18 @@ problem is shown as a short chain of steps plus the source pages it came from.
 ```
 pip install -e ".[dev]"
 pytest -q
-soldtwice check packets/hosakere      # verdict STOP, 4 findings
-soldtwice check packets/clean         # NO PROBLEMS FOUND
+plottwist check packets/hosakere      # verdict STOP, 4 findings
+plottwist check packets/clean         # NO PROBLEMS FOUND
 ```
 
 ## Layout
-- `soldtwice/schema.py`: packet shape (pydantic) + reference checks
-- `soldtwice/loader.py`: facts.json -> packet.rl (MERGE-free, rebuilds the file)
-- `soldtwice/rules/*.cypher`: one check per file; each returns
+- `plottwist/schema.py`: packet shape (pydantic) + reference checks
+- `plottwist/loader.py`: facts.json -> packet.rl (MERGE-free, rebuilds the file)
+- `plottwist/rules/*.cypher`: one check per file; each returns
   `rule, severity, summary, steps, pages, question`
-- `soldtwice/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
+- `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
   search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` into the file
-- `soldtwice/cli.py`: `soldtwice load | check`
+- `plottwist/cli.py`: `plottwist load | check`
 - `packets/<name>/facts.json` + `pages/*.md`
 - `tests/test_packets.py`
 

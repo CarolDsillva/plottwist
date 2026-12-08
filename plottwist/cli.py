@@ -30,7 +30,7 @@ def _print(flags, result, packet_name):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="soldtwice")
+    ap = argparse.ArgumentParser(prog="plottwist")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("load", help="build packet.rl from a packet folder")
     a.add_argument("packet")

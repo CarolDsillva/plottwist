@@ -29,7 +29,7 @@ less. India is the first rule pack.
   TitleTracerPro, Enverus Runsheet Assistant, DataTrace TitleIQ.
 - In this contest: Every Heir (heir shares of inherited land, Georgia, US).
 
-**What's different about SoldTwice:** it's for the **buyer**, works **offline**
+**What's different about Plot Twist:** it's for the **buyer**, works **offline**
 on the buyer's own packet, the whole case is **one file** you can hand to a
 lawyer, and every flag is a **reproducible check with page citations**, with no
 AI deciding anything.

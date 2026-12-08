@@ -1,5 +1,5 @@
 [project]
-name = "soldtwice"
+name = "plottwist"
 version = "0.1.0"
 description = "Before you pay for land, check the seller's paperwork link by link."
 requires-python = ">=3.10"
@@ -13,14 +13,14 @@ dependencies = [
 dev = ["pytest>=8"]
 
 [project.scripts]
-soldtwice = "soldtwice.cli:main"
+plottwist = "plottwist.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["soldtwice*"]
+include = ["plottwist*"]
 
 [tool.setuptools.package-data]
-soldtwice = ["rules/*.cypher"]
+plottwist = ["rules/*.cypher"]

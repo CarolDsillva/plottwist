@@ -1,4 +1,4 @@
-# SoldTwice: build plan
+# Plot Twist: build plan
 
 ## Goal
 Load a packet of deeds and get a verdict where every problem is shown as a chain
@@ -10,13 +10,13 @@ of documents ending at the page it came from.
 - [x] Two fictional packets: `hosakere` (4 planted problems), `clean` (none)
 - [x] Checks R0, R1, R2, R3, R5, R6, R7
 - [x] Verdict + results saved inside `packet.rl`
-- [x] CLI `soldtwice load | check [--json]`
+- [x] CLI `plottwist load | check [--json]`
 - [x] 3 passing tests
 
 ## To do, in order
 1. **R4 "more land sold than exists"** + a third packet `split-plot` that triggers
    R1, R2 and R4. One test per check (one packet that triggers it, one that doesn't).
-2. **HTML report** (`soldtwice report <packet> -o report.html`, Jinja2, works offline):
+2. **HTML report** (`plottwist report <packet> -o report.html`, Jinja2, works offline):
    - verdict banner; one card per finding with its steps drawn as a simple chain;
      the cited page text beside it; the question to ask the seller;
    - "Sample data is fictional. Not legal advice." footer.
@@ -27,7 +27,7 @@ of documents ending at the page it came from.
      verdict change live.
 4. **MCP**: `relate serve --mcp stdio --database packets/hosakere/packet.rl --read-only`.
    Add `mcp/claude_desktop_config.example.json` and 5 example questions. Test it.
-5. **Optional extraction** (`soldtwice extract <packet>`): reads `pages/*.md` with
+5. **Optional extraction** (`plottwist extract <packet>`): reads `pages/*.md` with
    an LLM (key from `.env`, `.env.example` committed), proposes `facts.json` with
    `"status":"proposed"`, and a person confirms it. Skip if short on time.
 6. **README** (judges grade this):
