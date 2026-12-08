@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot Twist report: Survey 47/2, Hosakere (fictional)</title>
+<style>
+:root { --ink:#1d1d1f; --muted:#5f6368; --line:#dadce0; --bg:#fafaf7;
+        --stop:#b3261e; --ask:#9a5b00; --inc:#4a4f57; --ok:#1e6b3a; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       color:var(--ink); background:var(--bg); }
+main { max-width:820px; margin:0 auto; padding:24px 20px 48px; }
+.banner { background:#fff3cd; border:1px solid #e6c65c; padding:10px 14px; border-radius:6px;
+          font-size:14px; }
+h1 { font-size:22px; margin:20px 0 4px; }
+.sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+.verdict { border-radius:8px; padding:18px 20px; color:#fff; margin-bottom:24px; }
+.verdict b { display:block; font-size:28px; letter-spacing:.02em; }
+.v-STOP { background:var(--stop); } .v-ASK { background:var(--ask); }
+.v-INCOMPLETE { background:var(--inc); } .v-NO { background:var(--ok); }
+.flag { background:#fff; border:1px solid var(--line); border-left-width:6px; border-radius:6px;
+        padding:14px 16px; margin:0 0 16px; }
+.s-high { border-left-color:var(--stop); } .s-medium { border-left-color:var(--ask); }
+.s-cant_check { border-left-color:var(--inc); }
+.tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:10px; color:#fff;
+       margin-right:6px; }
+.t-high { background:var(--stop); } .t-medium { background:var(--ask); }
+.t-cant_check { background:var(--inc); }
+.summary { font-weight:600; margin:8px 0; }
+ol.chain { list-style:none; padding:0; margin:10px 0; }
+ol.chain li { position:relative; padding:6px 10px 6px 30px; margin:0; }
+ol.chain li::before { content:""; position:absolute; left:10px; top:13px; width:9px; height:9px;
+                      border-radius:50%; background:var(--muted); }
+ol.chain li:not(:last-child)::after { content:""; position:absolute; left:14px; top:22px;
+                                      bottom:-8px; width:1px; background:var(--muted); }
+.ask { background:#f1f3f4; padding:8px 12px; border-radius:6px; margin-top:10px; }
+.pages a { margin-right:8px; }
+h2 { font-size:18px; margin:32px 0 12px; border-top:1px solid var(--line); padding-top:20px; }
+.page { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 14px;
+        margin:0 0 10px; }
+.page:target { outline:3px solid #f2b400; }
+.page pre { white-space:pre-wrap; font:14px/1.5 ui-monospace, Consolas, monospace; margin:8px 0 0; }
+.file { color:var(--muted); font-size:13px; }
+footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px solid var(--line);
+         padding-top:12px; }
+@media print { body { background:#fff; } .verdict, .tag { print-color-adjust:exact;
+               -webkit-print-color-adjust:exact; } .flag { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  
+
+  <h1>Survey 47/2, Hosakere (fictional)</h1>
+  <p class="sub">Plot Twist checks, version 0.1.0. Each problem below is a chain of steps
+    taken from the documents, with links to the pages it came from.</p>
+
+  <div class="verdict v-STOP">
+    <b>STOP</b>
+    Serious problems found. Do not pay until each one below is explained and fixed.
+  </div>
+
+  
+  <section class="flag s-high">
+    <span class="tag t-high">HIGH</span>
+    <span class="file">Check R3</span>
+    <p class="summary">Suresh sold this land on 2018-07-10 using a power of attorney from Lakshmamma, who had died on 2016-02-02. The power ended then, so this sale may be invalid.</p>
+    
+    <ol class="chain"><li>Lakshmamma gave a power of attorney to Suresh (2010-03-01)</li><li>Lakshmamma died (2016-02-02)</li><li>Suresh still used it to sell (2018-07-10)</li></ol>
+    
+    
+    <div class="pages">Source pages:
+      <a href="#p02">p02</a><a href="#p05">p05</a><a href="#p06">p06</a>
+    </div>
+    
+    <div class="ask"><b>Ask the seller:</b> Ask the seller for a sale deed signed by the owner while alive, or signed by all legal heirs.</div>
+  </section>
+  
+  <section class="flag s-high">
+    <span class="tag t-high">HIGH</span>
+    <span class="file">Check R6</span>
+    <p class="summary">&#39;Lakshmama&#39; and &#39;Lakshmamma&#39; may be the same person, and &#39;Sy No 47-2, Hosakeri&#39; and &#39;Survey No. 47/2, Hosakere&#39; may be the same land. If so, it was sold twice: to Venkatesh on 2014-11-20 and to Prakash on 2018-07-10.</p>
+    
+    <ol class="chain"><li>Lakshmama sold Sy No 47-2, Hosakeri to Venkatesh (2014-11-20)</li><li>Similar spelling: Lakshmamma / Survey No. 47/2, Hosakere</li><li>Lakshmamma side sold Survey No. 47/2, Hosakere to Prakash (2018-07-10)</li></ol>
+    
+    
+    <div class="pages">Source pages:
+      <a href="#p04">p04</a><a href="#p06">p06</a>
+    </div>
+    
+    <div class="ask"><b>Ask the seller:</b> Ask whether these are the same person and the same survey number, and who holds each sale deed.</div>
+  </section>
+  
+  <section class="flag s-high">
+    <span class="tag t-high">HIGH</span>
+    <span class="file">Check R7</span>
+    <p class="summary">Kavya is a legal heir of Lakshmamma (died 2016-02-02), but never signed away their share of Survey No. 47/2, Hosakere.</p>
+    
+    <ol class="chain"><li>Lakshmamma owned Survey No. 47/2, Hosakere</li><li>Lakshmamma died (2016-02-02)</li><li>Kavya became a legal heir</li><li>No document signed by Kavya</li></ol>
+    
+    
+    <div class="pages">Source pages:
+      <a href="#p05">p05</a><a href="#p07">p07</a>
+    </div>
+    
+    <div class="ask"><b>Ask the seller:</b> Ask for a release or sale deed signed by Kavya.</div>
+  </section>
+  
+  <section class="flag s-medium">
+    <span class="tag t-medium">MEDIUM</span>
+    <span class="file">Check R5</span>
+    <p class="summary">Survey No. 47/2, Hosakere was mortgaged to Hosakere Co-operative Bank (fictional) on 2012-09-15, and no document shows the loan was repaid before the sale on 2018-07-10.</p>
+    
+    <ol class="chain"><li>Mortgaged to Hosakere Co-operative Bank (fictional) (2012-09-15)</li><li>No discharge document</li><li>Sold (2018-07-10)</li></ol>
+    
+    
+    <div class="pages">Source pages:
+      <a href="#p03">p03</a><a href="#p06">p06</a>
+    </div>
+    
+    <div class="ask"><b>Ask the seller:</b> Ask for the bank&#39;s loan discharge letter.</div>
+  </section>
+  
+
+  <h2>Source pages</h2>
+  
+  <div class="page" id="p01">
+    <b>p01</b> <span class="file">pages/01-sale-deed-1994.md</span>
+    <pre># 01 Sale Deed 1994
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Ramaiah sells Survey No. 47/2, Hosakere, measuring 10,000 sq ft, to Lakshmamma.
+</pre>
+  </div>
+  
+  <div class="page" id="p02">
+    <b>p02</b> <span class="file">pages/02-gpa-2010.md</span>
+    <pre># 02 Gpa 2010
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Lakshmamma appoints Suresh as General Power of Attorney to sell Survey No. 47/2.
+</pre>
+  </div>
+  
+  <div class="page" id="p03">
+    <b>p03</b> <span class="file">pages/03-mortgage-2012.md</span>
+    <pre># 03 Mortgage 2012
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Lakshmamma mortgages Survey No. 47/2 to Hosakere Co-operative Bank (fictional).
+</pre>
+  </div>
+  
+  <div class="page" id="p04">
+    <b>p04</b> <span class="file">pages/04-sale-deed-2014.md</span>
+    <pre># 04 Sale Deed 2014
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Lakshmama sells Sy No 47-2, Hosakeri, measuring 10,000 sq ft, to Venkatesh.
+</pre>
+  </div>
+  
+  <div class="page" id="p05">
+    <b>p05</b> <span class="file">pages/05-death-certificate-2016.md</span>
+    <pre># 05 Death Certificate 2016
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Death of Lakshmamma recorded on 02-02-2016.
+</pre>
+  </div>
+  
+  <div class="page" id="p06">
+    <b>p06</b> <span class="file">pages/06-sale-deed-2018.md</span>
+    <pre># 06 Sale Deed 2018
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Suresh, as GPA holder for Lakshmamma, sells Survey No. 47/2 to Prakash.
+</pre>
+  </div>
+  
+  <div class="page" id="p07">
+    <b>p07</b> <span class="file">pages/07-family-tree.md</span>
+    <pre># 07 Family Tree
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Legal heirs of Lakshmamma: Kavya (daughter), Mohan (son).
+</pre>
+  </div>
+  
+  <div class="page" id="p08">
+    <b>p08</b> <span class="file">pages/08-release-deed-2019.md</span>
+    <pre># 08 Release Deed 2019
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Mohan releases all his rights in Survey No. 47/2 to Prakash.
+</pre>
+  </div>
+  
+  <div class="page" id="p09">
+    <b>p09</b> <span class="file">pages/09-sale-offer-2026.md</span>
+    <pre># 09 Sale Offer 2026
+
+&gt; FICTIONAL SAMPLE DOCUMENT for the Plot Twist demo. All people, places and numbers are made up.
+
+Prakash offers Survey No. 47/2 for sale.
+</pre>
+  </div>
+  
+
+  <footer>
+    This is not legal advice. Plot Twist only checks the papers it was given, using fixed rules
+    (no AI decides the verdict). A property lawyer should review any land purchase.
+  </footer>
+</main>
+</body>
+</html>

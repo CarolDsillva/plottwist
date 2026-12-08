@@ -6,12 +6,10 @@ import json
 import sys
 from pathlib import Path
 
-import relate
-
-from .checks import run_checks, save_run, verdict
+from . import report
+from .checks import SEVERITY_LABEL as LABEL
+from .checks import check
 from .loader import load
-
-LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
 
 
 def _print(flags, result, packet_name):
@@ -36,7 +34,10 @@ def main(argv=None):
     a.add_argument("packet")
     c = sub.add_parser("check", help="run all checks on a packet folder or .rl file")
     c.add_argument("target")
-    c.add_argument("--json", action="store_true")
+    c.add_argument("--json", action="store_true", help="print the result as JSON")
+    r = sub.add_parser("report", help="check a packet and save a one-file HTML report")
+    r.add_argument("target")
+    r.add_argument("-o", "--out", default="report.html", help="where to save it (default report.html)")
     args = ap.parse_args(argv)
 
     if args.cmd == "load":
@@ -44,19 +45,16 @@ def main(argv=None):
         print(f"Saved {Path(args.packet) / 'packet.rl'}")
         return 0
 
-    target = Path(args.target)
-    if target.is_dir():
-        db = load(target)
-    else:
-        db = relate.connect(str(target))
-    name = list(db.execute("MATCH (p:Packet) RETURN p.name AS n"))[0]["n"]
-    flags = run_checks(db)
-    result = verdict(flags)
-    save_run(db, flags, result)
+    result = check(args.target)
+    if args.cmd == "report":
+        out = report.write(result, args.out)
+        print(f"Verdict: {result['verdict']}. Report saved to {out}")
+        return 0
     if args.json:
-        print(json.dumps({"packet": name, "verdict": result, "flags": flags}, indent=2))
+        print(json.dumps({"packet": result["name"], "verdict": result["verdict"],
+                          "flags": result["flags"]}, indent=2))
     else:
-        _print(flags, result, name)
+        _print(result["flags"], result["verdict"], result["name"])
     return 0
 
 

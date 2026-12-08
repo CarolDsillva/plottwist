@@ -92,3 +92,46 @@ def test_r4_missing_area_is_cant_check_not_a_guess(tmp_path):
 def test_every_flag_cites_a_page(packet, tmp_path):
     flags, _ = _rules(packet, tmp_path)
     assert flags and all(f["pages"] for f in flags)
+
+
+# --- HTML report -------------------------------------------------------------
+
+def test_report_links_every_cited_page_and_carries_the_warnings(tmp_path):
+    import shutil
+
+    from plottwist.checks import check
+    from plottwist.report import render
+
+    shutil.copytree(ROOT / "hosakere", tmp_path / "hosakere")
+    result = check(tmp_path / "hosakere")
+    html = render(result)
+    assert "STOP" in html
+    assert "Fictional sample" in html
+    assert "not legal advice" in html
+    for f in result["flags"]:
+        for p in f["pages"]:
+            assert f'href="#{p}"' in html and f'id="{p}"' in html
+    for f in result["flags"]:
+        assert f"Check {f['rule']}" in html
+    assert "title is clear" not in html.lower()
+
+
+def test_clean_report_says_no_problems_found(tmp_path):
+    import shutil
+
+    from plottwist.checks import check
+    from plottwist.report import render
+
+    shutil.copytree(ROOT / "clean", tmp_path / "clean")
+    html = render(check(tmp_path / "clean"))
+    assert "NO PROBLEMS FOUND" in html and "not legal advice" in html
+
+
+def test_report_escapes_document_text(tmp_path):
+    from plottwist.report import render
+
+    result = {"name": "<script>x</script>", "fictional": True, "rules_version": "t",
+              "verdict": "NO PROBLEMS FOUND", "flags": [],
+              "pages": {"p1": {"id": "p1", "file": "a.md", "excerpt": "e", "text": "<b>hi</b>"}}}
+    html = render(result)
+    assert "<script>x</script>" not in html and "&lt;b&gt;hi&lt;/b&gt;" in html

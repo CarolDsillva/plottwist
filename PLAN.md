@@ -16,7 +16,7 @@ of documents ending at the page it came from.
 ## To do, in order
 1. [x] **R4 "more land sold than exists"** + a third packet `split-plot` that triggers
    R1, R2 and R4. One test per check (one packet that triggers it, one that doesn't).
-2. **HTML report** (`plottwist report <packet> -o report.html`, Jinja2, works offline):
+2. [x] **HTML report** (`plottwist report <packet> -o report.html`, Jinja2, works offline):
    - verdict banner; one card per finding with its steps drawn as a simple chain;
      the cited page text beside it; the question to ask the seller;
    - "Sample data is fictional. Not legal advice." footer.

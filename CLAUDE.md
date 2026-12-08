@@ -31,6 +31,7 @@ pytest -q
 plottwist check packets/hosakere      # verdict STOP, 4 findings
 plottwist check packets/clean         # NO PROBLEMS FOUND
 plottwist check packets/split-plot    # verdict STOP, 3 findings (R1, R2, R4)
+plottwist report packets/hosakere -o report.html   # one-file HTML report
 ```
 
 ## Layout
@@ -40,7 +41,9 @@ plottwist check packets/split-plot    # verdict STOP, 3 findings (R1, R2, R4)
   `rule, severity, summary, steps, pages, question`
 - `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
   search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` into the file
-- `plottwist/cli.py`: `plottwist load | check`
+- `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
+- `plottwist/cli.py`: `plottwist load | check | report`
+- `docs/samples/*-report.html`: reports for the three sample packets
 - `packets/<name>/facts.json` + `pages/*.md`
 - `tests/test_packets.py`
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot Twist report: {{ r.name }}</title>
+<style>
+{% include "report.css" %}
+</style>
+</head>
+<body>
+<main>
+  {% if r.fictional %}
+  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  {% endif %}
+
+  <h1>{{ r.name }}</h1>
+  <p class="sub">Plot Twist checks, version {{ r.rules_version }}. Each problem below is a chain of steps
+    taken from the documents, with links to the pages it came from.</p>
+
+  <div class="verdict v-{{ r.verdict.split(' ')[0] }}">
+    <b>{{ r.verdict }}</b>
+    {{ note }}
+  </div>
+
+  {% for f in r.flags %}
+  <section class="flag s-{{ f.severity }}">
+    <span class="tag t-{{ f.severity }}">{{ label.get(f.severity, f.severity) }}</span>
+    <span class="file">Check {{ f.rule }}</span>
+    <p class="summary">{{ f.summary }}</p>
+    {% if f.steps %}
+    <ol class="chain">{% for s in f.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    {% endif %}
+    {% if f.pages %}
+    <div class="pages">Source pages:
+      {% for p in f.pages %}<a href="#{{ p }}">{{ p }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if f.question %}<div class="ask"><b>Ask the seller:</b> {{ f.question }}</div>{% endif %}
+  </section>
+  {% endfor %}
+
+  <h2>Source pages</h2>
+  {% for p in r.pages.values() %}
+  <div class="page" id="{{ p.id }}">
+    <b>{{ p.id }}</b> <span class="file">{{ p.file }}</span>
+    {% if p.text %}<pre>{{ p.text }}</pre>{% else %}<pre>{{ p.excerpt }}</pre>{% endif %}
+  </div>
+  {% endfor %}
+
+  <footer>
+    This is not legal advice. Plot Twist only checks the papers it was given, using fixed rules
+    (no AI decides the verdict). A property lawyer should review any land purchase.
+  </footer>
+</main>
+</body>
+</html>
