@@ -3,6 +3,8 @@
 **Before you pay for land, Plot Twist checks the seller's paperwork link by link and
 shows exactly which document breaks the chain.**
 
+**Live demo:** https://caroldsillva.github.io/plottwist/web/ (runs in your browser, nothing uploaded)
+
 > **All sample data is fictional.** Every village, person and survey number in this
 > repo is made up. **Plot Twist is not legal advice.** It only checks the papers it is
 > given, with fixed rules. A property lawyer should review any land purchase.
@@ -51,7 +53,8 @@ follow links.
 
 ## Try it
 
-**In your browser, with nothing to install.** Serve the repo and open the demo:
+**In your browser, with nothing to install:** open the live demo at
+**https://caroldsillva.github.io/plottwist/web/**. To run it locally instead, serve the repo:
 
 ```
 python -m http.server 8000

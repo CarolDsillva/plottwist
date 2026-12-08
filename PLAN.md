@@ -38,7 +38,7 @@ of documents ending at the page it came from.
    - checks table, graph model, glossary (GPA = power of attorney, encumbrance
      certificate, survey number, khata);
    - limits; AI-use disclosure (built with Claude Code); prior work (none; started Dec 8).
-7. **Repo**: public, GitHub topics `relate` and `relate-neo4j-hackathon`, MIT licence.
+7. [x] **Repo**: public, GitHub topics `relate` and `relate-neo4j-hackathon`, MIT licence.
 8. **2-minute video** + Devpost text.
 
 ## Not in scope
