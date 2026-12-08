@@ -115,15 +115,22 @@ def verdict(flags: list[dict]) -> str:
     return "NO PROBLEMS FOUND"
 
 
-def check(target: str | Path) -> dict:
+def check(target: str | Path, store: str | Path | None = None) -> dict:
     """Check a packet folder (rebuilds its packet.rl) or an existing .rl file.
+
+    `store` puts the rebuilt graph somewhere else, leaving the packet folder untouched.
 
     Returns everything the CLI and the HTML report need: packet info, verdict,
     findings, and the source pages (full text when the packet folder is at hand).
     """
     target = Path(target)
     packet_dir = target if target.is_dir() else None
-    db = load(target) if packet_dir else relate.connect(str(target))
+    db = load(target, store) if packet_dir else relate.connect(str(target))
+    with db:
+        return _check_open(db, packet_dir)
+
+
+def _check_open(db, packet_dir: Path | None) -> dict:
     packet = dict(list(db.execute(
         "MATCH (p:Packet) RETURN p.name AS name, p.fictional AS fictional, p.rule_pack AS rule_pack"))[0])
     flags = run_checks(db)

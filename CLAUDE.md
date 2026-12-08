@@ -42,7 +42,10 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
 - `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
   search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` into the file
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
-- `plottwist/cli.py`: `plottwist load | check | report`
+- `plottwist/cli.py`: `plottwist load | check | report | mcp`
+- `plottwist/mcp_server.py`: MCP server (official `mcp` SDK, FastMCP, stdio). Tools: list_packets,
+  check_packet, read_page, query_graph (read-only connection). Builds graphs in a temp dir,
+  never writes to `packets/`. Setup + example questions: `mcp/README.md`
 - `docs/samples/*-report.html`: reports for the three sample packets
 - `web/`: browser demo, no install. `engine.js` ports the loader + R6 + verdict to JS and runs
   the same `plottwist/rules/*.cypher` on relate-wasm (vendored in `web/vendor/`, Apache-2.0).
@@ -79,6 +82,9 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
   `:memory:` or `opfs://`, inside a dedicated worker; load facts from JSON there.
 - relate-wasm 1.5.0 supports full-text fuzzy SEARCH, `*0..` paths and `date()`: same Cypher as Python.
 - Keep JS-side logic in `web/engine.js` (no DOM) so the Node parity test covers it.
+- `relate-db` 1.5.0 has no CLI and no built-in MCP server; ours is in Python.
+- `relate.connect(path, read_only=True)` makes the engine refuse writes; `statement_timeout` caps a query.
+- `with relate.connect(...) as db:` closes the connection (needed on Windows before deleting temp files).
 - The demo fetches rules/packets with `cache: "no-cache"`; a stale cached rule gave a wrong verdict once.
 
 See `PLAN.md` for the remaining work and `docs/RESEARCH.md` for evidence and competitors.

@@ -25,7 +25,8 @@ of documents ending at the page it came from.
      runs the same `.cypher` files, shows the same report;
    - lets the viewer change one date (the death date) and re-run, to show the
      verdict change live.
-4. **MCP**: `relate serve --mcp stdio --database packets/hosakere/packet.rl --read-only`.
+4. [x] **MCP**: `relate serve --mcp` doesn't exist in relate-db 1.5.0, so `plottwist mcp` is our own
+   read-only MCP server (Python, official `mcp` SDK). See `mcp/README.md`.
    Add `mcp/claude_desktop_config.example.json` and 5 example questions. Test it.
 5. **Optional extraction** (`plottwist extract <packet>`): reads `pages/*.md` with
    an LLM (key from `.env`, `.env.example` committed), proposes `facts.json` with

@@ -38,7 +38,18 @@ def main(argv=None):
     r = sub.add_parser("report", help="check a packet and save a one-file HTML report")
     r.add_argument("target")
     r.add_argument("-o", "--out", default="report.html", help="where to save it (default report.html)")
+    m = sub.add_parser("mcp", help="run the MCP server (stdio) for Claude Desktop / Claude Code")
+    m.add_argument("--packets", help="folder of packets to serve (default: this repo's packets/)")
     args = ap.parse_args(argv)
+
+    if args.cmd == "mcp":
+        try:
+            from .mcp_server import serve
+        except ImportError:
+            print('The MCP server needs the mcp package: pip install -e ".[mcp]"', file=sys.stderr)
+            return 1
+        serve(args.packets)
+        return 0
 
     if args.cmd == "load":
         load(args.packet)
