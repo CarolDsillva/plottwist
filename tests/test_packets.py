@@ -1,4 +1,7 @@
+import json
 from pathlib import Path
+
+import pytest
 
 from plottwist.checks import run_checks, verdict
 from plottwist.loader import load
@@ -6,10 +9,56 @@ from plottwist.loader import load
 ROOT = Path(__file__).resolve().parents[1] / "packets"
 
 
-def _rules(packet, tmp_path):
-    db = load(ROOT / packet, tmp_path / "packet.rl")
-    flags = run_checks(db)
+def _facts(packet):
+    return json.loads((ROOT / packet / "facts.json").read_text())
+
+
+def _run(facts, tmp_path):
+    """Load a facts dict into a fresh Relate file and run every check."""
+    (tmp_path / "facts.json").write_text(json.dumps(facts))
+    flags = run_checks(load(tmp_path, tmp_path / "packet.rl"))
     return flags, {f["rule"] for f in flags}
+
+
+def _rules(packet, tmp_path):
+    return _run(_facts(packet), tmp_path)
+
+
+def _clean_without_a_date():
+    facts = _facts("clean")
+    facts["deeds"][-1]["date"] = None
+    return facts
+
+
+def _split_plot_without_an_area():
+    facts = _facts("split-plot")
+    for item in facts["parcels"] + facts["deeds"]:
+        if item.get("parcel", item["id"]) == "s88_1":
+            item["extent_sqft"] = None
+    return facts
+
+
+# Which checks each packet should raise: exact sets, so every check is shown
+# both firing (where listed) and staying quiet (everywhere else).
+CASES = {
+    "clean": (lambda: _facts("clean"), set()),
+    "hosakere": (lambda: _facts("hosakere"), {"R3", "R5", "R6", "R7"}),
+    "split-plot": (lambda: _facts("split-plot"), {"R1", "R2", "R4"}),
+    "clean, one date missing": (_clean_without_a_date, {"R0"}),
+}
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_packet_raises_exactly_its_planted_problems(case, tmp_path):
+    make, expected = CASES[case]
+    _, rules = _run(make(), tmp_path)
+    assert rules == expected
+
+
+@pytest.mark.parametrize("rule", ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7"])
+def test_every_check_fires_somewhere_and_not_on_clean(rule):
+    assert any(rule in expected for _, expected in CASES.values())
+    assert rule not in CASES["clean"][1]
 
 
 def test_clean_packet_has_no_problems(tmp_path):
@@ -24,6 +73,22 @@ def test_hosakere_finds_the_four_planted_problems(tmp_path):
     assert verdict(flags) == "STOP"
 
 
-def test_every_flag_cites_a_page(tmp_path):
-    flags, _ = _rules("hosakere", tmp_path)
-    assert all(f["pages"] for f in flags)
+def test_r4_adds_up_the_plots(tmp_path):
+    flags, _ = _rules("split-plot", tmp_path)
+    (r4,) = [f for f in flags if f["rule"] == "R4"]
+    assert r4["severity"] == "high"
+    assert "16000 sq ft" in r4["summary"] and "12000 sq ft" in r4["summary"]
+    assert {"p01", "p03", "p04", "p05"} <= set(r4["pages"])
+
+
+def test_r4_missing_area_is_cant_check_not_a_guess(tmp_path):
+    flags, _ = _run(_split_plot_without_an_area(), tmp_path)
+    r4 = [f for f in flags if f["rule"] == "R4"]
+    assert [f["severity"] for f in r4] == ["cant_check"]
+    assert r4[0]["summary"].startswith("Can't check")
+
+
+@pytest.mark.parametrize("packet", ["hosakere", "split-plot"])
+def test_every_flag_cites_a_page(packet, tmp_path):
+    flags, _ = _rules(packet, tmp_path)
+    assert flags and all(f["pages"] for f in flags)

@@ -14,7 +14,7 @@ of documents ending at the page it came from.
 - [x] 3 passing tests
 
 ## To do, in order
-1. **R4 "more land sold than exists"** + a third packet `split-plot` that triggers
+1. [x] **R4 "more land sold than exists"** + a third packet `split-plot` that triggers
    R1, R2 and R4. One test per check (one packet that triggers it, one that doesn't).
 2. **HTML report** (`plottwist report <packet> -o report.html`, Jinja2, works offline):
    - verdict banner; one card per finding with its steps drawn as a simple chain;

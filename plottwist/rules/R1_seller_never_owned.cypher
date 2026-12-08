@@ -1,9 +1,10 @@
 // R1: someone sold land that no earlier document gave them
 MATCH (s:Party)-[:GRANTOR]->(sale:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
 WHERE NOT (sale)-[:EXECUTED_UNDER]->(:Deed)
-OPTIONAL MATCH (s)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(c)
+// getting the whole parcel counts as getting each plot later carved from it
+OPTIONAL MATCH (s)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
   WHERE acq.type IN ['Sale','Gift','Partition','Release'] AND acq.date < sale.date
-OPTIONAL MATCH (s)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(c)
+OPTIONAL MATCH (s)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
 WITH s, sale, c, count(acq) + count(pacq) AS sources
 WHERE sources = 0
 // the earliest deed in the packet is the starting document, not a break

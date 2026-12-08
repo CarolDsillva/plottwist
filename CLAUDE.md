@@ -30,6 +30,7 @@ pip install -e ".[dev]"
 pytest -q
 plottwist check packets/hosakere      # verdict STOP, 4 findings
 plottwist check packets/clean         # NO PROBLEMS FOUND
+plottwist check packets/split-plot    # verdict STOP, 3 findings (R1, R2, R4)
 ```
 
 ## Layout
@@ -55,9 +56,9 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
 |----|---------|--------|
 | R0 | Can't check: a deed date is missing | done |
 | R1 | Seller never owned it (ignores the oldest deed, the starting document) | done |
-| R2 | Same owner sold same land twice | done, no sample triggers it yet |
+| R2 | Same owner sold same land twice | done |
 | R3 | Power of attorney used after the owner died or cancelled it | done |
-| R4 | More land sold than exists | **to do** |
+| R4 | More land sold than exists (adds up plots carved from a parcel) | done |
 | R5 | Mortgage with no discharge before a later sale | done |
 | R6 | Spelling variants of a name and survey number reveal a possible double sale | done |
 | R7 | A legal heir never signed | done |
