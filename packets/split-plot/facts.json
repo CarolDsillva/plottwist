@@ -1,7 +1,7 @@
 {
   "name": "Survey 88, Kempapura (fictional, split into plots)",
   "fictional": true,
-  "proposed_sale": {"seller": "imran", "parcel": "s88_2"},
+  "proposed_sale": {"seller": "imran", "parcel": "s88_2", "page": "p08"},
   "pages": [
     {"id": "p01", "file": "pages/01-partition-deed-2001.md", "excerpt": "The family partition gives Survey No. 88, Kempapura, measuring 12,000 sq ft, to Girish"},
     {"id": "p02", "file": "pages/02-layout-plan-2009.md", "excerpt": "Girish divides Survey No. 88 into Plot 88/1 (6,000 sq ft), Plot 88/2 (6,000 sq ft) and Plot 88/3 (4,000 sq ft)"},

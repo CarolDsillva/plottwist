@@ -148,3 +148,14 @@ def test_missing_death_date_says_cant_check(tmp_path):
     r0 = [f for f in flags if f["rule"] == "R0"]
     assert len(r0) == 1 and "date of death is missing" in r0[0]["summary"]
     assert not {"R3", "R7"} & {f["rule"] for f in flags}
+
+
+def test_every_deed_a_finding_points_at_exists(tmp_path):
+    for packet in ("hosakere", "split-plot"):
+        shutil.copytree(ROOT / packet, tmp_path / packet)
+        from plottwist.checks import check
+        r = check(tmp_path / packet)
+        ids = {c["id"] for c in r["chain"] if c["kind"] == "deed"}
+        for f in r["flags"]:
+            assert f["deeds"], f"{f['rule']} points at no document"
+            assert set(f["deeds"]) <= ids

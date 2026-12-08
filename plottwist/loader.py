@@ -92,6 +92,9 @@ def load(packet_dir: str | Path, store_path: str | Path | None = None):
     x("""MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
          CREATE (o:Offer {note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)""",
       {"seller": packet.proposed_sale.seller, "parcel": packet.proposed_sale.parcel})
+    if packet.proposed_sale.page:
+        x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
+          {"page": packet.proposed_sale.page})
 
     # Full-text index for spelling-variant matching (check R6)
     x("CREATE FULLTEXT INDEX party_name IF NOT EXISTS FOR (n:Party) ON EACH [n.name]")

@@ -75,6 +75,11 @@ plottwist report packets/hosakere -o report.html      # one-file report you can 
 
 Ready-made reports for all three sample packets are in [docs/samples/](docs/samples/).
 
+The report and the demo both draw **the chain of documents**: every deed and death in date
+order, with the documents a finding points at marked in red (serious) or amber (ask a lawyer).
+In `hosakere` the 2010 power of attorney, the 2016 death and the 2018 sale light up; change
+the death date in the demo and the R3 marks disappear.
+
 **From an AI assistant (MCP).** `plottwist mcp` lets Claude Desktop or Claude Code run the
 checks and query the graph read-only. The assistant can explain the findings but can't
 change them. Setup and example questions are in [mcp/README.md](mcp/README.md).

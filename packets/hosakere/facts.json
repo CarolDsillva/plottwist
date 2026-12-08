@@ -1,7 +1,7 @@
 {
   "name": "Survey 47/2, Hosakere (fictional)",
   "fictional": true,
-  "proposed_sale": {"seller": "prakash", "parcel": "s47_2"},
+  "proposed_sale": {"seller": "prakash", "parcel": "s47_2", "page": "p09"},
   "pages": [
     {"id": "p01", "file": "pages/01-sale-deed-1994.md", "excerpt": "Ramaiah sells Survey No. 47/2, Hosakere, measuring 10,000 sq ft, to Lakshmamma"},
     {"id": "p02", "file": "pages/02-gpa-2010.md", "excerpt": "Lakshmamma appoints Suresh as General Power of Attorney to sell Survey No. 47/2"},

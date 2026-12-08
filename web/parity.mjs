@@ -13,4 +13,5 @@ await init({ module_or_path: readFileSync(wasm) });
 
 const facts = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const rules = RULE_FILES.map((f) => [f, readFileSync(join(here, "..", "plottwist", "rules", f), "utf8")]);
-process.stdout.write(JSON.stringify(checkPacket(RelateDb, facts, rules)));
+const chainQuery = readFileSync(join(here, "..", "plottwist", "queries", "chain.cypher"), "utf8");
+process.stdout.write(JSON.stringify(checkPacket(RelateDb, facts, rules, chainQuery)));

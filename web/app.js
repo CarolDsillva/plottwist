@@ -1,6 +1,7 @@
 // The demo page: pick a sample packet, optionally edit a date, run the checks in the
 // worker, and draw the same report as `plottwist report` (same classes, same CSS).
 import { SEVERITY_LABEL, VERDICT_NOTE } from "./engine.js";
+import { chainSteps, drawChain } from "../plottwist/templates/chain.js";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
@@ -68,8 +69,14 @@ function drawReport(result, facts) {
   out.push(el("div", { class: `verdict v-${result.verdict.split(" ")[0]}` },
     el("b", {}, result.verdict), " ", VERDICT_NOTE[result.verdict] || ""));
 
-  for (const f of result.flags) {
-    const sec = el("section", { class: `flag s-${f.severity}` },
+  out.push(el("h2", {}, "The chain of documents"));
+  out.push(el("p", { class: "sub" },
+    "Every document in date order. A coloured mark means a finding below points at it."));
+  out.push(drawChain(document, chainSteps(result.chain, result.flags)));
+  if (result.flags.length) out.push(el("h2", {}, "Findings"));
+
+  for (const [i, f] of result.flags.entries()) {
+    const sec = el("section", { class: `flag s-${f.severity}`, id: `f${i + 1}` },
       el("span", { class: `tag t-${f.severity}` }, SEVERITY_LABEL[f.severity] || f.severity), " ",
       el("span", { class: "file" }, `Check ${f.rule}`),
       el("p", { class: "summary" }, f.summary));

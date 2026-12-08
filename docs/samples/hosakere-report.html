@@ -46,6 +46,27 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
          padding-top:12px; }
 @media print { body { background:#fff; } .verdict, .tag { print-color-adjust:exact;
                -webkit-print-color-adjust:exact; } .flag { break-inside:avoid; } }
+
+/* The chain of documents (drawn by chain.js). Colours reuse the verdict variables. */
+.timeline { list-style:none; margin:8px 0 28px; padding:0 0 0 18px; border-left:3px solid var(--line); }
+.step { position:relative; margin:0 0 10px; padding:8px 12px; background:#fff;
+        border:1px solid var(--line); border-radius:6px; }
+.step::before { content:""; position:absolute; left:-27px; top:13px; width:13px; height:13px;
+                border-radius:50%; background:var(--line); border:2px solid var(--bg); }
+.step.k-death { background:#f1f1ee; font-style:italic; }
+.step.k-offer { border-style:dashed; }
+.step.s-high { border:2px solid var(--stop); background:#fdf1f0; }
+.step.s-medium { border:2px solid var(--ask); background:#fdf6ea; }
+.step.s-cant_check { border:2px dashed var(--inc); }
+.step.s-high::before { background:var(--stop); } .step.s-medium::before { background:var(--ask); }
+.step.s-cant_check::before { background:var(--inc); }
+.step-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.step-head .when { font-variant-numeric:tabular-nums; color:var(--muted); min-width:6.5em; }
+.step-line { margin-top:2px; }
+.step-meta { font-size:13px; color:var(--muted); margin-top:2px; }
+.badge { font-size:12px; font-weight:700; padding:0 7px; border-radius:10px; color:#fff; text-decoration:none; }
+.flag:target { outline:3px solid #1a5fb4; }
+@media print { .step { break-inside:avoid; } .step, .badge { print-color-adjust:exact; } }
 </style>
 </head>
 <body>
@@ -64,7 +85,104 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
   </div>
 
   
-  <section class="flag s-high">
+  <h2>The chain of documents</h2>
+  <p class="sub">Every document in date order. A coloured mark means a finding below points at it.</p>
+  <div id="chain"><noscript>Turn on JavaScript to see the chain drawn here; the findings below are complete without it.</noscript></div>
+  <script type="application/json" id="chain-data">{"flags": [{"deeds": ["d2010_gpa", "d2018_sale"], "pages": ["p02", "p05", "p06"], "question": "Ask the seller for a sale deed signed by the owner while alive, or signed by all legal heirs.", "rule": "R3", "severity": "high", "steps": ["Lakshmamma gave a power of attorney to Suresh (2010-03-01)", "Lakshmamma died (2016-02-02)", "Suresh still used it to sell (2018-07-10)"], "summary": "Suresh sold this land on 2018-07-10 using a power of attorney from Lakshmamma, who had died on 2016-02-02. The power ended then, so this sale may be invalid."}, {"deeds": ["d2014_sale", "d2018_sale"], "pages": ["p04", "p06"], "question": "Ask whether these are the same person and the same survey number, and who holds each sale deed.", "rule": "R6", "severity": "high", "steps": ["Lakshmama sold Sy No 47-2, Hosakeri to Venkatesh (2014-11-20)", "Similar spelling: Lakshmamma / Survey No. 47/2, Hosakere", "Lakshmamma side sold Survey No. 47/2, Hosakere to Prakash (2018-07-10)"], "summary": "\u0027Lakshmama\u0027 and \u0027Lakshmamma\u0027 may be the same person, and \u0027Sy No 47-2, Hosakeri\u0027 and \u0027Survey No. 47/2, Hosakere\u0027 may be the same land. If so, it was sold twice: to Venkatesh on 2014-11-20 and to Prakash on 2018-07-10."}, {"deeds": ["d2018_sale"], "pages": ["p05", "p07"], "question": "Ask for a release or sale deed signed by Kavya.", "rule": "R7", "severity": "high", "steps": ["Lakshmamma owned Survey No. 47/2, Hosakere", "Lakshmamma died (2016-02-02)", "Kavya became a legal heir", "No document signed by Kavya"], "summary": "Kavya is a legal heir of Lakshmamma (died 2016-02-02), but never signed away their share of Survey No. 47/2, Hosakere."}, {"deeds": ["d2012_mortgage", "d2018_sale"], "pages": ["p03", "p06"], "question": "Ask for the bank\u0027s loan discharge letter.", "rule": "R5", "severity": "medium", "steps": ["Mortgaged to Hosakere Co-operative Bank (fictional) (2012-09-15)", "No discharge document", "Sold (2018-07-10)"], "summary": "Survey No. 47/2, Hosakere was mortgaged to Hosakere Co-operative Bank (fictional) on 2012-09-15, and no document shows the loan was repaid before the sale on 2018-07-10."}], "rows": [{"date": "1994-05-01", "doc_no": "HSK-1994-118", "givers": ["Ramaiah"], "id": "d1994_sale", "kind": "deed", "on_behalf_of": null, "page": "p01", "parcel": "Survey No. 47/2, Hosakere", "takers": ["Lakshmamma"], "type": "Sale"}, {"date": "2010-03-01", "doc_no": "HSK-2010-044", "givers": ["Lakshmamma"], "id": "d2010_gpa", "kind": "deed", "on_behalf_of": null, "page": "p02", "parcel": "Survey No. 47/2, Hosakere", "takers": ["Suresh"], "type": "GPA"}, {"date": "2012-09-15", "doc_no": "HSK-2012-207", "givers": ["Lakshmamma"], "id": "d2012_mortgage", "kind": "deed", "on_behalf_of": null, "page": "p03", "parcel": "Survey No. 47/2, Hosakere", "takers": ["Hosakere Co-operative Bank (fictional)"], "type": "Mortgage"}, {"date": "2014-11-20", "doc_no": "HSK-2014-091", "givers": ["Lakshmama"], "id": "d2014_sale", "kind": "deed", "on_behalf_of": null, "page": "p04", "parcel": "Sy No 47-2, Hosakeri", "takers": ["Venkatesh"], "type": "Sale"}, {"date": "2016-02-02", "doc_no": null, "givers": ["Lakshmamma"], "id": null, "kind": "death", "on_behalf_of": null, "page": "p05", "parcel": null, "takers": [], "type": "Death"}, {"date": "2018-07-10", "doc_no": "HSK-2018-330", "givers": ["Suresh"], "id": "d2018_sale", "kind": "deed", "on_behalf_of": "Lakshmamma", "page": "p06", "parcel": "Survey No. 47/2, Hosakere", "takers": ["Prakash"], "type": "Sale"}, {"date": "2019-01-25", "doc_no": "HSK-2019-012", "givers": ["Mohan"], "id": "d2019_release", "kind": "deed", "on_behalf_of": null, "page": "p08", "parcel": "Survey No. 47/2, Hosakere", "takers": ["Prakash"], "type": "Release"}, {"date": null, "doc_no": null, "givers": ["Prakash"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p09", "parcel": "Survey No. 47/2, Hosakere", "takers": [], "type": "Offer"}]}</script>
+  <script type="module">
+// Draws "the chain": every document in date order, with the findings that point at it.
+// One file, used twice: inlined into the HTML report, and imported by the browser demo.
+// It only displays what the checks already found; it decides nothing.
+
+const RANK = { high: 0, medium: 1, cant_check: 2 };
+
+const WHAT = {
+  Sale: "Sale", Gift: "Gift", Partition: "Partition", Release: "Release of share",
+  GPA: "Power of attorney", Revocation: "Power of attorney cancelled",
+  Mortgage: "Mortgage", Discharge: "Loan repaid (discharge)",
+};
+
+// Pure: chain rows + findings -> plain steps to draw. Tested in Node.
+// A finding points at a deed through its `deeds`, and at a death through its `pages`.
+export function chainSteps(rows, flags) {
+  return rows.map((r) => {
+    const hits = flags
+      .map((f, i) => ({ f, n: i + 1 }))
+      .filter(({ f }) => (r.kind === "deed" ? f.deeds.includes(r.id)
+                          : r.kind === "death" && r.page ? f.pages.includes(r.page) : false));
+    const worst = hits.map(({ f }) => f.severity).sort((a, b) => (RANK[a] ?? 9) - (RANK[b] ?? 9))[0];
+    const who = r.givers.join(", ");
+    let title; let line;
+    if (r.kind === "death") {
+      title = `${who} died`;
+      line = "";
+    } else if (r.kind === "offer") {
+      title = "Now: the sale you are checking";
+      line = `${who} offers ${r.parcel ?? "the land"} for sale`;
+    } else {
+      title = WHAT[r.type] ?? r.type;
+      line = `${who} → ${r.takers.join(", ")}`;
+      if (r.on_behalf_of) line += ` (signed for ${r.on_behalf_of}, using a power of attorney)`;
+    }
+    return {
+      kind: r.kind,
+      date: r.kind === "offer" ? "" : (r.date ?? "date missing"),
+      title,
+      line,
+      parcel: r.kind === "deed" ? (r.parcel ?? "") : "",
+      docNo: r.doc_no ?? "",
+      page: r.page ?? "",
+      severity: worst ?? "",
+      badges: hits.map(({ f, n }) => ({ rule: f.rule, severity: f.severity, href: `#f${n}` })),
+    };
+  });
+}
+
+// DOM: text only ever goes in through textContent, so document text can't inject HTML.
+export function drawChain(doc, steps) {
+  const el = (tag, cls, text) => {
+    const n = doc.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const ol = el("ol", "timeline");
+  for (const s of steps) {
+    const li = el("li", `step k-${s.kind}${s.severity ? ` s-${s.severity}` : ""}`);
+    const head = el("div", "step-head");
+    if (s.date) head.append(el("span", "when", s.date));
+    head.append(el("b", "", s.title));
+    for (const b of s.badges) {
+      const a = el("a", `badge t-${b.severity}`, b.rule);
+      a.href = b.href;
+      a.title = `Finding ${b.href.slice(2)} (${b.rule}) points at this document`;
+      head.append(a);
+    }
+    li.append(head);
+    if (s.line) li.append(el("div", "step-line", s.line));
+    const meta = [s.parcel, s.docNo].filter(Boolean).join(" · ");
+    if (meta || s.page) {
+      const m = el("div", "step-meta", meta);
+      if (s.page) {
+        if (meta) m.append(" · ");
+        const a = el("a", "", `page ${s.page}`);
+        a.href = `#${s.page}`;
+        m.append(a);
+      }
+      li.append(m);
+    }
+    ol.append(li);
+  }
+  return ol;
+}
+const data = JSON.parse(document.getElementById("chain-data").textContent);
+document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags)));
+  </script>
+  <h2>Findings</h2>
+  
+
+  
+  <section class="flag s-high" id="f1">
     <span class="tag t-high">HIGH</span>
     <span class="file">Check R3</span>
     <p class="summary">Suresh sold this land on 2018-07-10 using a power of attorney from Lakshmamma, who had died on 2016-02-02. The power ended then, so this sale may be invalid.</p>
@@ -79,7 +197,7 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
     <div class="ask"><b>Ask the seller:</b> Ask the seller for a sale deed signed by the owner while alive, or signed by all legal heirs.</div>
   </section>
   
-  <section class="flag s-high">
+  <section class="flag s-high" id="f2">
     <span class="tag t-high">HIGH</span>
     <span class="file">Check R6</span>
     <p class="summary">&#39;Lakshmama&#39; and &#39;Lakshmamma&#39; may be the same person, and &#39;Sy No 47-2, Hosakeri&#39; and &#39;Survey No. 47/2, Hosakere&#39; may be the same land. If so, it was sold twice: to Venkatesh on 2014-11-20 and to Prakash on 2018-07-10.</p>
@@ -94,7 +212,7 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
     <div class="ask"><b>Ask the seller:</b> Ask whether these are the same person and the same survey number, and who holds each sale deed.</div>
   </section>
   
-  <section class="flag s-high">
+  <section class="flag s-high" id="f3">
     <span class="tag t-high">HIGH</span>
     <span class="file">Check R7</span>
     <p class="summary">Kavya is a legal heir of Lakshmamma (died 2016-02-02), but never signed away their share of Survey No. 47/2, Hosakere.</p>
@@ -109,7 +227,7 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
     <div class="ask"><b>Ask the seller:</b> Ask for a release or sale deed signed by Kavya.</div>
   </section>
   
-  <section class="flag s-medium">
+  <section class="flag s-medium" id="f4">
     <span class="tag t-medium">MEDIUM</span>
     <span class="file">Check R5</span>
     <p class="summary">Survey No. 47/2, Hosakere was mortgaged to Hosakere Co-operative Bank (fictional) on 2012-09-15, and no document shows the loan was repaid before the sale on 2018-07-10.</p>

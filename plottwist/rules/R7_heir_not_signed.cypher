@@ -18,4 +18,6 @@ RETURN 'R7' AS rule, 'high' AS severity,
   [o.name + ' owned ' + c.label, o.name + ' died (' + toString(death.date) + ')',
    h.name + ' became a legal heir', 'No document signed by ' + h.name] AS steps,
   [x IN [dp.id, fp.id] WHERE x IS NOT NULL] AS pages,
+  // the later sales of the land that the heir never signed
+  [(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later.id] AS deeds,
   'Ask for a release or sale deed signed by ' + h.name + '.' AS question

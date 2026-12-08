@@ -7,18 +7,20 @@ import { RULE_FILES, checkPacket } from "./engine.js";
 const ready = (async () => {
   await init();
   // Same .cypher files the Python CLI runs (the site is served from the repo root).
-  return Promise.all(RULE_FILES.map(async (f) => {
-    // "no-cache" = always ask the server, so a rule update is never hidden by an old copy.
-    const res = await fetch(new URL(`../plottwist/rules/${f}`, import.meta.url), { cache: "no-cache" });
-    if (!res.ok) throw new Error(`Could not load check ${f} (${res.status})`);
-    return [f, await res.text()];
-  }));
+  // "no-cache" = always ask the server, so a rule update is never hidden by an old copy.
+  const get = async (path) => {
+    const res = await fetch(new URL(`../plottwist/${path}`, import.meta.url), { cache: "no-cache" });
+    if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
+    return res.text();
+  };
+  const rules = await Promise.all(RULE_FILES.map(async (f) => [f, await get(`rules/${f}`)]));
+  return { rules, chainQuery: await get("queries/chain.cypher") };
 })();
 
 self.onmessage = async ({ data }) => {
   try {
-    const rules = await ready;
-    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, rules) });
+    const { rules, chainQuery } = await ready;
+    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, rules, chainQuery) });
   } catch (err) {
     self.postMessage({ ok: false, error: String(err && err.message ? err.message : err) });
   }

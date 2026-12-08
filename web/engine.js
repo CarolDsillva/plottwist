@@ -100,6 +100,10 @@ export function loadFacts(db, facts) {
   x(`MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
      CREATE (o:Offer {note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
     { seller: p.proposed_sale.seller, parcel: p.proposed_sale.parcel });
+  if (p.proposed_sale.page) {
+    x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
+      { page: p.proposed_sale.page });
+  }
 
   x("CREATE FULLTEXT INDEX party_name IF NOT EXISTS FOR (n:Party) ON EACH [n.name]");
   x("CREATE FULLTEXT INDEX parcel_label IF NOT EXISTS FOR (n:Parcel) ON EACH [n.label]");
@@ -142,7 +146,8 @@ export function checkSpellingVariants(db) {
          MATCH (s2)-[:GRANTEE]->(b2:Party)
          RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
                 toString(s1.date) AS d1, toString(s2.date) AS d2,
-                b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2
+                b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2,
+                s1.id AS s1, s2.id AS s2
          ORDER BY d1 LIMIT 1`,
         { ps: pk.split("\u0000"), cs: ck.split("\u0000") });
       if (rows.length) {
@@ -156,6 +161,7 @@ export function checkSpellingVariants(db) {
                   `Similar spelling: ${r.y} / ${r.c2}`,
                   `${r.y} side sold ${r.c2} to ${r.b2} (${r.d2})`],
           pages: [r.p1, r.p2].filter(Boolean),
+          deeds: [r.s1, r.s2],
           question: "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
         });
         return flags;
@@ -165,7 +171,7 @@ export function checkSpellingVariants(db) {
   for (const [na, nb] of partyPairs.values()) {
     flags.push({ rule: "R6", severity: "medium",
                  summary: `'${na}' and '${nb}' are spelled similarly and may be the same person.`,
-                 steps: [na, nb], pages: [],
+                 steps: [na, nb], pages: [], deeds: [],
                  question: "Ask whether these names refer to the same person." });
   }
   return flags;
@@ -181,11 +187,11 @@ export function runChecks(db, rules) {
     } catch (exc) { // one broken check must not hide the others
       flags.push({ rule: stem.split("_")[0], severity: "cant_check",
                    summary: `Check ${stem} failed to run: ${exc.message}`,
-                   steps: [], pages: [], question: "" });
+                   steps: [], pages: [], deeds: [], question: "" });
     }
   }
   flags.push(...checkSpellingVariants(db));
-  for (const f of flags) f.pages = [...new Set(f.pages)];
+  for (const f of flags) { f.pages = [...new Set(f.pages)]; f.deeds = [...new Set(f.deeds)]; }
   const rank = (s) => SEVERITY_ORDER[s] ?? 9;
   flags.sort((a, b) => rank(a.severity) - rank(b.severity) || (a.rule < b.rule ? -1 : a.rule > b.rule ? 1 : 0));
   return flags;
@@ -199,12 +205,14 @@ export function verdict(flags) {
 }
 
 // Whole pipeline on a fresh in-memory db. Returns {name, fictional, verdict, flags}.
-export function checkPacket(RelateDb, facts, rules) {
+// chainQuery: the text of plottwist/queries/chain.cypher (the documents in date order).
+export function checkPacket(RelateDb, facts, rules, chainQuery) {
   const db = new RelateDb();
   try {
     loadFacts(db, facts);
     const flags = runChecks(db, rules);
-    return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags };
+    return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
+             chain: run(db, chainQuery) };
   } finally {
     db.free();
   }

@@ -24,4 +24,4 @@ build-backend = "setuptools.build_meta"
 include = ["plottwist*"]
 
 [tool.setuptools.package-data]
-plottwist = ["rules/*.cypher", "templates/*.html", "templates/*.css"]
+plottwist = ["rules/*.cypher", "templates/*.html", "templates/*.css", "templates/*.js", "queries/*.cypher"]

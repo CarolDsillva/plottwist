@@ -59,6 +59,7 @@ class Heir(BaseModel):
 class ProposedSale(BaseModel):
     seller: str
     parcel: str
+    page: Optional[str] = None
 
 
 class Packet(BaseModel):
@@ -99,4 +100,8 @@ class Packet(BaseModel):
                 problems.append(f"heir {h.heir} of {h.of}: unknown party")
         if self.proposed_sale.seller not in party_ids:
             problems.append("proposed_sale: unknown seller")
+        if self.proposed_sale.parcel not in parcel_ids:
+            problems.append("proposed_sale: unknown parcel")
+        if self.proposed_sale.page and self.proposed_sale.page not in page_ids:
+            problems.append(f"proposed_sale: unknown page {self.proposed_sale.page}")
         return problems

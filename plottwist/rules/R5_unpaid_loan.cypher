@@ -11,4 +11,5 @@ RETURN 'R5' AS rule, 'medium' AS severity,
   c.label + ' was mortgaged to ' + lender.name + ' on ' + toString(m.date) + ', and no document shows the loan was repaid before the sale on ' + toString(sale.date) + '.' AS summary,
   ['Mortgaged to ' + lender.name + ' (' + toString(m.date) + ')', 'No discharge document', 'Sold (' + toString(sale.date) + ')'] AS steps,
   [x IN [mp.id, sp.id] WHERE x IS NOT NULL] AS pages,
+  [m.id, sale.id] AS deeds,
   "Ask for the bank's loan discharge letter." AS question

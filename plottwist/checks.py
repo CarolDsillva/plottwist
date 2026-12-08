@@ -10,6 +10,7 @@ import relate
 from .loader import load
 
 RULES_DIR = Path(__file__).parent / "rules"
+CHAIN_QUERY = Path(__file__).parent / "queries" / "chain.cypher"
 RULES_VERSION = "0.1.0"
 SEVERITY_ORDER = {"high": 0, "medium": 1, "cant_check": 2}
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
@@ -62,7 +63,8 @@ def check_spelling_variants(db) -> list[dict]:
                    MATCH (s2)-[:GRANTEE]->(b2:Party)
                    RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
                           toString(s1.date) AS d1, toString(s2.date) AS d2,
-                          b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2
+                          b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2,
+                          s1.id AS s1, s2.id AS s2
                    ORDER BY d1 LIMIT 1""",
                 {"ps": [pa, pb], "cs": [ca, cb]},
             ))
@@ -77,6 +79,7 @@ def check_spelling_variants(db) -> list[dict]:
                               f"Similar spelling: {r['y']} / {r['c2']}",
                               f"{r['y']} side sold {r['c2']} to {r['b2']} ({r['d2']})"],
                     "pages": [p for p in (r["p1"], r["p2"]) if p],
+                    "deeds": [r["s1"], r["s2"]],
                     "question": "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
                 })
                 return flags
@@ -84,7 +87,7 @@ def check_spelling_variants(db) -> list[dict]:
     for (_, _), (na, nb) in party_pairs.items():
         flags.append({"rule": "R6", "severity": "medium",
                       "summary": f"'{na}' and '{nb}' are spelled similarly and may be the same person.",
-                      "steps": [na, nb], "pages": [],
+                      "steps": [na, nb], "pages": [], "deeds": [],
                       "question": "Ask whether these names refer to the same person."})
     return flags
 
@@ -97,10 +100,11 @@ def run_checks(db) -> list[dict]:
         except Exception as exc:  # one broken check must not hide the others
             flags.append({"rule": path.stem.split("_")[0], "severity": "cant_check",
                           "summary": f"Check {path.stem} failed to run: {exc}",
-                          "steps": [], "pages": [], "question": ""})
+                          "steps": [], "pages": [], "deeds": [], "question": ""})
     flags.extend(check_spelling_variants(db))
     for f in flags:
         f["pages"] = list(dict.fromkeys(f["pages"]))
+        f["deeds"] = list(dict.fromkeys(f["deeds"]))
     flags.sort(key=lambda f: (SEVERITY_ORDER.get(f["severity"], 9), f["rule"]))
     return flags
 
@@ -144,7 +148,12 @@ def _check_open(db, packet_dir: Path | None) -> dict:
         page["text"] = path.read_text(encoding="utf-8") if path and path.is_file() else None
         pages[page["id"]] = page
     return {**packet, "verdict": result, "flags": flags, "pages": pages,
-            "rules_version": RULES_VERSION}
+            "chain": chain(db), "rules_version": RULES_VERSION}
+
+
+def chain(db) -> list[dict]:
+    """The documents in date order, for drawing the chain (decides nothing)."""
+    return [dict(r) for r in db.execute(CHAIN_QUERY.read_text(encoding="utf-8"))]
 
 
 def save_run(db, flags: list[dict], result: str) -> None:
@@ -165,4 +174,9 @@ def save_run(db, flags: list[dict], result: str) -> None:
                MATCH (p:SourcePage {id:pid}) CREATE (fl)-[:EVIDENCED_BY]->(p)""",
             {"n": i, "rule": f["rule"], "sev": f["severity"], "summary": f["summary"],
              "steps": " -> ".join(f["steps"]), "q": f.get("question", ""), "pages": f["pages"] or ["__none__"]},
+        )
+        db.execute(
+            """MATCH (:Run)-[:RAISED]->(fl:Flag {n:$n}) UNWIND $deeds AS did
+               MATCH (d:Deed {id:did}) CREATE (fl)-[:POINTS_AT]->(d)""",
+            {"n": i, "deeds": f["deeds"] or ["__none__"]},
         )

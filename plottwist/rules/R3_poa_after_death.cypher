@@ -20,4 +20,5 @@ RETURN 'R3' AS rule, 'high' AS severity,
         ELSE pr.name + ' cancelled it (' + toString(rev.date) + ')' END,
    agent.name + ' still used it to sell (' + toString(sale.date) + ')'] AS steps,
   [x IN [gp.id, dp.id, rp.id, sp.id] WHERE x IS NOT NULL] AS pages,
+  [x IN [gpa.id, rev.id, sale.id] WHERE x IS NOT NULL] AS deeds,
   'Ask the seller for a sale deed signed by the owner while alive, or signed by all legal heirs.' AS question

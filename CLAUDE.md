@@ -38,9 +38,13 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
 - `plottwist/schema.py`: packet shape (pydantic) + reference checks
 - `plottwist/loader.py`: facts.json -> packet.rl (MERGE-free, rebuilds the file)
 - `plottwist/rules/*.cypher`: one check per file; each returns
-  `rule, severity, summary, steps, pages, question`
+  `rule, severity, summary, steps, pages, deeds, question` (`deeds` = ids of the documents
+  the finding points at; the chain drawing marks them)
+- `plottwist/queries/chain.cypher`: every document in date order (for drawing; decides nothing)
+- `plottwist/templates/chain.js`: draws the chain; inlined in the report, imported by the demo
 - `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
-  search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` into the file
+  search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
+  `(:Flag)-[:POINTS_AT]->(:Deed)` into the file
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
 - `plottwist/cli.py`: `plottwist load | check | report | mcp`
 - `plottwist/mcp_server.py`: MCP server (official `mcp` SDK, FastMCP, stdio). Tools: list_packets,

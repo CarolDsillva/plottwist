@@ -9,4 +9,5 @@ RETURN DISTINCT 'R2' AS rule, 'high' AS severity,
   s.name + ' sold ' + c.label + ' twice: on ' + toString(a.date) + ' and again on ' + toString(b.date) + '.' AS summary,
   ['First sale (' + toString(a.date) + ')', 'Second sale of the same land (' + toString(b.date) + ')'] AS steps,
   [x IN [ap.id, bp.id] WHERE x IS NOT NULL] AS pages,
+  [a.id, b.id] AS deeds,
   'Ask who holds the first sale deed, and why the land was sold again.' AS question

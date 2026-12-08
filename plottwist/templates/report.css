@@ -39,3 +39,24 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
          padding-top:12px; }
 @media print { body { background:#fff; } .verdict, .tag { print-color-adjust:exact;
                -webkit-print-color-adjust:exact; } .flag { break-inside:avoid; } }
+
+/* The chain of documents (drawn by chain.js). Colours reuse the verdict variables. */
+.timeline { list-style:none; margin:8px 0 28px; padding:0 0 0 18px; border-left:3px solid var(--line); }
+.step { position:relative; margin:0 0 10px; padding:8px 12px; background:#fff;
+        border:1px solid var(--line); border-radius:6px; }
+.step::before { content:""; position:absolute; left:-27px; top:13px; width:13px; height:13px;
+                border-radius:50%; background:var(--line); border:2px solid var(--bg); }
+.step.k-death { background:#f1f1ee; font-style:italic; }
+.step.k-offer { border-style:dashed; }
+.step.s-high { border:2px solid var(--stop); background:#fdf1f0; }
+.step.s-medium { border:2px solid var(--ask); background:#fdf6ea; }
+.step.s-cant_check { border:2px dashed var(--inc); }
+.step.s-high::before { background:var(--stop); } .step.s-medium::before { background:var(--ask); }
+.step.s-cant_check::before { background:var(--inc); }
+.step-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.step-head .when { font-variant-numeric:tabular-nums; color:var(--muted); min-width:6.5em; }
+.step-line { margin-top:2px; }
+.step-meta { font-size:13px; color:var(--muted); margin-top:2px; }
+.badge { font-size:12px; font-weight:700; padding:0 7px; border-radius:10px; color:#fff; text-decoration:none; }
+.flag:target { outline:3px solid #1a5fb4; }
+@media print { .step { break-inside:avoid; } .step, .badge { print-color-adjust:exact; } }
