@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot Twist: check the paperwork before you pay for land</title>
+<link rel="stylesheet" href="../plottwist/templates/report.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<main>
+  <p class="banner"><b>Fictional samples only.</b> Every person, place and survey number here is made up.
+    Plot Twist is not legal advice.</p>
+
+  <h1>Plot Twist</h1>
+  <p class="sub">Before you pay for land, Plot Twist checks the seller's paperwork link by link and
+    shows exactly which document breaks the chain. Everything runs in your browser on
+    <a href="https://github.com/relatedb/relate">Relate</a>; nothing is uploaded.</p>
+
+  <form id="controls" class="controls">
+    <label>Sample packet
+      <select id="packet">
+        <option value="hosakere">Hosakere: four hidden problems</option>
+        <option value="split-plot">Split plot: more land sold than exists</option>
+        <option value="clean">Clean: nothing wrong</option>
+      </select>
+    </label>
+    <fieldset id="deaths" hidden>
+      <legend>Try it: change a date from the documents</legend>
+      <div id="death-fields"></div>
+    </fieldset>
+    <button type="submit" id="run">Run checks</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </form>
+
+  <div id="report"></div>
+
+  <footer>
+    This is not legal advice. Plot Twist only checks the papers it was given, using fixed rules
+    (no AI decides the verdict). A property lawyer should review any land purchase.
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

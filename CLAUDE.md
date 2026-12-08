@@ -44,6 +44,10 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
 - `plottwist/cli.py`: `plottwist load | check | report`
 - `docs/samples/*-report.html`: reports for the three sample packets
+- `web/`: browser demo, no install. `engine.js` ports the loader + R6 + verdict to JS and runs
+  the same `plottwist/rules/*.cypher` on relate-wasm (vendored in `web/vendor/`, Apache-2.0).
+  Serve the repo root (`python -m http.server`) and open `/web/`. `tests/test_web_parity.py`
+  checks the browser and Python give identical findings (needs Node).
 - `packets/<name>/facts.json` + `pages/*.md`
 - `tests/test_packets.py`
 
@@ -57,7 +61,7 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
 ## Checks
 | ID | Meaning | Status |
 |----|---------|--------|
-| R0 | Can't check: a deed date is missing | done |
+| R0 | Can't check: a deed date or a date of death is missing | done |
 | R1 | Seller never owned it (ignores the oldest deed, the starting document) | done |
 | R2 | Same owner sold same land twice | done |
 | R3 | Power of attorney used after the owner died or cancelled it | done |
@@ -73,5 +77,8 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
 - `date(null)` returns null, so missing dates load fine.
 - Browser build: `npm install @relate/relate-wasm` (1.5.0). It opens only
   `:memory:` or `opfs://`, inside a dedicated worker; load facts from JSON there.
+- relate-wasm 1.5.0 supports full-text fuzzy SEARCH, `*0..` paths and `date()`: same Cypher as Python.
+- Keep JS-side logic in `web/engine.js` (no DOM) so the Node parity test covers it.
+- The demo fetches rules/packets with `cache: "no-cache"`; a stale cached rule gave a wrong verdict once.
 
 See `PLAN.md` for the remaining work and `docs/RESEARCH.md` for evidence and competitors.

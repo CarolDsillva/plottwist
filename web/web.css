@@ -1,0 +1,11 @@
+/* Only the demo controls. The report itself uses plottwist/templates/report.css. */
+.controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end;
+  padding: .9rem 1rem; margin: 1rem 0; border: 1px solid #ccc; border-radius: 8px; background: #fafafa; }
+.controls label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+.controls select, .controls input, .controls button { font: inherit; padding: .35rem .5rem; }
+.controls fieldset { border: 1px dashed #999; border-radius: 6px; margin: 0; padding: .3rem .75rem .6rem; }
+.controls legend { font-size: .9em; padding: 0 .3rem; }
+.controls button { font-weight: 700; cursor: pointer; }
+.controls .hint { font-weight: 400; font-size: .85em; color: #555; }
+#status { color: #555; min-height: 1.2em; }
+#status.error { color: #a00; font-weight: 600; }

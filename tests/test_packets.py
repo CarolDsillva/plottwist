@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -135,3 +136,15 @@ def test_report_escapes_document_text(tmp_path):
               "pages": {"p1": {"id": "p1", "file": "a.md", "excerpt": "e", "text": "<b>hi</b>"}}}
     html = render(result)
     assert "<script>x</script>" not in html and "&lt;b&gt;hi&lt;/b&gt;" in html
+
+
+def test_missing_death_date_says_cant_check(tmp_path):
+    src = json.loads((ROOT / "hosakere" / "facts.json").read_text())
+    src["deaths"][0]["date"] = None
+    d = tmp_path / "nodeath"
+    shutil.copytree(ROOT / "hosakere", d)
+    (d / "facts.json").write_text(json.dumps(src))
+    flags = run_checks(load(d, tmp_path / "p.rl"))
+    r0 = [f for f in flags if f["rule"] == "R0"]
+    assert len(r0) == 1 and "date of death is missing" in r0[0]["summary"]
+    assert not {"R3", "R7"} & {f["rule"] for f in flags}

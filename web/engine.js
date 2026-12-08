@@ -1,0 +1,211 @@
+// The Plot Twist pipeline for the browser (and for the Node parity check).
+// It is a line-by-line port of plottwist/loader.py and plottwist/checks.py:
+// same Cypher statements, same rule files, same R6 logic, same verdict.
+// tests/test_web_parity.py fails if the two drift apart.
+
+// Must match sorted(plottwist/rules/*.cypher); a test checks this.
+export const RULE_FILES = [
+  "R0_missing_dates.cypher",
+  "R1_seller_never_owned.cypher",
+  "R2_sold_twice.cypher",
+  "R3_poa_after_death.cypher",
+  "R4_oversold.cypher",
+  "R5_unpaid_loan.cypher",
+  "R7_heir_not_signed.cypher",
+];
+
+export const SEVERITY_ORDER = { high: 0, medium: 1, cant_check: 2 };
+export const SEVERITY_LABEL = { high: "HIGH", medium: "MEDIUM", cant_check: "CAN'T CHECK" };
+
+// Same words as VERDICT_NOTE in plottwist/report.py (a test checks they match).
+export const VERDICT_NOTE = {
+  "STOP": "Serious problems found. Do not pay until each one below is explained and fixed.",
+  "ASK YOUR LAWYER": "Some problems found. Ask a property lawyer about each one before you pay.",
+  "INCOMPLETE": "Some checks could not run because facts are missing. Get the missing papers first.",
+  "NO PROBLEMS FOUND": "These checks found no problems in the papers given. " +
+                       "That does not mean the title is safe; it only means these checks passed.",
+};
+
+// db: a RelateDb from @relate/relate-wasm. Returns rows, or throws on an engine error.
+function run(db, query, params) {
+  const env = JSON.parse(db.execute(query, params ? JSON.stringify(params) : null));
+  if (env.error) throw new Error(env.error);
+  return env.rows;
+}
+
+// Fill the same defaults pydantic fills in schema.py, so missing keys behave the same.
+function withDefaults(f) {
+  return {
+    fictional: true,
+    rule_pack: "example rules (Indian registration practice), not legal advice",
+    ...f,
+    parcels: f.parcels.map((p) => ({ extent_sqft: null, parent: null, page: null, ...p })),
+    deeds: f.deeds.map((d) => ({
+      doc_no: null, date: null, grantors: [], grantees: [], parcel: null, extent_sqft: null,
+      under_poa: null, revokes: null, discharges: null, ...d,
+    })),
+    deaths: (f.deaths || []).map((d) => ({ date: null, ...d })),
+    heirs: f.heirs || [],
+  };
+}
+
+// Port of loader.load(): build the graph from facts.json into an empty db.
+export function loadFacts(db, facts) {
+  const p = withDefaults(facts);
+  const x = (q, params) => run(db, q, params);
+
+  x("CREATE (:Packet {name:$name, fictional:$fictional, rule_pack:$rule_pack})",
+    { name: p.name, fictional: p.fictional, rule_pack: p.rule_pack });
+  x("UNWIND $rows AS r CREATE (:SourcePage {id:r.id, file:r.file, excerpt:r.excerpt})", { rows: p.pages });
+  x("UNWIND $rows AS r CREATE (:Party {id:r.id, name:r.name})", { rows: p.parties });
+  x(`UNWIND $rows AS r
+     CREATE (:Parcel {id:r.id, survey_no:r.survey_no, village:r.village,
+                      extent_sqft:r.extent_sqft,
+                      label: r.survey_no + ', ' + r.village})`, { rows: p.parcels });
+  x(`UNWIND $rows AS r
+     MATCH (c:Parcel {id:r.id}) MATCH (p:Parcel {id:r.parent})
+     CREATE (p)-[:SUBDIVIDED_INTO]->(c)`, { rows: p.parcels.filter((c) => c.parent) });
+  x(`UNWIND $rows AS r
+     MATCH (c:Parcel {id:r.id}) MATCH (s:SourcePage {id:r.page})
+     CREATE (c)-[:CITED_IN]->(s)`, { rows: p.parcels.filter((c) => c.page) });
+
+  const deeds = p.deeds;
+  x(`UNWIND $rows AS r
+     CREATE (d:Deed {id:r.id, type:r.type, doc_no:r.doc_no, date:date(r.date),
+                     extent_sqft:r.extent_sqft})
+     WITH d, r
+     MATCH (s:SourcePage {id:r.page})
+     CREATE (d)-[:CITED_IN]->(s)`, { rows: deeds });
+  x(`UNWIND $rows AS r UNWIND r.grantors AS g
+     MATCH (d:Deed {id:r.id}) MATCH (p:Party {id:g})
+     CREATE (p)-[:GRANTOR]->(d)`, { rows: deeds });
+  x(`UNWIND $rows AS r UNWIND r.grantees AS g
+     MATCH (d:Deed {id:r.id}) MATCH (p:Party {id:g})
+     CREATE (d)-[:GRANTEE]->(p)`, { rows: deeds });
+  x(`UNWIND $rows AS r
+     MATCH (d:Deed {id:r.id}) MATCH (c:Parcel {id:r.parcel})
+     CREATE (d)-[:CONVEYS {extent_sqft:r.extent_sqft}]->(c)`, { rows: deeds.filter((d) => d.parcel) });
+  for (const [field, rel] of [["under_poa", "EXECUTED_UNDER"], ["revokes", "REVOKES"], ["discharges", "DISCHARGES"]]) {
+    x(`UNWIND $rows AS r
+       MATCH (d:Deed {id:r.id}) MATCH (t:Deed {id:r.${field}})
+       CREATE (d)-[:${rel}]->(t)`, { rows: deeds.filter((d) => d[field]) });
+  }
+
+  x(`UNWIND $rows AS r
+     MATCH (p:Party {id:r.party}) MATCH (s:SourcePage {id:r.page})
+     CREATE (p)-[:DIED_ON]->(e:Event {type:'Death', date:date(r.date)})-[:CITED_IN]->(s)`, { rows: p.deaths });
+  x(`UNWIND $rows AS r
+     MATCH (h:Party {id:r.heir}) MATCH (o:Party {id:r.of}) MATCH (s:SourcePage {id:r.page})
+     CREATE (h)-[:HEIR_OF {page:r.page}]->(o)`, { rows: p.heirs });
+  x(`MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
+     CREATE (o:Offer {note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
+    { seller: p.proposed_sale.seller, parcel: p.proposed_sale.parcel });
+
+  x("CREATE FULLTEXT INDEX party_name IF NOT EXISTS FOR (n:Party) ON EACH [n.name]");
+  x("CREATE FULLTEXT INDEX parcel_label IF NOT EXISTS FOR (n:Parcel) ON EACH [n.label]");
+}
+
+function fuzzyQuery(text) {
+  const words = text.match(/[A-Za-z0-9]+/g) || [];
+  return words.filter((w) => w.length > 2).map((w) => `${w}~`).join(" OR ") || text;
+}
+
+// Port of checks.check_spelling_variants() (R6), using Relate's full-text index.
+export function checkSpellingVariants(db) {
+  const flags = [];
+  const partyPairs = new Map();
+  for (const row of run(db, "MATCH (p:Party) RETURN p.id AS id, p.name AS name")) {
+    const hits = run(db,
+      "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $q LIMIT 5) SCORE AS score " +
+      "WHERE n.id <> $id RETURN n.id AS id, n.name AS name, score",
+      { q: fuzzyQuery(row.name), id: row.id });
+    for (const h of hits) partyPairs.set([row.id, h.id].sort().join("\u0000"), [row.name, h.name]);
+  }
+  const parcelPairs = new Map();
+  for (const row of run(db, "MATCH (c:Parcel) RETURN c.id AS id, c.label AS label")) {
+    const hits = run(db,
+      "MATCH (n:Parcel) SEARCH n IN (FULLTEXT INDEX parcel_label FOR $q LIMIT 5) SCORE AS score " +
+      "WHERE n.id <> $id RETURN n.id AS id, n.label AS label, score",
+      { q: fuzzyQuery(row.label), id: row.id });
+    for (const h of hits) parcelPairs.set([row.id, h.id].sort().join("\u0000"), [row.label, h.label]);
+  }
+
+  for (const pk of partyPairs.keys()) {
+    for (const ck of parcelPairs.keys()) {
+      const rows = run(db,
+        `MATCH (x:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(s1:Deed {type:'Sale'})-[:CONVEYS]->(c1:Parcel)
+         MATCH (y:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(s2:Deed {type:'Sale'})-[:CONVEYS]->(c2:Parcel)
+         WHERE x.id IN $ps AND y.id IN $ps AND x <> y AND c1.id IN $cs AND c2.id IN $cs AND c1 <> c2
+         OPTIONAL MATCH (s1)-[:CITED_IN]->(p1:SourcePage)
+         OPTIONAL MATCH (s2)-[:CITED_IN]->(p2:SourcePage)
+         MATCH (s1)-[:GRANTEE]->(b1:Party)
+         MATCH (s2)-[:GRANTEE]->(b2:Party)
+         RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
+                toString(s1.date) AS d1, toString(s2.date) AS d2,
+                b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2
+         ORDER BY d1 LIMIT 1`,
+        { ps: pk.split("\u0000"), cs: ck.split("\u0000") });
+      if (rows.length) {
+        const r = rows[0];
+        flags.push({
+          rule: "R6", severity: "high",
+          summary: `'${r.x}' and '${r.y}' may be the same person, and '${r.c1}' and ` +
+                   `'${r.c2}' may be the same land. If so, it was sold twice: to ${r.b1} ` +
+                   `on ${r.d1} and to ${r.b2} on ${r.d2}.`,
+          steps: [`${r.x} sold ${r.c1} to ${r.b1} (${r.d1})`,
+                  `Similar spelling: ${r.y} / ${r.c2}`,
+                  `${r.y} side sold ${r.c2} to ${r.b2} (${r.d2})`],
+          pages: [r.p1, r.p2].filter(Boolean),
+          question: "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
+        });
+        return flags;
+      }
+    }
+  }
+  for (const [na, nb] of partyPairs.values()) {
+    flags.push({ rule: "R6", severity: "medium",
+                 summary: `'${na}' and '${nb}' are spelled similarly and may be the same person.`,
+                 steps: [na, nb], pages: [],
+                 question: "Ask whether these names refer to the same person." });
+  }
+  return flags;
+}
+
+// Port of checks.run_checks(). rules: [[fileName, cypherText], ...] in RULE_FILES order.
+export function runChecks(db, rules) {
+  const flags = [];
+  for (const [name, text] of rules) {
+    const stem = name.replace(/\.cypher$/, "");
+    try {
+      flags.push(...run(db, text));
+    } catch (exc) { // one broken check must not hide the others
+      flags.push({ rule: stem.split("_")[0], severity: "cant_check",
+                   summary: `Check ${stem} failed to run: ${exc.message}`,
+                   steps: [], pages: [], question: "" });
+    }
+  }
+  flags.push(...checkSpellingVariants(db));
+  for (const f of flags) f.pages = [...new Set(f.pages)];
+  const rank = (s) => SEVERITY_ORDER[s] ?? 9;
+  flags.sort((a, b) => rank(a.severity) - rank(b.severity) || (a.rule < b.rule ? -1 : a.rule > b.rule ? 1 : 0));
+  return flags;
+}
+
+export function verdict(flags) {
+  if (flags.some((f) => f.severity === "high")) return "STOP";
+  if (flags.some((f) => f.severity === "medium")) return "ASK YOUR LAWYER";
+  if (flags.some((f) => f.severity === "cant_check")) return "INCOMPLETE";
+  return "NO PROBLEMS FOUND";
+}
+
+// Whole pipeline on a fresh in-memory db. Returns {name, fictional, verdict, flags}.
+export function checkPacket(RelateDb, facts, rules) {
+  const db = new RelateDb();
+  try {
+    loadFacts(db, facts);
+    const flags = runChecks(db, rules);
+    return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags };
+  } finally {
+    db.free();
+  }
+}

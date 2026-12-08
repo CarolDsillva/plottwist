@@ -20,7 +20,7 @@ of documents ending at the page it came from.
    - verdict banner; one card per finding with its steps drawn as a simple chain;
      the cited page text beside it; the question to ask the seller;
    - "Sample data is fictional. Not legal advice." footer.
-3. **Browser demo** in `web/` with no install (GitHub Pages):
+3. [x] **Browser demo** in `web/` with no install (GitHub Pages):
    - uses `@relate/relate-wasm` in a worker, loads `facts.json` into `:memory:`,
      runs the same `.cypher` files, shows the same report;
    - lets the viewer change one date (the death date) and re-run, to show the
