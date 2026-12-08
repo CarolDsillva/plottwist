@@ -31,7 +31,7 @@ of documents ending at the page it came from.
 5. **Optional extraction** (`plottwist extract <packet>`): reads `pages/*.md` with
    an LLM (key from `.env`, `.env.example` committed), proposes `facts.json` with
    `"status":"proposed"`, and a person confirms it. Skip if short on time.
-6. **README** (judges grade this):
+6. [x] **README** (judges grade this):
    - pitch, the problem with sources, what's real vs fictional;
    - a 3-command quickstart;
    - why Relate and which storage mode (single file `packet.rl`, committed);
