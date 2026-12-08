@@ -1,0 +1,12 @@
+// R2: the same owner sold the same land more than once
+MATCH (s:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(a:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
+MATCH (s)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(b:Deed {type:'Sale'})-[:CONVEYS]->(c)
+WHERE a.date < b.date AND a <> b
+  AND NOT (s)<-[:GRANTEE]-(:Deed {type:'Sale'})-[:CONVEYS]->(c)
+OPTIONAL MATCH (a)-[:CITED_IN]->(ap:SourcePage)
+OPTIONAL MATCH (b)-[:CITED_IN]->(bp:SourcePage)
+RETURN DISTINCT 'R2' AS rule, 'high' AS severity,
+  s.name + ' sold ' + c.label + ' twice: on ' + toString(a.date) + ' and again on ' + toString(b.date) + '.' AS summary,
+  ['First sale (' + toString(a.date) + ')', 'Second sale of the same land (' + toString(b.date) + ')'] AS steps,
+  [x IN [ap.id, bp.id] WHERE x IS NOT NULL] AS pages,
+  'Ask who holds the first sale deed, and why the land was sold again.' AS question

@@ -1,0 +1,21 @@
+// R7: an owner died still holding the land, and one of their heirs never signed it away
+MATCH (o:Party)-[:DIED_ON]->(death:Event)
+MATCH (o)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(c:Parcel)
+WHERE acq.type IN ['Sale','Gift','Partition','Release'] AND acq.date < death.date
+OPTIONAL MATCH (o)-[:GRANTOR]->(own:Deed {type:'Sale'})-[:CONVEYS]->(c)
+  WHERE own.date < death.date
+WITH o, death, c, count(own) AS sold_while_alive
+WHERE sold_while_alive = 0
+MATCH (h:Party)-[hr:HEIR_OF]->(o)
+OPTIONAL MATCH (h)-[:GRANTOR]->(sig:Deed)-[:CONVEYS]->(c)
+  WHERE sig.type IN ['Sale','Release','Gift','Partition'] AND sig.date > death.date
+WITH o, death, c, h, hr, count(sig) AS signed
+WHERE signed = 0
+OPTIONAL MATCH (death)-[:CITED_IN]->(dp:SourcePage)
+MATCH (fp:SourcePage {id: hr.page})
+RETURN 'R7' AS rule, 'high' AS severity,
+  h.name + ' is a legal heir of ' + o.name + ' (died ' + toString(death.date) + '), but never signed away their share of ' + c.label + '.' AS summary,
+  [o.name + ' owned ' + c.label, o.name + ' died (' + toString(death.date) + ')',
+   h.name + ' became a legal heir', 'No document signed by ' + h.name] AS steps,
+  [x IN [dp.id, fp.id] WHERE x IS NOT NULL] AS pages,
+  'Ask for a release or sale deed signed by ' + h.name + '.' AS question

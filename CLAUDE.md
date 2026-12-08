@@ -1,0 +1,73 @@
+# SoldTwice: notes for Claude Code
+
+## What this is
+Entry for the **Relate by Neo4j Hackathon** (Devpost). Deadline: Fri Dec 11, 2026,
+6:00 PM PST = **Sat Dec 12, 7:30 AM IST**. Aim to submit by Thu Dec 11, 9 PM IST.
+
+**Pitch:** Before you pay for land, SoldTwice checks the seller's paperwork
+link by link and shows exactly which document breaks the chain.
+
+It loads a packet of property documents into a single Relate graph file
+(`packet.rl`), runs checks written in Cypher, and returns a verdict. Every
+problem is shown as a short chain of steps plus the source pages it came from.
+
+## Hard rules
+- **All sample data is fictional** (village, people, survey numbers). Say so in
+  every page, the README and the video. Never load real people's documents.
+- **No AI in the verdict.** Checks are deterministic Cypher. AI may only
+  *propose* facts from document text, and a person confirms them.
+- When a needed fact is missing, report "can't check: <fact> missing". Never guess.
+- Never say "title is clear". The best verdict is "NO PROBLEMS FOUND".
+- Not legal advice: say so in the CLI, report and README.
+- Don't calculate heirs' shares (another contest entry, Every Heir, does that).
+  We only check "a legal heir never signed".
+- Git commits use: `109918630+CarolDsillva@users.noreply.github.com`.
+- Pin `relate-db==1.5.0`.
+
+## How to run
+```
+pip install -e ".[dev]"
+pytest -q
+soldtwice check packets/hosakere      # verdict STOP, 4 findings
+soldtwice check packets/clean         # NO PROBLEMS FOUND
+```
+
+## Layout
+- `soldtwice/schema.py`: packet shape (pydantic) + reference checks
+- `soldtwice/loader.py`: facts.json -> packet.rl (MERGE-free, rebuilds the file)
+- `soldtwice/rules/*.cypher`: one check per file; each returns
+  `rule, severity, summary, steps, pages, question`
+- `soldtwice/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
+  search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` into the file
+- `soldtwice/cli.py`: `soldtwice load | check`
+- `packets/<name>/facts.json` + `pages/*.md`
+- `tests/test_packets.py`
+
+## Graph model
+`(:Party)-[:GRANTOR]->(:Deed)-[:GRANTEE]->(:Party)`,
+`(:Deed)-[:CONVEYS]->(:Parcel)`, `(:Deed)-[:EXECUTED_UNDER]->(:Deed {type:'GPA'})`,
+`(:Deed)-[:REVOKES|DISCHARGES]->(:Deed)`, `(:Party)-[:DIED_ON]->(:Event)`,
+`(:Party)-[:HEIR_OF]->(:Party)`, `(:Parcel)-[:SUBDIVIDED_INTO]->(:Parcel)`,
+every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
+
+## Checks
+| ID | Meaning | Status |
+|----|---------|--------|
+| R0 | Can't check: a deed date is missing | done |
+| R1 | Seller never owned it (ignores the oldest deed, the starting document) | done |
+| R2 | Same owner sold same land twice | done, no sample triggers it yet |
+| R3 | Power of attorney used after the owner died or cancelled it | done |
+| R4 | More land sold than exists | **to do** |
+| R5 | Mortgage with no discharge before a later sale | done |
+| R6 | Spelling variants of a name and survey number reveal a possible double sale | done |
+| R7 | A legal heir never signed | done |
+
+## Relate notes (learned the hard way)
+- `''` escaping inside strings fails; use double-quoted strings.
+- A Python field named `date` shadows `datetime.date`; the schema uses `dt.date`.
+- Full-text fuzzy: `SEARCH n IN (FULLTEXT INDEX party_name FOR 'Lakshmamma~' LIMIT 5) SCORE AS score`.
+- `date(null)` returns null, so missing dates load fine.
+- Browser build: `npm install @relate/relate-wasm` (1.5.0). It opens only
+  `:memory:` or `opfs://`, inside a dedicated worker; load facts from JSON there.
+
+See `PLAN.md` for the remaining work and `docs/RESEARCH.md` for evidence and competitors.

@@ -1,0 +1,20 @@
+// R1: someone sold land that no earlier document gave them
+MATCH (s:Party)-[:GRANTOR]->(sale:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
+WHERE NOT (sale)-[:EXECUTED_UNDER]->(:Deed)
+OPTIONAL MATCH (s)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(c)
+  WHERE acq.type IN ['Sale','Gift','Partition','Release'] AND acq.date < sale.date
+OPTIONAL MATCH (s)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(c)
+WITH s, sale, c, count(acq) + count(pacq) AS sources
+WHERE sources = 0
+// the earliest deed in the packet is the starting document, not a break
+OPTIONAL MATCH (earlier:Deed)-[:CONVEYS]->(c) WHERE earlier.date < sale.date
+WITH s, sale, c, count(earlier) AS earlier_deeds
+WHERE earlier_deeds > 0
+OPTIONAL MATCH (sale)-[:CITED_IN]->(sp:SourcePage)
+OPTIONAL MATCH (c)-[:CITED_IN]->(cp:SourcePage)
+RETURN 'R1' AS rule, 'high' AS severity,
+  s.name + ' sold ' + c.label + ' on ' + toString(sale.date) + ', but no earlier document in the packet shows them getting it.' AS summary,
+  ['No deed, gift, partition or inheritance gives ' + c.label + ' to ' + s.name,
+   s.name + ' sold it anyway (' + toString(sale.date) + ')'] AS steps,
+  [x IN [cp.id, sp.id] WHERE x IS NOT NULL] AS pages,
+  'Ask for the document that made ' + s.name + ' the owner.' AS question

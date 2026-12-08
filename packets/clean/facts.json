@@ -1,0 +1,32 @@
+{
+  "name": "Survey 12/1, Navilur (fictional, no problems planted)",
+  "fictional": true,
+  "proposed_sale": {"seller": "anand", "parcel": "s12_1"},
+  "pages": [
+    {"id": "p01", "file": "pages/01-sale-deed-1998.md", "excerpt": "Gowda sells Survey No. 12/1, Navilur, measuring 6,000 sq ft, to Shanta"},
+    {"id": "p02", "file": "pages/02-mortgage-2008.md", "excerpt": "Shanta mortgages Survey No. 12/1 to Navilur Bank (fictional)"},
+    {"id": "p03", "file": "pages/03-discharge-2013.md", "excerpt": "Navilur Bank confirms the 2008 mortgage is fully repaid and discharged"},
+    {"id": "p04", "file": "pages/04-sale-deed-2015.md", "excerpt": "Shanta sells Survey No. 12/1 to Anand"}
+  ],
+  "parcels": [
+    {"id": "s12_1", "survey_no": "Survey No. 12/1", "village": "Navilur", "extent_sqft": 6000, "page": "p01"}
+  ],
+  "parties": [
+    {"id": "gowda", "name": "Gowda"},
+    {"id": "shanta", "name": "Shanta"},
+    {"id": "bank", "name": "Navilur Bank (fictional)"},
+    {"id": "anand", "name": "Anand"}
+  ],
+  "deeds": [
+    {"id": "d1998_sale", "type": "Sale", "doc_no": "NVL-1998-021", "date": "1998-02-11",
+     "grantors": ["gowda"], "grantees": ["shanta"], "parcel": "s12_1", "extent_sqft": 6000, "page": "p01"},
+    {"id": "d2008_mortgage", "type": "Mortgage", "doc_no": "NVL-2008-310", "date": "2008-06-03",
+     "grantors": ["shanta"], "grantees": ["bank"], "parcel": "s12_1", "page": "p02"},
+    {"id": "d2013_discharge", "type": "Discharge", "doc_no": "NVL-2013-077", "date": "2013-04-19",
+     "grantors": ["bank"], "grantees": ["shanta"], "parcel": "s12_1", "discharges": "d2008_mortgage", "page": "p03"},
+    {"id": "d2015_sale", "type": "Sale", "doc_no": "NVL-2015-140", "date": "2015-08-30",
+     "grantors": ["shanta"], "grantees": ["anand"], "parcel": "s12_1", "extent_sqft": 6000, "page": "p04"}
+  ],
+  "deaths": [],
+  "heirs": []
+}
