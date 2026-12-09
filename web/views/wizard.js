@@ -122,7 +122,7 @@ function stepOne(app, caseId) {
           "Plot Twist does not read scans or PDFs, and nothing is uploaded: your case stays in this browser."),
         el("li", {}, el("b", {}, "You get questions to ask, not a ruling on the land. "),
           `${RULE_FILES.length} fixed checks look for broken links. They can't tell if a paper is genuine, and this is not legal advice.`)),
-      el("p", { class: "hint" }, "Want to see one first? ", el("a", { href: "#/demo" }, "Explore the example investigation"),
+      el("p", { class: "hint" }, "Want to see one first? ", el("a", { href: "#/demo" }, "Watch the product demo"),
         " or open a ", el("a", { href: "#/cases" }, "fictional sample case"), ".")),
     el("form", { class: "wiz-form", novalidate: true, onsubmit: save },
       el("div", { class: "field" }, el("label", { for: "w-title" }, "Name for this check", req(true)), title,

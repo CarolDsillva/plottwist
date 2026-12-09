@@ -673,3 +673,21 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .scope li span { color: var(--muted); font-size: .92rem; }
 .ec-flags a.badge { color: #1a0705; text-decoration: none; }
 .ec-flags a.badge.t-cant_check { color: var(--ink); }
+
+/* The hero's "Explore an example investigation": a glowing pill with a light that runs
+   around its border. Reduced motion keeps the glow and stops the light. */
+@property --cta-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn.cta-demo { position: relative; isolation: isolate; display: inline-flex; gap: .55rem; align-items: center;
+  border: 1px solid rgba(159, 226, 192, .55); background: rgba(159, 226, 192, .14); color: var(--mint-text);
+  font-weight: 600; box-shadow: 0 0 0 4px rgba(159, 226, 192, .08), 0 0 28px rgba(159, 226, 192, .35);
+  animation: cta-glow 2.6s ease-in-out infinite; }
+.btn.cta-demo::before { content: ""; position: absolute; z-index: -1; inset: -2px; padding: 2px; border-radius: inherit;
+  background: conic-gradient(from var(--cta-spin), transparent 0 62%, var(--mint) 80%, #fff 86%, var(--mint) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: cta-spin 2.8s linear infinite; }
+.btn.cta-demo:hover { background: rgba(159, 226, 192, .24); color: #fff; }
+.cta-play { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--mint); color: #06100b; font-size: .62rem; padding-left: 2px; }
+@keyframes cta-spin { to { --cta-spin: 360deg; } }
+@keyframes cta-glow { 50% { box-shadow: 0 0 0 7px rgba(159, 226, 192, .05), 0 0 42px rgba(159, 226, 192, .55); } }

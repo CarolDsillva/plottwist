@@ -42,7 +42,7 @@ export async function renderLanding(root, app) {
         "commit to a purchase."),
       el("div", { class: "hero-ctas" },
         el("a", { href: "#/new", class: "btn primary big" }, "Start my property check"),
-        el("a", { href: "#/demo", class: "btn ghost big" }, "Explore an example investigation")),
+        el("a", { href: "#/demo", class: "btn big cta-demo" }, el("span", { class: "cta-play", "aria-hidden": "true" }, "▶"), "Watch the product demo")),
       el("p", { class: "hero-fine" }, "Free, runs in your browser, nothing uploaded. Sample data is fictional. Not legal advice."),
       el("figure", { class: "hero-stage" }, heroGraph,
         el("figcaption", {}, heroNote))),
@@ -136,7 +136,7 @@ export async function renderLanding(root, app) {
       el("h2", {}, "Watch it find the heir who never signed."),
       el("p", {}, "One fictional family plot in Karnataka, step by step, with the live graph at every step."),
       el("div", { class: "hero-ctas" },
-        el("a", { href: "#/demo", class: "btn primary big" }, "Explore an example investigation"),
+        el("a", { href: "#/demo", class: "btn primary big" }, "Watch the product demo"),
         el("a", { href: "#/new", class: "btn ghost big" }, "Start my property check"))),
 
     el("footer", { class: "l-foot" },

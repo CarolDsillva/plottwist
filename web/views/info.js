@@ -54,7 +54,7 @@ const how = () => [
     el("li", {}, "It only sees what you enter. A missing document can hide a problem; the \"What the papers cover\" list shows where."),
     el("li", {}, "It doesn't search any land registry, and it doesn't work out heirs' shares."),
     el("li", {}, "Region packs change the words and name clues, not the law. It is not legal advice.")),
-  el("p", {}, el("a", { class: "btn primary", href: "#/demo" }, "Explore an example investigation"), " ",
+  el("p", {}, el("a", { class: "btn primary", href: "#/demo" }, "Watch the product demo"), " ",
     el("a", { class: "btn", href: "#/new" }, "Start my property check")),
 ];
 
