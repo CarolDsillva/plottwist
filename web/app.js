@@ -32,7 +32,10 @@ const fetchText = async (path) => {
 };
 
 // ---- The worker (Relate WebAssembly) ----
-const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+// Bump BUILD whenever worker.js or what it imports changes: browsers cache files on GitHub
+// Pages, and an old cached worker answering the new app broke the landing graph once.
+const BUILD = "2026-12-09b";
+const worker = new Worker(new URL(`./worker.js?v=${BUILD}`, import.meta.url), { type: "module" });
 let pending = Promise.resolve();
 function ask(message) {
   // One request at a time: the worker keeps one graph open.
