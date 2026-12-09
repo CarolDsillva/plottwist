@@ -1,11 +1,14 @@
-// R7: an owner died still holding the land, and one of their heirs never signed it away
+// R7: an owner died still holding the land, the land then moved on (a later sale, or the sale
+// being checked), and one of their heirs never signed it away
 MATCH (o:Party)-[:DIED_ON]->(death:Event)
 MATCH (o)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(c:Parcel)
 WHERE acq.type IN ['Sale','Gift','Partition','Release','Inheritance'] AND acq.date < death.date
-OPTIONAL MATCH (o)-[:GRANTOR]->(own:Deed {type:'Sale'})-[:CONVEYS]->(c)
-  WHERE own.date < death.date
+OPTIONAL MATCH (o)-[:GRANTOR]->(own:Deed)-[:CONVEYS]->(c)
+  WHERE own.type IN ['Sale','Gift','Partition','Release'] AND own.date < death.date
 WITH o, death, c, count(own) AS sold_while_alive
 WHERE sold_while_alive = 0
+  AND size([(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later])
+    + size([(offer:Offer)-[:OF]->(c) | offer]) > 0
 MATCH (h:Party)-[hr:HEIR_OF]->(o)
 OPTIONAL MATCH (h)-[:GRANTOR]->(sig:Deed)-[:CONVEYS]->(c)
   WHERE sig.type IN ['Sale','Release','Gift','Partition'] AND sig.date > death.date

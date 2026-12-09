@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot Twist report: Corner lot, Pine Hollow County: nothing wrong (fictional)</title>
+<style>
+:root { --ink:#1d1d1f; --muted:#5f6368; --line:#dadce0; --bg:#fafaf7;
+        --stop:#b3261e; --ask:#9a5b00; --inc:#4a4f57; --ok:#1e6b3a; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       color:var(--ink); background:var(--bg); }
+main { max-width:820px; margin:0 auto; padding:24px 20px 48px; }
+.banner { background:#fff3cd; border:1px solid #e6c65c; padding:10px 14px; border-radius:6px;
+          font-size:14px; }
+h1 { font-size:22px; margin:20px 0 4px; }
+.sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+.verdict { border-radius:8px; padding:18px 20px; color:#fff; margin-bottom:24px; }
+.verdict b { display:block; font-size:28px; letter-spacing:.02em; }
+.v-STOP { background:var(--stop); } .v-ASK { background:var(--ask); }
+.v-INCOMPLETE { background:var(--inc); } .v-NO { background:var(--ok); }
+.flag { background:#fff; border:1px solid var(--line); border-left-width:6px; border-radius:6px;
+        padding:14px 16px; margin:0 0 16px; }
+.s-high { border-left-color:var(--stop); } .s-medium { border-left-color:var(--ask); }
+.s-cant_check { border-left-color:var(--inc); }
+.tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:10px; color:#fff;
+       margin-right:6px; }
+.t-high { background:var(--stop); } .t-medium { background:var(--ask); }
+.t-cant_check { background:var(--inc); }
+.summary { font-weight:600; margin:8px 0; }
+ol.chain { list-style:none; padding:0; margin:10px 0; }
+ol.chain li { position:relative; padding:6px 10px 6px 30px; margin:0; }
+ol.chain li::before { content:""; position:absolute; left:10px; top:13px; width:9px; height:9px;
+                      border-radius:50%; background:var(--muted); }
+ol.chain li:not(:last-child)::after { content:""; position:absolute; left:14px; top:22px;
+                                      bottom:-8px; width:1px; background:var(--muted); }
+.ask { background:#f1f3f4; padding:8px 12px; border-radius:6px; margin-top:10px; }
+.pages a { margin-right:8px; }
+h2 { font-size:18px; margin:32px 0 12px; border-top:1px solid var(--line); padding-top:20px; }
+.page { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 14px;
+        margin:0 0 10px; }
+.page:target { outline:3px solid #f2b400; }
+.page pre { white-space:pre-wrap; font:14px/1.5 ui-monospace, Consolas, monospace; margin:8px 0 0; }
+.file { color:var(--muted); font-size:13px; }
+footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px solid var(--line);
+         padding-top:12px; }
+@media print { body { background:#fff; } .verdict, .tag { print-color-adjust:exact;
+               -webkit-print-color-adjust:exact; } .flag { break-inside:avoid; } }
+
+/* The chain of documents (drawn by chain.js). Colours reuse the verdict variables. */
+.timeline { list-style:none; margin:8px 0 28px; padding:0 0 0 18px; border-left:3px solid var(--line); }
+.step { position:relative; margin:0 0 10px; padding:8px 12px; background:#fff;
+        border:1px solid var(--line); border-radius:6px; }
+.step::before { content:""; position:absolute; left:-27px; top:13px; width:13px; height:13px;
+                border-radius:50%; background:var(--line); border:2px solid var(--bg); }
+.step.k-death { background:#f1f1ee; font-style:italic; }
+.step.k-offer { border-style:dashed; }
+.step.s-high { border:2px solid var(--stop); background:#fdf1f0; }
+.step.s-medium { border:2px solid var(--ask); background:#fdf6ea; }
+.step.s-cant_check { border:2px dashed var(--inc); }
+.step.s-high::before { background:var(--stop); } .step.s-medium::before { background:var(--ask); }
+.step.s-cant_check::before { background:var(--inc); }
+.step-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.step-head .when { font-variant-numeric:tabular-nums; color:var(--muted); min-width:6.5em; }
+.step-line { margin-top:2px; }
+.step-meta { font-size:13px; color:var(--muted); margin-top:2px; }
+.badge { font-size:12px; font-weight:700; padding:0 7px; border-radius:10px; color:#fff; text-decoration:none; }
+.flag:target { outline:3px solid #1a5fb4; }
+@media print { .step { break-inside:avoid; } .step, .badge { print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  
+
+  <h1>Corner lot, Pine Hollow County: nothing wrong (fictional)</h1>
+  <p class="sub">Plot Twist checks, version 0.1.0. Each problem below is a chain of steps
+    taken from the documents, with links to the pages it came from.</p>
+
+  <div class="verdict v-NO">
+    <b>NO PROBLEMS FOUND</b>
+    These checks found no problems in the papers given. That does not mean the title is safe; it only means these checks passed.
+  </div>
+
+  
+  <h2>The chain of documents</h2>
+  <p class="sub">Every document in date order. A coloured mark means a finding below points at it.</p>
+  <div id="chain"><noscript>Turn on JavaScript to see the chain drawn here; the findings below are complete without it.</noscript></div>
+  <script type="application/json" id="chain-data">{"flags": [], "rows": [{"date": "2004-09-01", "doc_no": "2004-033311", "givers": ["Elena R. Diaz"], "id": "d2004", "kind": "deed", "on_behalf_of": null, "page": "p002", "parcel": "APN 104-102-005, Pine Hollow County", "takers": ["Samuel Park Jr."], "type": "Sale"}, {"date": "2004-09-01", "doc_no": "2004-033312", "givers": ["Samuel Park Jr."], "id": "loan", "kind": "deed", "on_behalf_of": null, "page": "p003", "parcel": "APN 104-102-005, Pine Hollow County", "takers": ["Pine Hollow Savings (fictional)"], "type": "Lien"}, {"date": "2019-05-20", "doc_no": "2019-012004", "givers": ["Pine Hollow Savings (fictional)"], "id": "paid", "kind": "deed", "on_behalf_of": null, "page": "p004", "parcel": "APN 104-102-005, Pine Hollow County", "takers": ["Samuel Park Jr."], "type": "LienRelease"}, {"date": "2020-07-15", "doc_no": "2020-018765", "givers": ["Samuel Park Jr."], "id": "d2020", "kind": "deed", "on_behalf_of": null, "page": "p005", "parcel": "APN 104-102-005, Pine Hollow County", "takers": ["Thao Nguyen"], "type": "Sale"}, {"date": null, "doc_no": null, "givers": ["Thao Nguyen"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p006", "parcel": "APN 104-102-005, Pine Hollow County", "takers": [], "type": "Offer"}]}</script>
+  <script type="module">
+// Draws "the chain": every document in date order, with the findings that point at it.
+// One file, used twice: inlined into the HTML report, and imported by the browser demo.
+// It only displays what the checks already found; it decides nothing.
+
+const RANK = { high: 0, medium: 1, cant_check: 2 };
+
+const WHAT = {
+  Sale: "Sale", Gift: "Gift", Partition: "Partition", Release: "Release of share",
+  POA: "Power of attorney", Revocation: "Power of attorney cancelled",
+  Lien: "Loan secured on the land", LienRelease: "Loan repaid", Inheritance: "Inheritance",
+};
+
+// Pure: chain rows + findings -> plain steps to draw. Tested in Node.
+// A finding points at a deed through its `deeds`, and at a death through its `pages`.
+export function chainSteps(rows, flags) {
+  return rows.map((r) => {
+    const hits = flags
+      .map((f, i) => ({ f, n: i + 1 }))
+      .filter(({ f }) => (r.kind === "deed" ? f.deeds.includes(r.id)
+                          : r.kind === "death" && r.page ? f.pages.includes(r.page) : false));
+    const worst = hits.map(({ f }) => f.severity).sort((a, b) => (RANK[a] ?? 9) - (RANK[b] ?? 9))[0];
+    const who = r.givers.join(", ");
+    let title; let line;
+    if (r.kind === "death") {
+      title = `${who} died`;
+      line = "";
+    } else if (r.kind === "offer") {
+      title = "Now: the sale you are checking";
+      line = `${who} offers ${r.parcel ?? "the land"} for sale`;
+    } else {
+      title = WHAT[r.type] ?? r.type;
+      line = `${who} → ${r.takers.join(", ")}`;
+      if (r.on_behalf_of) line += ` (signed for ${r.on_behalf_of}, using a power of attorney)`;
+    }
+    return {
+      kind: r.kind,
+      date: r.kind === "offer" ? "" : (r.date ?? "date missing"),
+      title,
+      line,
+      parcel: r.kind === "deed" ? (r.parcel ?? "") : "",
+      docNo: r.doc_no ?? "",
+      page: r.page ?? "",
+      severity: worst ?? "",
+      badges: hits.map(({ f, n }) => ({ rule: f.rule, severity: f.severity, href: `#f${n}` })),
+    };
+  });
+}
+
+// DOM: text only ever goes in through textContent, so document text can't inject HTML.
+export function drawChain(doc, steps) {
+  const el = (tag, cls, text) => {
+    const n = doc.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const ol = el("ol", "timeline");
+  for (const s of steps) {
+    const li = el("li", `step k-${s.kind}${s.severity ? ` s-${s.severity}` : ""}`);
+    const head = el("div", "step-head");
+    if (s.date) head.append(el("span", "when", s.date));
+    head.append(el("b", "", s.title));
+    for (const b of s.badges) {
+      const a = el("a", `badge t-${b.severity}`, b.rule);
+      a.href = b.href;
+      a.title = `Finding ${b.href.slice(2)} (${b.rule}) points at this document`;
+      head.append(a);
+    }
+    li.append(head);
+    if (s.line) li.append(el("div", "step-line", s.line));
+    const meta = [s.parcel, s.docNo].filter(Boolean).join(" · ");
+    if (meta || s.page) {
+      const m = el("div", "step-meta", meta);
+      if (s.page) {
+        if (meta) m.append(" · ");
+        const a = el("a", "", `page ${s.page}`);
+        a.href = `#${s.page}`;
+        m.append(a);
+      }
+      li.append(m);
+    }
+    ol.append(li);
+  }
+  return ol;
+}
+const data = JSON.parse(document.getElementById("chain-data").textContent);
+document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags)));
+  </script>
+  <h2>Findings</h2>
+  
+
+  
+
+  <h2>Source pages</h2>
+  
+  <div class="page" id="p001">
+    <b>p001</b> <span class="file">pages/001-parcel-record-104-102-005.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Parcel record 104-102-005
+
+APN 104-102-005, Pine Hollow County measures 7,200 sq ft.
+</pre>
+  </div>
+  
+  <div class="page" id="p002">
+    <b>p002</b> <span class="file">pages/002-warranty-deed-2004-033311.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Warranty deed 2004-033311
+
+Elena R. Diaz sells APN 104-102-005, Pine Hollow County to Samuel Park Jr..
+
+Recorded at the County recorder as 2004-033311 on 2004-09-01.
+</pre>
+  </div>
+  
+  <div class="page" id="p003">
+    <b>p003</b> <span class="file">pages/003-deed-of-trust-2004-033312.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Deed of trust 2004-033312
+
+Samuel Park Jr. pledges APN 104-102-005, Pine Hollow County as security for a loan from Pine Hollow Savings (fictional).
+
+Recorded at the County recorder as 2004-033312 on 2004-09-01.
+</pre>
+  </div>
+  
+  <div class="page" id="p004">
+    <b>p004</b> <span class="file">pages/004-deed-of-reconveyance-2019-012004.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Deed of reconveyance 2019-012004
+
+Pine Hollow Savings (fictional) confirms the loan secured on APN 104-102-005, Pine Hollow County is fully repaid.
+
+Recorded at the County recorder as 2019-012004 on 2019-05-20.
+</pre>
+  </div>
+  
+  <div class="page" id="p005">
+    <b>p005</b> <span class="file">pages/005-warranty-deed-2020-018765.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Warranty deed 2020-018765
+
+Samuel Park Jr. sells APN 104-102-005, Pine Hollow County to Thao Nguyen.
+
+Recorded at the County recorder as 2020-018765 on 2020-07-15.
+</pre>
+  </div>
+  
+  <div class="page" id="p006">
+    <b>p006</b> <span class="file">pages/006-sale-offer-being-checked.md</span>
+    <pre>**FICTIONAL SAMPLE DOCUMENT.** Made up for Plot Twist. Every person, place and number is invented. Not a real record.
+
+# Sale offer being checked
+
+Thao Nguyen offers APN 104-102-005, Pine Hollow County for sale.
+</pre>
+  </div>
+  
+
+  <footer>
+    This is not legal advice. Plot Twist only checks the papers it was given, using fixed rules
+    (no AI decides the verdict). A property lawyer should review any land purchase.
+  </footer>
+</main>
+</body>
+</html>

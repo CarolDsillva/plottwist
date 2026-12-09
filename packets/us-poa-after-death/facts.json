@@ -1,0 +1,131 @@
+{
+  "name": "House lot, Pine Hollow County: power of attorney used after death (fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "cho",
+    "parcel": "lot31",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-104-318-031.md",
+      "excerpt": "APN 104-318-031, Pine Hollow County measures 9,600 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-1999-021877.md",
+      "excerpt": "Robert T. Hale sells APN 104-318-031, Pine Hollow County to Margaret A. Ellis."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-power-of-attorney-2015-008120.md",
+      "excerpt": "Margaret A. Ellis appoints Kevin J. Ellis to sign documents on their behalf."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-death-record-margaret-a-ellis.md",
+      "excerpt": "Margaret A. Ellis died on 2019-11-30."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-warranty-deed-2022-004590.md",
+      "excerpt": "Margaret A. Ellis sells APN 104-318-031, Pine Hollow County to Brian Cho."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Brian Cho offers APN 104-318-031, Pine Hollow County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "lot31",
+      "parcel_id": "104-318-031",
+      "place": "Pine Hollow County",
+      "area": 9600,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "hale",
+      "name": "Robert T. Hale",
+      "clues": {
+        "middle": "T"
+      }
+    },
+    {
+      "id": "ellis",
+      "name": "Margaret A. Ellis",
+      "clues": {
+        "middle": "A"
+      }
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin J. Ellis",
+      "clues": {
+        "middle": "J"
+      }
+    },
+    {
+      "id": "cho",
+      "name": "Brian Cho"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d1999",
+      "type": "Sale",
+      "doc_no": "1999-021877",
+      "date": "1999-06-10",
+      "grantors": [
+        "hale"
+      ],
+      "grantees": [
+        "ellis"
+      ],
+      "parcel": "lot31",
+      "page": "p002"
+    },
+    {
+      "id": "poa",
+      "type": "POA",
+      "doc_no": "2015-008120",
+      "date": "2015-03-02",
+      "grantors": [
+        "ellis"
+      ],
+      "grantees": [
+        "kevin"
+      ],
+      "page": "p003"
+    },
+    {
+      "id": "d2022",
+      "type": "Sale",
+      "doc_no": "2022-004590",
+      "date": "2022-02-18",
+      "grantors": [
+        "ellis"
+      ],
+      "grantees": [
+        "cho"
+      ],
+      "parcel": "lot31",
+      "under_poa": "poa",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "ellis",
+      "date": "2019-11-30",
+      "page": "p004"
+    }
+  ],
+  "heirs": []
+}

@@ -1,0 +1,134 @@
+{
+  "name": "Title 1187, Mwiti Ridge: the same owner sold it twice (fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "mwangi",
+    "parcel": "t1187",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-1187.md",
+      "excerpt": "Mwiti Ridge/1187 measures 0.8 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-transmission-2005-0001.md",
+      "excerpt": "Mwiti Ridge/1187 passes from the late Joseph Kamau to Njeri Wanjiru Kamau."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-joseph-kamau.md",
+      "excerpt": "Joseph Kamau died on 2004-12-01."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-transfer-2012-0002.md",
+      "excerpt": "Njeri Wanjiru Kamau sells Mwiti Ridge/1187 to Peter Otieno Ouma."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-transfer-2016-0003.md",
+      "excerpt": "Njeri Wanjiru Kamau sells Mwiti Ridge/1187 to Grace Mwangi."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Grace Mwangi offers Mwiti Ridge/1187 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "t1187",
+      "parcel_id": "1187",
+      "place": "Mwiti Ridge",
+      "area": 0.8,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "njeri",
+      "name": "Njeri Wanjiru Kamau",
+      "clues": {
+        "surnames": "Wanjiru Kamau"
+      }
+    },
+    {
+      "id": "kamau",
+      "name": "Joseph Kamau",
+      "clues": {
+        "surnames": "Kamau"
+      }
+    },
+    {
+      "id": "otieno",
+      "name": "Peter Otieno Ouma",
+      "clues": {
+        "surnames": "Otieno Ouma"
+      }
+    },
+    {
+      "id": "mwangi",
+      "name": "Grace Mwangi",
+      "clues": {
+        "surnames": "Mwangi"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d2005",
+      "type": "Inheritance",
+      "doc_no": "2005-0001",
+      "date": "2005-07-19",
+      "grantors": [
+        "kamau"
+      ],
+      "grantees": [
+        "njeri"
+      ],
+      "parcel": "t1187",
+      "page": "p002"
+    },
+    {
+      "id": "d2012",
+      "type": "Sale",
+      "doc_no": "2012-0002",
+      "date": "2012-03-08",
+      "grantors": [
+        "njeri"
+      ],
+      "grantees": [
+        "otieno"
+      ],
+      "parcel": "t1187",
+      "page": "p004"
+    },
+    {
+      "id": "d2016",
+      "type": "Sale",
+      "doc_no": "2016-0003",
+      "date": "2016-09-27",
+      "grantors": [
+        "njeri"
+      ],
+      "grantees": [
+        "mwangi"
+      ],
+      "parcel": "t1187",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "kamau",
+      "date": "2004-12-01",
+      "page": "p003"
+    }
+  ],
+  "heirs": []
+}

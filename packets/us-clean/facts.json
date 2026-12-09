@@ -1,0 +1,137 @@
+{
+  "name": "Corner lot, Pine Hollow County: nothing wrong (fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "nguyen",
+    "parcel": "lot5",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-104-102-005.md",
+      "excerpt": "APN 104-102-005, Pine Hollow County measures 7,200 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-2004-033311.md",
+      "excerpt": "Elena R. Diaz sells APN 104-102-005, Pine Hollow County to Samuel Park Jr.."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-deed-of-trust-2004-033312.md",
+      "excerpt": "Samuel Park Jr. pledges APN 104-102-005, Pine Hollow County as security for a loan from Pine Hollow Savings (fictional)."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-deed-of-reconveyance-2019-012004.md",
+      "excerpt": "Pine Hollow Savings (fictional) confirms the loan secured on APN 104-102-005, Pine Hollow County is fully repaid."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-warranty-deed-2020-018765.md",
+      "excerpt": "Samuel Park Jr. sells APN 104-102-005, Pine Hollow County to Thao Nguyen."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Thao Nguyen offers APN 104-102-005, Pine Hollow County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "lot5",
+      "parcel_id": "104-102-005",
+      "place": "Pine Hollow County",
+      "area": 7200,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "diaz",
+      "name": "Elena R. Diaz",
+      "clues": {
+        "middle": "R"
+      }
+    },
+    {
+      "id": "park",
+      "name": "Samuel Park Jr.",
+      "clues": {
+        "suffix": "Jr"
+      }
+    },
+    {
+      "id": "bank",
+      "name": "Pine Hollow Savings (fictional)"
+    },
+    {
+      "id": "nguyen",
+      "name": "Thao Nguyen"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d2004",
+      "type": "Sale",
+      "doc_no": "2004-033311",
+      "date": "2004-09-01",
+      "grantors": [
+        "diaz"
+      ],
+      "grantees": [
+        "park"
+      ],
+      "parcel": "lot5",
+      "page": "p002"
+    },
+    {
+      "id": "loan",
+      "type": "Lien",
+      "doc_no": "2004-033312",
+      "date": "2004-09-01",
+      "grantors": [
+        "park"
+      ],
+      "grantees": [
+        "bank"
+      ],
+      "parcel": "lot5",
+      "page": "p003"
+    },
+    {
+      "id": "paid",
+      "type": "LienRelease",
+      "doc_no": "2019-012004",
+      "date": "2019-05-20",
+      "grantors": [
+        "bank"
+      ],
+      "grantees": [
+        "park"
+      ],
+      "parcel": "lot5",
+      "releases": "loan",
+      "page": "p004"
+    },
+    {
+      "id": "d2020",
+      "type": "Sale",
+      "doc_no": "2020-018765",
+      "date": "2020-07-15",
+      "grantors": [
+        "park"
+      ],
+      "grantees": [
+        "nguyen"
+      ],
+      "parcel": "lot5",
+      "page": "p005"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

@@ -40,3 +40,10 @@ def test_rule_files_use_no_region_specific_words(path):
     text = _code(path).lower()
     found = sorted(w for w in _region_words() if re.search(rf"(?<![a-z]){re.escape(w)}(?![a-z])", text))
     assert not found, f"{path.name} uses region words {found}; move them to regions/*.json"
+
+
+def test_every_sample_page_carries_the_fictional_banner():
+    pages = sorted((ROOT / "packets").glob("*/pages/*.md"))
+    assert len(pages) > 300
+    for page in pages:
+        assert "FICTIONAL SAMPLE DOCUMENT" in page.read_text(encoding="utf-8"), page

@@ -1,0 +1,6839 @@
+{
+  "name": "Kerekodi village: full land records, seed 7 (fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "v071",
+    "parcel": "c118",
+    "page": "p293"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-92-1.md",
+      "excerpt": "Survey No. 92/1, Kerekodi measures 5,400 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-sale-deed-krk-1989-0001.md",
+      "excerpt": "Anand s/o Krishnappa sells Survey No. 92/1, Kerekodi to Byregowda s/o Kempaiah."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-mortgage-krk-1993-0002.md",
+      "excerpt": "Byregowda s/o Kempaiah pledges Survey No. 92/1, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-mortgage-discharged-krk-1996-0003.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 92/1, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-gift-deed-krk-2000-0004.md",
+      "excerpt": "Byregowda s/o Kempaiah gives Survey No. 92/1, Kerekodi to Chikkanna s/o Byregowda as a gift."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-parcel-record-48-4.md",
+      "excerpt": "Survey No. 48/4, Kerekodi measures 10,800 sq ft."
+    },
+    {
+      "id": "p007",
+      "file": "pages/007-sale-deed-krk-1975-0005.md",
+      "excerpt": "Siddappa s/o Nagaraj sells Survey No. 48/4, Kerekodi to Chandrashekar s/o Byregowda."
+    },
+    {
+      "id": "p008",
+      "file": "pages/008-sale-deed-krk-1979-0006.md",
+      "excerpt": "Chandrashekar s/o Byregowda sells Survey No. 48/4, Kerekodi to Krishnappa s/o Nagaraj."
+    },
+    {
+      "id": "p009",
+      "file": "pages/009-mortgage-krk-1986-0007.md",
+      "excerpt": "Krishnappa s/o Nagaraj pledges Survey No. 48/4, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p010",
+      "file": "pages/010-mortgage-discharged-krk-1991-0008.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 48/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p011",
+      "file": "pages/011-parcel-record-111-3.md",
+      "excerpt": "Survey No. 111/3, Kerekodi measures 3,500 sq ft."
+    },
+    {
+      "id": "p012",
+      "file": "pages/012-partition-deed-krk-1993-0009.md",
+      "excerpt": "Byregowda s/o Manjunath divides family land; Survey No. 111/3, Kerekodi goes to Harish s/o Mahadev."
+    },
+    {
+      "id": "p013",
+      "file": "pages/013-sale-deed-krk-1997-0010.md",
+      "excerpt": "Harish s/o Mahadev sells Survey No. 111/3, Kerekodi to Byregowda s/o Basavaraj."
+    },
+    {
+      "id": "p014",
+      "file": "pages/014-parcel-record-22-3.md",
+      "excerpt": "Survey No. 22/3, Kerekodi measures 23,600 sq ft."
+    },
+    {
+      "id": "p015",
+      "file": "pages/015-partition-deed-krk-1985-0011.md",
+      "excerpt": "Basavaraj s/o Puttaswamy divides family land; Survey No. 22/3, Kerekodi goes to Srinivas s/o Venkatesh."
+    },
+    {
+      "id": "p016",
+      "file": "pages/016-gift-deed-krk-1988-0012.md",
+      "excerpt": "Srinivas s/o Venkatesh gives Survey No. 22/3, Kerekodi to Suresh s/o Srinivas as a gift."
+    },
+    {
+      "id": "p017",
+      "file": "pages/017-parcel-record-28-3.md",
+      "excerpt": "Survey No. 28/3, Kerekodi measures 18,700 sq ft."
+    },
+    {
+      "id": "p018",
+      "file": "pages/018-partition-deed-krk-1985-0013.md",
+      "excerpt": "Krishnappa s/o Sannaiah divides family land; Survey No. 28/3, Kerekodi goes to Javaregowda s/o Yogesh."
+    },
+    {
+      "id": "p019",
+      "file": "pages/019-mortgage-krk-1990-0014.md",
+      "excerpt": "Javaregowda s/o Yogesh pledges Survey No. 28/3, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p020",
+      "file": "pages/020-mortgage-discharged-krk-1992-0015.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 28/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p021",
+      "file": "pages/021-mortgage-krk-1995-0016.md",
+      "excerpt": "Javaregowda s/o Yogesh pledges Survey No. 28/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p022",
+      "file": "pages/022-mortgage-discharged-krk-2001-0017.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 28/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p023",
+      "file": "pages/023-parcel-record-147-1.md",
+      "excerpt": "Survey No. 147/1, Kerekodi measures 6,000 sq ft."
+    },
+    {
+      "id": "p024",
+      "file": "pages/024-partition-deed-krk-1983-0018.md",
+      "excerpt": "Suresh s/o Harish divides family land; Survey No. 147/1, Kerekodi goes to Yogesh s/o Srinivas."
+    },
+    {
+      "id": "p025",
+      "file": "pages/025-mortgage-krk-1988-0019.md",
+      "excerpt": "Yogesh s/o Srinivas pledges Survey No. 147/1, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p026",
+      "file": "pages/026-mortgage-discharged-krk-1993-0020.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 147/1, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p027",
+      "file": "pages/027-parcel-record-34-3.md",
+      "excerpt": "Survey No. 34/3, Kerekodi measures 15,900 sq ft."
+    },
+    {
+      "id": "p028",
+      "file": "pages/028-partition-deed-krk-1975-0021.md",
+      "excerpt": "Thimmaiah s/o Honnappa divides family land; Survey No. 34/3, Kerekodi goes to Mahadev s/o Honnappa."
+    },
+    {
+      "id": "p029",
+      "file": "pages/029-general-power-of-attorney-gpa-krk-1978-0.md",
+      "excerpt": "Mahadev s/o Honnappa appoints Mohan s/o Basavaraj to sign documents on their behalf."
+    },
+    {
+      "id": "p030",
+      "file": "pages/030-death-record-mahadev.md",
+      "excerpt": "Mahadev s/o Honnappa died on 1980-05-17."
+    },
+    {
+      "id": "p031",
+      "file": "pages/031-sale-deed-krk-1982-0023.md",
+      "excerpt": "Mohan s/o Basavaraj sells Survey No. 34/3, Kerekodi to Yashoda d/o Harish."
+    },
+    {
+      "id": "p032",
+      "file": "pages/032-parcel-record-103-3.md",
+      "excerpt": "Survey No. 103/3, Kerekodi measures 13,800 sq ft."
+    },
+    {
+      "id": "p033",
+      "file": "pages/033-sale-deed-krk-1996-0024.md",
+      "excerpt": "Venkatesh s/o Ningappa sells Survey No. 103/3, Kerekodi to Ningappa s/o Prakash."
+    },
+    {
+      "id": "p034",
+      "file": "pages/034-mortgage-krk-2000-0025.md",
+      "excerpt": "Ningappa s/o Prakash pledges Survey No. 103/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p035",
+      "file": "pages/035-mortgage-discharged-krk-2004-0026.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 103/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p036",
+      "file": "pages/036-sale-deed-krk-2010-0027.md",
+      "excerpt": "Ningappa s/o Prakash sells Survey No. 103/3, Kerekodi to Harish s/o Raghu."
+    },
+    {
+      "id": "p037",
+      "file": "pages/037-mortgage-krk-2014-0028.md",
+      "excerpt": "Harish s/o Raghu pledges Survey No. 103/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p038",
+      "file": "pages/038-mortgage-discharged-krk-2018-0029.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 103/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p039",
+      "file": "pages/039-parcel-record-24-1.md",
+      "excerpt": "Survey No. 24/1, Kerekodi measures 22,200 sq ft."
+    },
+    {
+      "id": "p040",
+      "file": "pages/040-partition-deed-krk-1993-0030.md",
+      "excerpt": "Doddaiah s/o Lokesh divides family land; Survey No. 24/1, Kerekodi goes to Ningappa s/o Muniyappa."
+    },
+    {
+      "id": "p041",
+      "file": "pages/041-death-record-ningappa.md",
+      "excerpt": "Ningappa s/o Muniyappa died on 1999-03-19."
+    },
+    {
+      "id": "p042",
+      "file": "pages/042-heirs-of-ningappa.md",
+      "excerpt": "The legal heirs of the late Ningappa s/o Muniyappa are: Mahadev s/o Ningappa, Kalappa s/o Ningappa."
+    },
+    {
+      "id": "p043",
+      "file": "pages/043-inheritance-mutation-krk-2001-0031.md",
+      "excerpt": "Survey No. 24/1, Kerekodi passes from the late Ningappa s/o Muniyappa to Mahadev s/o Ningappa and Kalappa s/o Ningappa."
+    },
+    {
+      "id": "p044",
+      "file": "pages/044-sale-deed-krk-2006-0032.md",
+      "excerpt": "Mahadev s/o Ningappa and Kalappa s/o Ningappa sells Survey No. 24/1, Kerekodi to Harish s/o Chandrashekar."
+    },
+    {
+      "id": "p045",
+      "file": "pages/045-sale-deed-krk-2008-0033.md",
+      "excerpt": "Harish s/o Chandrashekar sells Survey No. 24/1, Kerekodi to Puttamma w/o Hanumanthappa."
+    },
+    {
+      "id": "p046",
+      "file": "pages/046-parcel-record-139-3.md",
+      "excerpt": "Survey No. 139/3, Kerekodi measures 28,000 sq ft."
+    },
+    {
+      "id": "p047",
+      "file": "pages/047-sale-deed-krk-1978-0034.md",
+      "excerpt": "Hanumanthappa s/o Manjunath sells Survey No. 139/3, Kerekodi to Hemavathi w/o Anand."
+    },
+    {
+      "id": "p048",
+      "file": "pages/048-sale-deed-krk-1983-0035.md",
+      "excerpt": "Hemavathi w/o Anand sells Survey No. 139/3, Kerekodi to Javaregowda s/o Hanumanthappa."
+    },
+    {
+      "id": "p049",
+      "file": "pages/049-sale-deed-krk-1988-0036.md",
+      "excerpt": "Javaregowda s/o Hanumanthappa sells Survey No. 139/3, Kerekodi to Chandrashekar s/o Puttaswamy."
+    },
+    {
+      "id": "p050",
+      "file": "pages/050-gift-deed-krk-1990-0037.md",
+      "excerpt": "Chandrashekar s/o Puttaswamy gives Survey No. 139/3, Kerekodi to Sannaiah s/o Chandrashekar as a gift."
+    },
+    {
+      "id": "p051",
+      "file": "pages/051-parcel-record-64-1.md",
+      "excerpt": "Survey No. 64/1, Kerekodi measures 15,100 sq ft."
+    },
+    {
+      "id": "p052",
+      "file": "pages/052-partition-deed-krk-1975-0038.md",
+      "excerpt": "Nagaraj s/o Chikkanna divides family land; Survey No. 64/1, Kerekodi goes to Gowramma w/o Mallikarjun."
+    },
+    {
+      "id": "p053",
+      "file": "pages/053-gift-deed-krk-1981-0039.md",
+      "excerpt": "Gowramma w/o Mallikarjun gives Survey No. 64/1, Kerekodi to Chikkanna s/o Gowramma as a gift."
+    },
+    {
+      "id": "p054",
+      "file": "pages/054-gift-deed-krk-1989-0040.md",
+      "excerpt": "Chikkanna s/o Gowramma gives Survey No. 64/1, Kerekodi to Honnappa s/o Chikkanna as a gift."
+    },
+    {
+      "id": "p055",
+      "file": "pages/055-sale-deed-krk-1992-0041.md",
+      "excerpt": "Honnappa s/o Chikkanna sells Survey No. 64/1, Kerekodi to Leela d/o Anand."
+    },
+    {
+      "id": "p056",
+      "file": "pages/056-parcel-record-19-1.md",
+      "excerpt": "Survey No. 19/1, Kerekodi measures 10,300 sq ft."
+    },
+    {
+      "id": "p057",
+      "file": "pages/057-sale-deed-krk-1997-0042.md",
+      "excerpt": "Hanumanthappa s/o Krishnappa sells Survey No. 19/1, Kerekodi to Raghu s/o Chandrashekar."
+    },
+    {
+      "id": "p058",
+      "file": "pages/058-sale-deed-krk-2001-0043.md",
+      "excerpt": "Raghu s/o Chandrashekar sells Survey No. 19/1, Kerekodi to Kamala d/o Mahadev."
+    },
+    {
+      "id": "p059",
+      "file": "pages/059-sale-deed-krk-2004-0044.md",
+      "excerpt": "Raghu s/o Chandrashekar sells Survey No. 19/1, Kerekodi to Pushpa w/o Javaregowda."
+    },
+    {
+      "id": "p060",
+      "file": "pages/060-parcel-record-32-3.md",
+      "excerpt": "Survey No. 32/3, Kerekodi measures 3,300 sq ft."
+    },
+    {
+      "id": "p061",
+      "file": "pages/061-sale-deed-krk-1974-0045.md",
+      "excerpt": "Lokesh s/o Honnappa sells Survey No. 32/3, Kerekodi to Leela d/o Chikkanna."
+    },
+    {
+      "id": "p062",
+      "file": "pages/062-mortgage-krk-1978-0046.md",
+      "excerpt": "Leela d/o Chikkanna pledges Survey No. 32/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p063",
+      "file": "pages/063-sale-deed-krk-1981-0047.md",
+      "excerpt": "Leela d/o Chikkanna sells Survey No. 32/3, Kerekodi to Shantha d/o Siddappa."
+    },
+    {
+      "id": "p064",
+      "file": "pages/064-parcel-record-121-4.md",
+      "excerpt": "Survey No. 121/4, Kerekodi measures 15,600 sq ft."
+    },
+    {
+      "id": "p065",
+      "file": "pages/065-sale-deed-krk-1976-0048.md",
+      "excerpt": "Anand s/o Basavaraj sells Survey No. 121/4, Kerekodi to Kempaiah s/o Javaregowda."
+    },
+    {
+      "id": "p066",
+      "file": "pages/066-sale-deed-krk-1979-0049.md",
+      "excerpt": "Kempaiah s/o Javaregowda sells Survey No. 121/4, Kerekodi to Sharada d/o Suresh."
+    },
+    {
+      "id": "p067",
+      "file": "pages/067-sale-deed-krk-1980-0050.md",
+      "excerpt": "Sharadha d/o Suresh sells Survey No. 121/4, Kerekodi to Girija w/o Rangappa."
+    },
+    {
+      "id": "p068",
+      "file": "pages/068-mortgage-krk-1987-0051.md",
+      "excerpt": "Girija w/o Rangappa pledges Survey No. 121/4, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p069",
+      "file": "pages/069-mortgage-discharged-krk-1989-0052.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 121/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p070",
+      "file": "pages/070-parcel-record-117-3.md",
+      "excerpt": "Survey No. 117/3, Kerekodi measures 29,500 sq ft."
+    },
+    {
+      "id": "p071",
+      "file": "pages/071-partition-deed-krk-1992-0053.md",
+      "excerpt": "Ravi s/o Harish divides family land; Survey No. 117/3, Kerekodi goes to Girish s/o Chikkanna."
+    },
+    {
+      "id": "p072",
+      "file": "pages/072-mortgage-krk-1994-0054.md",
+      "excerpt": "Girish s/o Chikkanna pledges Survey No. 117/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p073",
+      "file": "pages/073-mortgage-discharged-krk-1997-0055.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 117/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p074",
+      "file": "pages/074-parcel-record-27-4.md",
+      "excerpt": "Survey No. 27/4, Kerekodi measures 27,700 sq ft."
+    },
+    {
+      "id": "p075",
+      "file": "pages/075-sale-deed-krk-1998-0056.md",
+      "excerpt": "Thimmaiah s/o Venkatesh sells Survey No. 27/4, Kerekodi to Gangadhar s/o Javaregowda."
+    },
+    {
+      "id": "p076",
+      "file": "pages/076-sale-deed-krk-2001-0057.md",
+      "excerpt": "Gangadhar s/o Javaregowda sells Survey No. 27/4, Kerekodi to Ramaiah s/o Nagaraj."
+    },
+    {
+      "id": "p077",
+      "file": "pages/077-mortgage-krk-2003-0058.md",
+      "excerpt": "Ramaiah s/o Nagaraj pledges Survey No. 27/4, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p078",
+      "file": "pages/078-mortgage-discharged-krk-2007-0059.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 27/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p079",
+      "file": "pages/079-parcel-record-71-1.md",
+      "excerpt": "Survey No. 71/1, Kerekodi measures 25,900 sq ft."
+    },
+    {
+      "id": "p080",
+      "file": "pages/080-sale-deed-krk-1981-0060.md",
+      "excerpt": "Raghu s/o Lokesh sells Survey No. 71/1, Kerekodi to Shantha d/o Chikkanna."
+    },
+    {
+      "id": "p081",
+      "file": "pages/081-sale-deed-krk-1984-0061.md",
+      "excerpt": "Shantha d/o Chikkanna sells Survey No. 71/1, Kerekodi to Lakshmamma w/o Lokesh."
+    },
+    {
+      "id": "p082",
+      "file": "pages/082-sale-deed-krk-1986-0062.md",
+      "excerpt": "Lakshmama w/o Lokesh sells Survey No. 71/1, Kerekodi to Shantha d/o Basavaraj."
+    },
+    {
+      "id": "p083",
+      "file": "pages/083-parcel-record-33-3.md",
+      "excerpt": "Survey No. 33/3, Kerekodi measures 14,300 sq ft."
+    },
+    {
+      "id": "p084",
+      "file": "pages/084-sale-deed-krk-1981-0063.md",
+      "excerpt": "Byregowda s/o Chandrashekar sells Survey No. 33/3, Kerekodi to Anasuya w/o Chandrashekar."
+    },
+    {
+      "id": "p085",
+      "file": "pages/085-mortgage-krk-1987-0064.md",
+      "excerpt": "Anasuya w/o Chandrashekar pledges Survey No. 33/3, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p086",
+      "file": "pages/086-mortgage-discharged-krk-1993-0065.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 33/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p087",
+      "file": "pages/087-gift-deed-krk-2001-0066.md",
+      "excerpt": "Anasuya w/o Chandrashekar gives Survey No. 33/3, Kerekodi to Kalappa s/o Anasuya as a gift."
+    },
+    {
+      "id": "p088",
+      "file": "pages/088-sale-deed-krk-2009-0067.md",
+      "excerpt": "Kalappa s/o Anasuya sells Survey No. 33/3, Kerekodi to Venkatesh s/o Basavaraj."
+    },
+    {
+      "id": "p089",
+      "file": "pages/089-sale-deed-krk-2013-0068.md",
+      "excerpt": "Venkatesha s/o Basavaraj sells Survey No. 33/3, Kerekodi to Kalappa s/o Kempaiah."
+    },
+    {
+      "id": "p090",
+      "file": "pages/090-parcel-record-118-1.md",
+      "excerpt": "Survey No. 118/1, Kerekodi measures 28,100 sq ft."
+    },
+    {
+      "id": "p091",
+      "file": "pages/091-partition-deed-krk-1986-0069.md",
+      "excerpt": "Muniyappa s/o Suresh divides family land; Survey No. 118/1, Kerekodi goes to Basavaraj s/o Honnappa."
+    },
+    {
+      "id": "p092",
+      "file": "pages/092-sale-deed-krk-1990-0070.md",
+      "excerpt": "Basavaraj s/o Honnappa sells Survey No. 118/1, Kerekodi to Lakshmamma w/o Lokesh."
+    },
+    {
+      "id": "p093",
+      "file": "pages/093-sale-deed-krk-1994-0071.md",
+      "excerpt": "Lakshmama w/o Lokesh sells Survey No. 118/1, Kerekodi to Gowramma d/o Yogesh."
+    },
+    {
+      "id": "p094",
+      "file": "pages/094-parcel-record-25-3.md",
+      "excerpt": "Survey No. 25/3, Kerekodi measures 9,200 sq ft."
+    },
+    {
+      "id": "p095",
+      "file": "pages/095-partition-deed-krk-1992-0072.md",
+      "excerpt": "Thimmaiah s/o Byregowda divides family land; Survey No. 25/3, Kerekodi goes to Gowramma w/o Byregowda."
+    },
+    {
+      "id": "p096",
+      "file": "pages/096-gift-deed-krk-1998-0073.md",
+      "excerpt": "Gowramma w/o Byregowda gives Survey No. 25/3, Kerekodi to Kavya d/o Gowramma as a gift."
+    },
+    {
+      "id": "p097",
+      "file": "pages/097-sale-deed-krk-2002-0074.md",
+      "excerpt": "Kavya d/o Gowramma sells Survey No. 25/3, Kerekodi to Leela w/o Nagaraj."
+    },
+    {
+      "id": "p098",
+      "file": "pages/098-parcel-record-41-2.md",
+      "excerpt": "Survey No. 41/2, Kerekodi measures 29,200 sq ft."
+    },
+    {
+      "id": "p099",
+      "file": "pages/099-partition-deed-krk-1974-0075.md",
+      "excerpt": "Raghu s/o Venkatesh divides family land; Survey No. 41/2, Kerekodi goes to Rukmini w/o Hanumanthappa."
+    },
+    {
+      "id": "p100",
+      "file": "pages/100-mortgage-krk-1979-0076.md",
+      "excerpt": "Rukmini w/o Hanumanthappa pledges Survey No. 41/2, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p101",
+      "file": "pages/101-mortgage-discharged-krk-1984-0077.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 41/2, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p102",
+      "file": "pages/102-parcel-record-67-3.md",
+      "excerpt": "Survey No. 67/3, Kerekodi measures 21,600 sq ft."
+    },
+    {
+      "id": "p103",
+      "file": "pages/103-sale-deed-krk-1985-0078.md",
+      "excerpt": "Gangadhar s/o Shivanna sells Survey No. 67/3, Kerekodi to Sumitra w/o Ramaiah."
+    },
+    {
+      "id": "p104",
+      "file": "pages/104-death-record-sumitra.md",
+      "excerpt": "Sumitra w/o Ramaiah died on 1988-05-28."
+    },
+    {
+      "id": "p105",
+      "file": "pages/105-heirs-of-sumitra.md",
+      "excerpt": "The legal heirs of the late Sumitra w/o Ramaiah are: Bhagya d/o Sumitra, Shankar s/o Sumitra, Pushpa d/o Sumitra."
+    },
+    {
+      "id": "p106",
+      "file": "pages/106-inheritance-mutation-krk-1989-0079.md",
+      "excerpt": "Survey No. 67/3, Kerekodi passes from the late Sumitra w/o Ramaiah to Bhagya d/o Sumitra and Shankar s/o Sumitra and Pushpa d/o Sumitra."
+    },
+    {
+      "id": "p107",
+      "file": "pages/107-sale-deed-krk-1990-0080.md",
+      "excerpt": "Bhagya d/o Sumitra and Shankar s/o Sumitra and Pushpa d/o Sumitra sells Survey No. 67/3, Kerekodi to Savitha w/o Prakash."
+    },
+    {
+      "id": "p108",
+      "file": "pages/108-death-record-savitha.md",
+      "excerpt": "Savitha w/o Prakash died on 1999-01-24."
+    },
+    {
+      "id": "p109",
+      "file": "pages/109-heirs-of-savitha.md",
+      "excerpt": "The legal heirs of the late Savitha w/o Prakash are: Gangadhar s/o Savitha, Sannaiah s/o Savitha, Basavaraj s/o Savitha."
+    },
+    {
+      "id": "p110",
+      "file": "pages/110-inheritance-mutation-krk-2001-0081.md",
+      "excerpt": "Survey No. 67/3, Kerekodi passes from the late Savitha w/o Prakash to Gangadhar s/o Savitha and Sannaiah s/o Savitha and Basavaraj s/o Savitha."
+    },
+    {
+      "id": "p111",
+      "file": "pages/111-sale-deed-krk-2003-0082.md",
+      "excerpt": "Gangadhar s/o Savitha and Sannaiah s/o Savitha and Basavaraj s/o Savitha sells Survey No. 67/3, Kerekodi to Gowramma d/o Sannaiah."
+    },
+    {
+      "id": "p112",
+      "file": "pages/112-gift-deed-krk-2007-0083.md",
+      "excerpt": "Gowramma d/o Sannaiah gives Survey No. 67/3, Kerekodi to Suresh s/o Gowramma as a gift."
+    },
+    {
+      "id": "p113",
+      "file": "pages/113-parcel-record-140-4.md",
+      "excerpt": "Survey No. 140/4, Kerekodi measures 22,500 sq ft."
+    },
+    {
+      "id": "p114",
+      "file": "pages/114-partition-deed-krk-1981-0084.md",
+      "excerpt": "Javaregowda s/o Byregowda divides family land; Survey No. 140/4, Kerekodi goes to Sowmya d/o Mahadev."
+    },
+    {
+      "id": "p115",
+      "file": "pages/115-sale-deed-krk-1986-0085.md",
+      "excerpt": "Sowmya d/o Mahadev sells Survey No. 140/4, Kerekodi to Nagamma d/o Prakash."
+    },
+    {
+      "id": "p116",
+      "file": "pages/116-gift-deed-krk-1990-0086.md",
+      "excerpt": "Nagamma d/o Prakash gives Survey No. 140/4, Kerekodi to Kalappa s/o Nagamma as a gift."
+    },
+    {
+      "id": "p117",
+      "file": "pages/117-parcel-record-83-4.md",
+      "excerpt": "Survey No. 83/4, Kerekodi measures 29,200 sq ft."
+    },
+    {
+      "id": "p118",
+      "file": "pages/118-sale-deed-krk-1984-0087.md",
+      "excerpt": "Ravi s/o Lingaraju sells Survey No. 83/4, Kerekodi to Shantha d/o Lokesh."
+    },
+    {
+      "id": "p119",
+      "file": "pages/119-death-record-shantha.md",
+      "excerpt": "Shantha d/o Lokesh died on 1990-08-14."
+    },
+    {
+      "id": "p120",
+      "file": "pages/120-heirs-of-shantha.md",
+      "excerpt": "The legal heirs of the late Shantha d/o Lokesh are: Parvathi d/o Shantha, Sowmya d/o Shantha."
+    },
+    {
+      "id": "p121",
+      "file": "pages/121-sale-deed-krk-1992-0088.md",
+      "excerpt": "Parvathi d/o Shantha sells Survey No. 83/4, Kerekodi to Kalappa s/o Hanumanthappa."
+    },
+    {
+      "id": "p122",
+      "file": "pages/122-parcel-record-84-4.md",
+      "excerpt": "Survey No. 84/4, Kerekodi measures 27,400 sq ft."
+    },
+    {
+      "id": "p123",
+      "file": "pages/123-sale-deed-krk-1994-0089.md",
+      "excerpt": "Prakash s/o Mallikarjun sells Survey No. 84/4, Kerekodi to Bhagya w/o Honnappa."
+    },
+    {
+      "id": "p124",
+      "file": "pages/124-sale-deed-krk-1997-0090.md",
+      "excerpt": "Bhagya w/o Honnappa sells Survey No. 84/4, Kerekodi to Nagamma d/o Prakash."
+    },
+    {
+      "id": "p125",
+      "file": "pages/125-mortgage-krk-2005-0091.md",
+      "excerpt": "Nagamma d/o Prakash pledges Survey No. 84/4, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p126",
+      "file": "pages/126-mortgage-discharged-krk-2009-0092.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 84/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p127",
+      "file": "pages/127-gift-deed-krk-2013-0093.md",
+      "excerpt": "Nagamma d/o Prakash gives Survey No. 84/4, Kerekodi to Sarojamma d/o Nagamma as a gift."
+    },
+    {
+      "id": "p128",
+      "file": "pages/128-parcel-record-60-2.md",
+      "excerpt": "Survey No. 60/2, Kerekodi measures 22,200 sq ft."
+    },
+    {
+      "id": "p129",
+      "file": "pages/129-sale-deed-krk-1981-0094.md",
+      "excerpt": "Krishnappa s/o Ravi sells Survey No. 60/2, Kerekodi to Meenakshi d/o Ramaiah."
+    },
+    {
+      "id": "p130",
+      "file": "pages/130-gift-deed-krk-1984-0095.md",
+      "excerpt": "Meenakshi d/o Ramaiah gives Survey No. 60/2, Kerekodi to Kalappa s/o Meenakshi as a gift."
+    },
+    {
+      "id": "p131",
+      "file": "pages/131-death-record-kalappa.md",
+      "excerpt": "Kalappa s/o Meenakshi died on 1992-05-08."
+    },
+    {
+      "id": "p132",
+      "file": "pages/132-heirs-of-kalappa.md",
+      "excerpt": "The legal heirs of the late Kalappa s/o Meenakshi are: Rathnamma d/o Kalappa, Basavaraj s/o Kalappa."
+    },
+    {
+      "id": "p133",
+      "file": "pages/133-inheritance-mutation-krk-1995-0096.md",
+      "excerpt": "Survey No. 60/2, Kerekodi passes from the late Kalappa s/o Meenakshi to Rathnamma d/o Kalappa and Basavaraj s/o Kalappa."
+    },
+    {
+      "id": "p134",
+      "file": "pages/134-sale-deed-krk-1997-0097.md",
+      "excerpt": "Rathnamma d/o Kalappa and Basavaraj s/o Kalappa sells Survey No. 60/2, Kerekodi to Rangappa s/o Raghu."
+    },
+    {
+      "id": "p135",
+      "file": "pages/135-parcel-record-16-1.md",
+      "excerpt": "Survey No. 16/1, Kerekodi measures 12,900 sq ft."
+    },
+    {
+      "id": "p136",
+      "file": "pages/136-partition-deed-krk-1981-0098.md",
+      "excerpt": "Venkatesh s/o Krishnappa divides family land; Survey No. 16/1, Kerekodi goes to Ningappa s/o Mohan."
+    },
+    {
+      "id": "p137",
+      "file": "pages/137-sale-deed-krk-1985-0099.md",
+      "excerpt": "Ningappa s/o Mohan sells Survey No. 16/1, Kerekodi to Parvathi w/o Byregowda."
+    },
+    {
+      "id": "p138",
+      "file": "pages/138-sale-deed-krk-1989-0100.md",
+      "excerpt": "Parvati w/o Byregowda sells Survey No. 16/1, Kerekodi to Byregowda s/o Basavaraj."
+    },
+    {
+      "id": "p139",
+      "file": "pages/139-parcel-record-38-1.md",
+      "excerpt": "Survey No. 38/1, Kerekodi measures 11,800 sq ft."
+    },
+    {
+      "id": "p140",
+      "file": "pages/140-partition-deed-krk-1973-0101.md",
+      "excerpt": "Mahadev s/o Lokesh divides family land; Survey No. 38/1, Kerekodi goes to Chennamma d/o Anand."
+    },
+    {
+      "id": "p141",
+      "file": "pages/141-gift-deed-krk-1979-0102.md",
+      "excerpt": "Chennamma d/o Anand gives Survey No. 38/1, Kerekodi to Puttamma d/o Chennamma as a gift."
+    },
+    {
+      "id": "p142",
+      "file": "pages/142-sale-deed-krk-1983-0103.md",
+      "excerpt": "Puttamma d/o Chennamma sells Survey No. 38/1, Kerekodi to Sharada d/o Ravi."
+    },
+    {
+      "id": "p143",
+      "file": "pages/143-mortgage-krk-1991-0104.md",
+      "excerpt": "Sharada d/o Ravi pledges Survey No. 38/1, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p144",
+      "file": "pages/144-mortgage-discharged-krk-1996-0105.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 38/1, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p145",
+      "file": "pages/145-parcel-record-15-2.md",
+      "excerpt": "Survey No. 15/2, Kerekodi measures 21,400 sq ft."
+    },
+    {
+      "id": "p146",
+      "file": "pages/146-sale-deed-krk-1987-0106.md",
+      "excerpt": "Raghu s/o Muniyappa sells Survey No. 15/2, Kerekodi to Chikkanna s/o Ningappa."
+    },
+    {
+      "id": "p147",
+      "file": "pages/147-sale-deed-krk-1992-0107.md",
+      "excerpt": "Chikkanna s/o Ningappa sells Survey No. 15/2, Kerekodi to Gowramma d/o Krishnappa."
+    },
+    {
+      "id": "p148",
+      "file": "pages/148-sale-deed-krk-1993-0108.md",
+      "excerpt": "Gauramma d/o Krishnappa sells Survey No. 15/2, Kerekodi to Meenakshi w/o Siddappa."
+    },
+    {
+      "id": "p149",
+      "file": "pages/149-parcel-record-81-1.md",
+      "excerpt": "Survey No. 81/1, Kerekodi measures 5,700 sq ft."
+    },
+    {
+      "id": "p150",
+      "file": "pages/150-sale-deed-krk-1981-0109.md",
+      "excerpt": "Srinivas s/o Suresh sells Survey No. 81/1, Kerekodi to Parvathi w/o Mallikarjun."
+    },
+    {
+      "id": "p151",
+      "file": "pages/151-sale-deed-krk-1986-0110.md",
+      "excerpt": "Parvathi w/o Mallikarjun sells Survey No. 81/1, Kerekodi to Venkatesh s/o Basavaraj."
+    },
+    {
+      "id": "p152",
+      "file": "pages/152-parcel-record-119-3.md",
+      "excerpt": "Survey No. 119/3, Kerekodi measures 25,900 sq ft."
+    },
+    {
+      "id": "p153",
+      "file": "pages/153-sale-deed-krk-1982-0111.md",
+      "excerpt": "Mahadev s/o Prakash sells Survey No. 119/3, Kerekodi to Meenakshi d/o Basavaraj."
+    },
+    {
+      "id": "p154",
+      "file": "pages/154-sale-deed-krk-1984-0112.md",
+      "excerpt": "Meenakshi d/o Basavaraj sells Survey No. 119/3, Kerekodi to Gowramma d/o Sannaiah."
+    },
+    {
+      "id": "p155",
+      "file": "pages/155-mortgage-krk-1990-0113.md",
+      "excerpt": "Gowramma d/o Sannaiah pledges Survey No. 119/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p156",
+      "file": "pages/156-mortgage-discharged-krk-1995-0114.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 119/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p157",
+      "file": "pages/157-parcel-record-144-4.md",
+      "excerpt": "Survey No. 144/4, Kerekodi measures 14,400 sq ft."
+    },
+    {
+      "id": "p158",
+      "file": "pages/158-sale-deed-krk-1985-0115.md",
+      "excerpt": "Ravi s/o Raghu sells Survey No. 144/4, Kerekodi to Shivanna s/o Girish."
+    },
+    {
+      "id": "p159",
+      "file": "pages/159-death-record-shivanna.md",
+      "excerpt": "Shivanna s/o Girish died on 1990-04-11."
+    },
+    {
+      "id": "p160",
+      "file": "pages/160-heirs-of-shivanna.md",
+      "excerpt": "The legal heirs of the late Shivanna s/o Girish are: Savitha d/o Shivanna, Hemavathi d/o Shivanna."
+    },
+    {
+      "id": "p161",
+      "file": "pages/161-inheritance-mutation-krk-1991-0116.md",
+      "excerpt": "Survey No. 144/4, Kerekodi passes from the late Shivanna s/o Girish to Savitha d/o Shivanna and Hemavathi d/o Shivanna."
+    },
+    {
+      "id": "p162",
+      "file": "pages/162-sale-deed-krk-1993-0117.md",
+      "excerpt": "Savitha d/o Shivanna and Hemavathi d/o Shivanna sells Survey No. 144/4, Kerekodi to Kavya d/o Krishnappa."
+    },
+    {
+      "id": "p163",
+      "file": "pages/163-parcel-record-47-4.md",
+      "excerpt": "Survey No. 47/4, Kerekodi measures 21,500 sq ft."
+    },
+    {
+      "id": "p164",
+      "file": "pages/164-partition-deed-krk-1998-0118.md",
+      "excerpt": "Ningappa s/o Umesh divides family land; Survey No. 47/4, Kerekodi goes to Jayamma d/o Venkatesh."
+    },
+    {
+      "id": "p165",
+      "file": "pages/165-gift-deed-krk-2000-0119.md",
+      "excerpt": "Jayamma d/o Venkatesh gives Survey No. 47/4, Kerekodi to Meenakshi d/o Jayamma as a gift."
+    },
+    {
+      "id": "p166",
+      "file": "pages/166-sale-deed-krk-2008-0120.md",
+      "excerpt": "Meenakshi d/o Jayamma sells Survey No. 47/4, Kerekodi to Gowramma d/o Yogesh."
+    },
+    {
+      "id": "p167",
+      "file": "pages/167-sale-deed-krk-2010-0121.md",
+      "excerpt": "Gauramma d/o Yogesh sells Survey No. 47/4, Kerekodi to Venkatesh s/o Basavaraj."
+    },
+    {
+      "id": "p168",
+      "file": "pages/168-parcel-record-63-2.md",
+      "excerpt": "Survey No. 63/2, Kerekodi measures 2,900 sq ft."
+    },
+    {
+      "id": "p169",
+      "file": "pages/169-sale-deed-krk-1992-0122.md",
+      "excerpt": "Nagaraj s/o Thimmaiah sells Survey No. 63/2, Kerekodi to Puttaswamy s/o Yogesh."
+    },
+    {
+      "id": "p170",
+      "file": "pages/170-gift-deed-krk-1997-0123.md",
+      "excerpt": "Puttaswamy s/o Yogesh gives Survey No. 63/2, Kerekodi to Bhagya d/o Puttaswamy as a gift."
+    },
+    {
+      "id": "p171",
+      "file": "pages/171-sale-deed-krk-2000-0124.md",
+      "excerpt": "Bhagya d/o Puttaswamy sells Survey No. 63/2, Kerekodi to Chandrashekar s/o Puttaswamy."
+    },
+    {
+      "id": "p172",
+      "file": "pages/172-sale-deed-krk-2003-0125.md",
+      "excerpt": "Chandrasekhar s/o Puttaswamy sells Survey No. 63/2, Kerekodi to Manjunath s/o Mohan."
+    },
+    {
+      "id": "p173",
+      "file": "pages/173-mortgage-krk-2008-0126.md",
+      "excerpt": "Manjunath s/o Mohan pledges Survey No. 63/2, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p174",
+      "file": "pages/174-mortgage-discharged-krk-2013-0127.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 63/2, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p175",
+      "file": "pages/175-parcel-record-155-4.md",
+      "excerpt": "Survey No. 155/4, Kerekodi measures 10,400 sq ft."
+    },
+    {
+      "id": "p176",
+      "file": "pages/176-sale-deed-krk-1972-0128.md",
+      "excerpt": "Krishnappa s/o Mahadev sells Survey No. 155/4, Kerekodi to Basavaraj s/o Gangadhar."
+    },
+    {
+      "id": "p177",
+      "file": "pages/177-mortgage-krk-1974-0129.md",
+      "excerpt": "Basavaraj s/o Gangadhar pledges Survey No. 155/4, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p178",
+      "file": "pages/178-mortgage-discharged-krk-1980-0130.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 155/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p179",
+      "file": "pages/179-mortgage-krk-1986-0131.md",
+      "excerpt": "Basavaraj s/o Gangadhar pledges Survey No. 155/4, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p180",
+      "file": "pages/180-mortgage-discharged-krk-1992-0132.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 155/4, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p181",
+      "file": "pages/181-death-record-basavaraj.md",
+      "excerpt": "Basavaraj s/o Gangadhar died on 1995-06-02."
+    },
+    {
+      "id": "p182",
+      "file": "pages/182-heirs-of-basavaraj.md",
+      "excerpt": "The legal heirs of the late Basavaraj s/o Gangadhar are: Gowramma d/o Basavaraj, Muniyappa s/o Basavaraj."
+    },
+    {
+      "id": "p183",
+      "file": "pages/183-inheritance-mutation-krk-1998-0133.md",
+      "excerpt": "Survey No. 155/4, Kerekodi passes from the late Basavaraj s/o Gangadhar to Gowramma d/o Basavaraj and Muniyappa s/o Basavaraj."
+    },
+    {
+      "id": "p184",
+      "file": "pages/184-sale-deed-krk-1999-0134.md",
+      "excerpt": "Gowramma d/o Basavaraj and Muniyappa s/o Basavaraj sells Survey No. 155/4, Kerekodi to Mahadev s/o Venkatesh."
+    },
+    {
+      "id": "p185",
+      "file": "pages/185-parcel-record-79.md",
+      "excerpt": "Survey No. 79, Kerekodi measures 12,000 sq ft."
+    },
+    {
+      "id": "p186",
+      "file": "pages/186-partition-deed-krk-1998-0135.md",
+      "excerpt": "Lingaraju s/o Thimmaiah divides family land; Survey No. 79, Kerekodi goes to Muniyappa s/o Puttaswamy."
+    },
+    {
+      "id": "p187",
+      "file": "pages/187-subdivision-plan-79-1.md",
+      "excerpt": "Survey No. 79/1, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p188",
+      "file": "pages/188-sale-deed-krk-2000-0136.md",
+      "excerpt": "Muniyappa s/o Puttaswamy sells Survey No. 79/1, Kerekodi to Mahadev s/o Srinivas."
+    },
+    {
+      "id": "p189",
+      "file": "pages/189-subdivision-plan-79-2.md",
+      "excerpt": "Survey No. 79/2, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p190",
+      "file": "pages/190-sale-deed-krk-2001-0137.md",
+      "excerpt": "Muniyappa s/o Puttaswamy sells Survey No. 79/2, Kerekodi to Puttamma d/o Ningappa."
+    },
+    {
+      "id": "p191",
+      "file": "pages/191-subdivision-plan-79-3.md",
+      "excerpt": "Survey No. 79/3, Kerekodi measures 4,000 sq ft."
+    },
+    {
+      "id": "p192",
+      "file": "pages/192-sale-deed-krk-2002-0138.md",
+      "excerpt": "Muniyappa s/o Puttaswamy sells Survey No. 79/3, Kerekodi to Siddappa s/o Anand."
+    },
+    {
+      "id": "p193",
+      "file": "pages/193-parcel-record-137.md",
+      "excerpt": "Survey No. 137, Kerekodi measures 15,000 sq ft."
+    },
+    {
+      "id": "p194",
+      "file": "pages/194-partition-deed-krk-1991-0139.md",
+      "excerpt": "Doddaiah s/o Srinivas divides family land; Survey No. 137, Kerekodi goes to Mohan s/o Rangappa."
+    },
+    {
+      "id": "p195",
+      "file": "pages/195-subdivision-plan-137-1.md",
+      "excerpt": "Survey No. 137/1, Kerekodi measures 7,500 sq ft."
+    },
+    {
+      "id": "p196",
+      "file": "pages/196-sale-deed-krk-1993-0140.md",
+      "excerpt": "Mohan s/o Rangappa sells Survey No. 137/1, Kerekodi to Chikkanna s/o Puttaswamy."
+    },
+    {
+      "id": "p197",
+      "file": "pages/197-sale-deed-krk-1996-0141.md",
+      "excerpt": "Chikkanna s/o Puttaswamy sells Survey No. 137/1, Kerekodi to Yogesh s/o Krishnappa."
+    },
+    {
+      "id": "p198",
+      "file": "pages/198-mortgage-krk-1998-0142.md",
+      "excerpt": "Yogesh s/o Krishnappa pledges Survey No. 137/1, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p199",
+      "file": "pages/199-mortgage-discharged-krk-2000-0143.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 137/1, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p200",
+      "file": "pages/200-sale-deed-krk-2006-0144.md",
+      "excerpt": "Yogesh s/o Krishnappa sells Survey No. 137/1, Kerekodi to Chandrashekar s/o Puttaswamy."
+    },
+    {
+      "id": "p201",
+      "file": "pages/201-subdivision-plan-137-2.md",
+      "excerpt": "Survey No. 137/2, Kerekodi measures 7,500 sq ft."
+    },
+    {
+      "id": "p202",
+      "file": "pages/202-sale-deed-krk-1994-0145.md",
+      "excerpt": "Mohan s/o Rangappa sells Survey No. 137/2, Kerekodi to Javaregowda s/o Basavaraj."
+    },
+    {
+      "id": "p203",
+      "file": "pages/203-sale-deed-krk-1997-0146.md",
+      "excerpt": "Javaregowda s/o Basavaraj sells Survey No. 137/2, Kerekodi to Kalappa s/o Nagaraj."
+    },
+    {
+      "id": "p204",
+      "file": "pages/204-mortgage-krk-2005-0147.md",
+      "excerpt": "Kalappa s/o Nagaraj pledges Survey No. 137/2, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p205",
+      "file": "pages/205-mortgage-discharged-krk-2008-0148.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 137/2, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p206",
+      "file": "pages/206-sale-deed-krk-2015-0149.md",
+      "excerpt": "Kalappa s/o Nagaraj sells Survey No. 137/2, Kerekodi to Gowramma d/o Yogesh."
+    },
+    {
+      "id": "p207",
+      "file": "pages/207-parcel-record-136.md",
+      "excerpt": "Survey No. 136, Kerekodi measures 15,000 sq ft."
+    },
+    {
+      "id": "p208",
+      "file": "pages/208-partition-deed-krk-1977-0150.md",
+      "excerpt": "Chandrashekar s/o Suresh divides family land; Survey No. 136, Kerekodi goes to Anand s/o Yogesh."
+    },
+    {
+      "id": "p209",
+      "file": "pages/209-subdivision-plan-136-1.md",
+      "excerpt": "Survey No. 136/1, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p210",
+      "file": "pages/210-sale-deed-krk-1979-0151.md",
+      "excerpt": "Anand s/o Yogesh sells Survey No. 136/1, Kerekodi to Shantha d/o Yogesh."
+    },
+    {
+      "id": "p211",
+      "file": "pages/211-mortgage-krk-1982-0152.md",
+      "excerpt": "Shantha d/o Yogesh pledges Survey No. 136/1, Kerekodi as security for a loan from Cauvery Co-operative Society (fictional)."
+    },
+    {
+      "id": "p212",
+      "file": "pages/212-mortgage-discharged-krk-1986-0153.md",
+      "excerpt": "Cauvery Co-operative Society (fictional) confirms the loan secured on Survey No. 136/1, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p213",
+      "file": "pages/213-subdivision-plan-136-2.md",
+      "excerpt": "Survey No. 136/2, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p214",
+      "file": "pages/214-sale-deed-krk-1980-0154.md",
+      "excerpt": "Anand s/o Yogesh sells Survey No. 136/2, Kerekodi to Shantha d/o Shivanna."
+    },
+    {
+      "id": "p215",
+      "file": "pages/215-sale-deed-krk-1983-0155.md",
+      "excerpt": "Shantha d/o Shivanna sells Survey No. 136/2, Kerekodi to Mallikarjun s/o Suresh."
+    },
+    {
+      "id": "p216",
+      "file": "pages/216-sale-deed-krk-1988-0156.md",
+      "excerpt": "Mallikarjun s/o Suresh sells Survey No. 136/2, Kerekodi to Rukmini d/o Lingaraju."
+    },
+    {
+      "id": "p217",
+      "file": "pages/217-subdivision-plan-136-3.md",
+      "excerpt": "Survey No. 136/3, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p218",
+      "file": "pages/218-sale-deed-krk-1981-0157.md",
+      "excerpt": "Anand s/o Yogesh sells Survey No. 136/3, Kerekodi to Puttamma w/o Manjunath."
+    },
+    {
+      "id": "p219",
+      "file": "pages/219-sale-deed-krk-1984-0158.md",
+      "excerpt": "Puttamma w/o Manjunath sells Survey No. 136/3, Kerekodi to Anand s/o Ramaiah."
+    },
+    {
+      "id": "p220",
+      "file": "pages/220-sale-deed-krk-1988-0159.md",
+      "excerpt": "Anand s/o Ramaiah sells Survey No. 136/3, Kerekodi to Manjunath s/o Hanumanthappa."
+    },
+    {
+      "id": "p221",
+      "file": "pages/221-parcel-record-49.md",
+      "excerpt": "Survey No. 49, Kerekodi measures 15,000 sq ft."
+    },
+    {
+      "id": "p222",
+      "file": "pages/222-partition-deed-krk-1972-0160.md",
+      "excerpt": "Mallikarjun s/o Honnappa divides family land; Survey No. 49, Kerekodi goes to Manjunath s/o Ramaiah."
+    },
+    {
+      "id": "p223",
+      "file": "pages/223-subdivision-plan-49-1.md",
+      "excerpt": "Survey No. 49/1, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p224",
+      "file": "pages/224-sale-deed-krk-1974-0161.md",
+      "excerpt": "Manjunath s/o Ramaiah sells Survey No. 49/1, Kerekodi to Hemavathi d/o Mohan."
+    },
+    {
+      "id": "p225",
+      "file": "pages/225-sale-deed-krk-1977-0162.md",
+      "excerpt": "Hemavathi d/o Mohan sells Survey No. 49/1, Kerekodi to Byregowda s/o Basavaraj."
+    },
+    {
+      "id": "p226",
+      "file": "pages/226-gift-deed-krk-1980-0163.md",
+      "excerpt": "Byregowda s/o Basavaraj gives Survey No. 49/1, Kerekodi to Savitha d/o Byregowda as a gift."
+    },
+    {
+      "id": "p227",
+      "file": "pages/227-death-record-savitha.md",
+      "excerpt": "Savitha d/o Byregowda died on 1985-10-17."
+    },
+    {
+      "id": "p228",
+      "file": "pages/228-heirs-of-savitha.md",
+      "excerpt": "The legal heirs of the late Savitha d/o Byregowda are: Manjunath s/o Savitha, Harish s/o Umesh, Chikkanna s/o Savitha."
+    },
+    {
+      "id": "p229",
+      "file": "pages/229-inheritance-mutation-krk-1988-0164.md",
+      "excerpt": "Survey No. 49/1, Kerekodi passes from the late Savitha d/o Byregowda to Manjunath s/o Savitha and Harish s/o Umesh and Chikkanna s/o Savitha."
+    },
+    {
+      "id": "p230",
+      "file": "pages/230-sale-deed-krk-1990-0165.md",
+      "excerpt": "Manjunath s/o Savitha and Harish s/o Umesh and Chikkanna s/o Savitha sells Survey No. 49/1, Kerekodi to Girija w/o Kalappa."
+    },
+    {
+      "id": "p231",
+      "file": "pages/231-subdivision-plan-49-2.md",
+      "excerpt": "Survey No. 49/2, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p232",
+      "file": "pages/232-sale-deed-krk-1975-0166.md",
+      "excerpt": "Manjunath s/o Ramaiah sells Survey No. 49/2, Kerekodi to Meenakshi d/o Sannaiah."
+    },
+    {
+      "id": "p233",
+      "file": "pages/233-gift-deed-krk-1978-0167.md",
+      "excerpt": "Meenakshi d/o Sannaiah gives Survey No. 49/2, Kerekodi to Rangappa s/o Meenakshi as a gift."
+    },
+    {
+      "id": "p234",
+      "file": "pages/234-subdivision-plan-49-3.md",
+      "excerpt": "Survey No. 49/3, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p235",
+      "file": "pages/235-sale-deed-krk-1976-0168.md",
+      "excerpt": "Manjunath s/o Ramaiah sells Survey No. 49/3, Kerekodi to Jayamma w/o Manjunath."
+    },
+    {
+      "id": "p236",
+      "file": "pages/236-death-record-jayamma.md",
+      "excerpt": "Jayamma w/o Manjunath died on 1980-02-09."
+    },
+    {
+      "id": "p237",
+      "file": "pages/237-heirs-of-jayamma.md",
+      "excerpt": "The legal heirs of the late Jayamma w/o Manjunath are: Krishnappa s/o Jayamma, Sowmya d/o Jayamma, Parvathi d/o Jayamma."
+    },
+    {
+      "id": "p238",
+      "file": "pages/238-inheritance-mutation-krk-1981-0169.md",
+      "excerpt": "Survey No. 49/3, Kerekodi passes from the late Jayamma w/o Manjunath to Krishnappa s/o Jayamma and Sowmya d/o Jayamma and Parvathi d/o Jayamma."
+    },
+    {
+      "id": "p239",
+      "file": "pages/239-sale-deed-krk-1982-0170.md",
+      "excerpt": "Krishnappa s/o Jayamma and Sowmya d/o Jayamma and Parvathi d/o Jayamma sells Survey No. 49/3, Kerekodi to Venkatesh s/o Basavaraj."
+    },
+    {
+      "id": "p240",
+      "file": "pages/240-parcel-record-130.md",
+      "excerpt": "Survey No. 130, Kerekodi measures 15,000 sq ft."
+    },
+    {
+      "id": "p241",
+      "file": "pages/241-partition-deed-krk-1992-0171.md",
+      "excerpt": "Thimmaiah s/o Basavaraj divides family land; Survey No. 130, Kerekodi goes to Sannaiah s/o Doddaiah."
+    },
+    {
+      "id": "p242",
+      "file": "pages/242-subdivision-plan-130-1.md",
+      "excerpt": "Survey No. 130/1, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p243",
+      "file": "pages/243-sale-deed-krk-1994-0172.md",
+      "excerpt": "Sannaiah s/o Doddaiah sells Survey No. 130/1, Kerekodi to Parvathi d/o Ningappa."
+    },
+    {
+      "id": "p244",
+      "file": "pages/244-sale-deed-krk-1997-0173.md",
+      "excerpt": "Parvathi d/o Ningappa sells Survey No. 130/1, Kerekodi to Lakshmamma w/o Lokesh."
+    },
+    {
+      "id": "p245",
+      "file": "pages/245-subdivision-plan-130-2.md",
+      "excerpt": "Survey No. 130/2, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p246",
+      "file": "pages/246-sale-deed-krk-1995-0174.md",
+      "excerpt": "Sannaiah s/o Doddaiah sells Survey No. 130/2, Kerekodi to Kempaiah s/o Muniyappa."
+    },
+    {
+      "id": "p247",
+      "file": "pages/247-sale-deed-krk-1998-0175.md",
+      "excerpt": "Kempaiah s/o Muniyappa sells Survey No. 130/2, Kerekodi to Venkatesh s/o Lingaraju."
+    },
+    {
+      "id": "p248",
+      "file": "pages/248-sale-deed-krk-2004-0176.md",
+      "excerpt": "Venkatesh s/o Lingaraju sells Survey No. 130/2, Kerekodi to Gowramma d/o Kalappa."
+    },
+    {
+      "id": "p249",
+      "file": "pages/249-sale-deed-krk-2007-0177.md",
+      "excerpt": "Gowramma d/o Kalappa sells Survey No. 130/2, Kerekodi to Chandrashekar s/o Puttaswamy."
+    },
+    {
+      "id": "p250",
+      "file": "pages/250-subdivision-plan-130-3.md",
+      "excerpt": "Survey No. 130/3, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p251",
+      "file": "pages/251-sale-deed-krk-1996-0178.md",
+      "excerpt": "Sannaiah s/o Doddaiah sells Survey No. 130/3, Kerekodi to Sharada d/o Siddappa."
+    },
+    {
+      "id": "p252",
+      "file": "pages/252-mortgage-krk-1999-0179.md",
+      "excerpt": "Sharada d/o Siddappa pledges Survey No. 130/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p253",
+      "file": "pages/253-mortgage-discharged-krk-2001-0180.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 130/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p254",
+      "file": "pages/254-mortgage-krk-2004-0181.md",
+      "excerpt": "Sharada d/o Siddappa pledges Survey No. 130/3, Kerekodi as security for a loan from Kerekodi Grama Bank (fictional)."
+    },
+    {
+      "id": "p255",
+      "file": "pages/255-mortgage-discharged-krk-2008-0182.md",
+      "excerpt": "Kerekodi Grama Bank (fictional) confirms the loan secured on Survey No. 130/3, Kerekodi is fully repaid."
+    },
+    {
+      "id": "p256",
+      "file": "pages/256-parcel-record-114.md",
+      "excerpt": "Survey No. 114, Kerekodi measures 15,000 sq ft."
+    },
+    {
+      "id": "p257",
+      "file": "pages/257-partition-deed-krk-1975-0183.md",
+      "excerpt": "Doddaiah s/o Suresh divides family land; Survey No. 114, Kerekodi goes to Thimmaiah s/o Girish."
+    },
+    {
+      "id": "p258",
+      "file": "pages/258-subdivision-plan-114-1.md",
+      "excerpt": "Survey No. 114/1, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p259",
+      "file": "pages/259-sale-deed-krk-1977-0184.md",
+      "excerpt": "Thimmaiah s/o Girish sells Survey No. 114/1, Kerekodi to Chennamma w/o Raghu."
+    },
+    {
+      "id": "p260",
+      "file": "pages/260-sale-deed-krk-1980-0185.md",
+      "excerpt": "Chennamma w/o Raghu sells Survey No. 114/1, Kerekodi to Pushpa w/o Kalappa."
+    },
+    {
+      "id": "p261",
+      "file": "pages/261-sale-deed-krk-1985-0186.md",
+      "excerpt": "Pushpa w/o Kalappa sells Survey No. 114/1, Kerekodi to Sharada w/o Lingaraju."
+    },
+    {
+      "id": "p262",
+      "file": "pages/262-subdivision-plan-114-2.md",
+      "excerpt": "Survey No. 114/2, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p263",
+      "file": "pages/263-sale-deed-krk-1978-0187.md",
+      "excerpt": "Thimmaiah s/o Girish sells Survey No. 114/2, Kerekodi to Sarojamma d/o Manjunath."
+    },
+    {
+      "id": "p264",
+      "file": "pages/264-gift-deed-krk-1981-0188.md",
+      "excerpt": "Sarojamma d/o Manjunath gives Survey No. 114/2, Kerekodi to Puttaswamy s/o Sarojamma as a gift."
+    },
+    {
+      "id": "p265",
+      "file": "pages/265-subdivision-plan-114-3.md",
+      "excerpt": "Survey No. 114/3, Kerekodi measures 5,000 sq ft."
+    },
+    {
+      "id": "p266",
+      "file": "pages/266-sale-deed-krk-1979-0189.md",
+      "excerpt": "Thimmaiah s/o Girish sells Survey No. 114/3, Kerekodi to Javaregowda s/o Suresh."
+    },
+    {
+      "id": "p267",
+      "file": "pages/267-sale-deed-krk-1982-0190.md",
+      "excerpt": "Javaregowda s/o Suresh sells Survey No. 114/3, Kerekodi to Yashoda d/o Shivanna."
+    },
+    {
+      "id": "p268",
+      "file": "pages/268-sale-deed-krk-1989-0191.md",
+      "excerpt": "Yashoda d/o Shivanna sells Survey No. 114/3, Kerekodi to Gowramma d/o Yogesh."
+    },
+    {
+      "id": "p269",
+      "file": "pages/269-parcel-record-97.md",
+      "excerpt": "Survey No. 97, Kerekodi measures 9,000 sq ft."
+    },
+    {
+      "id": "p270",
+      "file": "pages/270-partition-deed-krk-1984-0192.md",
+      "excerpt": "Thimmaiah s/o Mohan divides family land; Survey No. 97, Kerekodi goes to Basavaraj s/o Doddaiah."
+    },
+    {
+      "id": "p271",
+      "file": "pages/271-subdivision-plan-97-1.md",
+      "excerpt": "Survey No. 97/1, Kerekodi measures 3,000 sq ft."
+    },
+    {
+      "id": "p272",
+      "file": "pages/272-sale-deed-krk-1986-0193.md",
+      "excerpt": "Basavaraj s/o Doddaiah sells Survey No. 97/1, Kerekodi to Javaregowda s/o Mahadev."
+    },
+    {
+      "id": "p273",
+      "file": "pages/273-sale-deed-krk-1989-0194.md",
+      "excerpt": "Javaregowda s/o Mahadev sells Survey No. 97/1, Kerekodi to Girija w/o Kalappa."
+    },
+    {
+      "id": "p274",
+      "file": "pages/274-subdivision-plan-97-2.md",
+      "excerpt": "Survey No. 97/2, Kerekodi measures 3,000 sq ft."
+    },
+    {
+      "id": "p275",
+      "file": "pages/275-sale-deed-krk-1987-0195.md",
+      "excerpt": "Basavaraj s/o Doddaiah sells Survey No. 97/2, Kerekodi to Harish s/o Shankar."
+    },
+    {
+      "id": "p276",
+      "file": "pages/276-sale-deed-krk-1990-0196.md",
+      "excerpt": "Harish s/o Shankar sells Survey No. 97/2, Kerekodi to Anand s/o Mahadev."
+    },
+    {
+      "id": "p277",
+      "file": "pages/277-subdivision-plan-97-3.md",
+      "excerpt": "Survey No. 97/3, Kerekodi measures 3,000 sq ft."
+    },
+    {
+      "id": "p278",
+      "file": "pages/278-sale-deed-krk-1988-0197.md",
+      "excerpt": "Basavaraj s/o Doddaiah sells Survey No. 97/3, Kerekodi to Shankar s/o Venkatesh."
+    },
+    {
+      "id": "p279",
+      "file": "pages/279-sale-deed-krk-1991-0198.md",
+      "excerpt": "Shankar s/o Venkatesh sells Survey No. 97/3, Kerekodi to Ravi s/o Mohan."
+    },
+    {
+      "id": "p280",
+      "file": "pages/280-sale-deed-krk-1999-0199.md",
+      "excerpt": "Ravi s/o Mohan sells Survey No. 97/3, Kerekodi to Anand s/o Umesh."
+    },
+    {
+      "id": "p281",
+      "file": "pages/281-parcel-record-200-1.md",
+      "excerpt": "Survey No. 200/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p282",
+      "file": "pages/282-partition-deed-krk-1994-0200.md",
+      "excerpt": "Doddaiah s/o Ravi divides family land; Survey No. 200/1, Kerekodi goes to Gauramma d/o Srinivas."
+    },
+    {
+      "id": "p283",
+      "file": "pages/283-parcel-record-201-1.md",
+      "excerpt": "Survey No. 201/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p284",
+      "file": "pages/284-partition-deed-krk-2002-0201.md",
+      "excerpt": "Krishnappa s/o Siddappa divides family land; Survey No. 201/1, Kerekodi goes to Parvati w/o Shivanna."
+    },
+    {
+      "id": "p285",
+      "file": "pages/285-parcel-record-202-1.md",
+      "excerpt": "Survey No. 202/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p286",
+      "file": "pages/286-partition-deed-krk-1999-0202.md",
+      "excerpt": "Krishnappa s/o Kalappa divides family land; Survey No. 202/1, Kerekodi goes to Krishnappa s/o Honnappa."
+    },
+    {
+      "id": "p287",
+      "file": "pages/287-parcel-record-203-1.md",
+      "excerpt": "Survey No. 203/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p288",
+      "file": "pages/288-partition-deed-krk-1990-0203.md",
+      "excerpt": "Prakash s/o Doddaiah divides family land; Survey No. 203/1, Kerekodi goes to Nagaraj s/o Yogesh."
+    },
+    {
+      "id": "p289",
+      "file": "pages/289-parcel-record-204-1.md",
+      "excerpt": "Survey No. 204/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p290",
+      "file": "pages/290-partition-deed-krk-2003-0204.md",
+      "excerpt": "Venkatesh s/o Shankar divides family land; Survey No. 204/1, Kerekodi goes to Lakshmamma w/o Umesh."
+    },
+    {
+      "id": "p291",
+      "file": "pages/291-parcel-record-205-1.md",
+      "excerpt": "Survey No. 205/1, Kerekodi measures 4,800 sq ft."
+    },
+    {
+      "id": "p292",
+      "file": "pages/292-partition-deed-krk-2004-0205.md",
+      "excerpt": "Doddaiah s/o Anand divides family land; Survey No. 205/1, Kerekodi goes to Thimmaiah s/o Puttaswamy."
+    },
+    {
+      "id": "p293",
+      "file": "pages/293-sale-offer-being-checked.md",
+      "excerpt": "Gowramma d/o Yogesh offers Survey No. 118/1, Kerekodi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "c92",
+      "parcel_id": "92/1",
+      "place": "Kerekodi",
+      "area": 5400,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "c48",
+      "parcel_id": "48/4",
+      "place": "Kerekodi",
+      "area": 10800,
+      "parent": null,
+      "page": "p006"
+    },
+    {
+      "id": "c111",
+      "parcel_id": "111/3",
+      "place": "Kerekodi",
+      "area": 3500,
+      "parent": null,
+      "page": "p011"
+    },
+    {
+      "id": "c22",
+      "parcel_id": "22/3",
+      "place": "Kerekodi",
+      "area": 23600,
+      "parent": null,
+      "page": "p014"
+    },
+    {
+      "id": "c28",
+      "parcel_id": "28/3",
+      "place": "Kerekodi",
+      "area": 18700,
+      "parent": null,
+      "page": "p017"
+    },
+    {
+      "id": "c147",
+      "parcel_id": "147/1",
+      "place": "Kerekodi",
+      "area": 6000,
+      "parent": null,
+      "page": "p023"
+    },
+    {
+      "id": "c34",
+      "parcel_id": "34/3",
+      "place": "Kerekodi",
+      "area": 15900,
+      "parent": null,
+      "page": "p027"
+    },
+    {
+      "id": "c103",
+      "parcel_id": "103/3",
+      "place": "Kerekodi",
+      "area": 13800,
+      "parent": null,
+      "page": "p032"
+    },
+    {
+      "id": "c24",
+      "parcel_id": "24/1",
+      "place": "Kerekodi",
+      "area": 22200,
+      "parent": null,
+      "page": "p039"
+    },
+    {
+      "id": "c139",
+      "parcel_id": "139/3",
+      "place": "Kerekodi",
+      "area": 28000,
+      "parent": null,
+      "page": "p046"
+    },
+    {
+      "id": "c64",
+      "parcel_id": "64/1",
+      "place": "Kerekodi",
+      "area": 15100,
+      "parent": null,
+      "page": "p051"
+    },
+    {
+      "id": "c19",
+      "parcel_id": "19/1",
+      "place": "Kerekodi",
+      "area": 10300,
+      "parent": null,
+      "page": "p056"
+    },
+    {
+      "id": "c32",
+      "parcel_id": "32/3",
+      "place": "Kerekodi",
+      "area": 3300,
+      "parent": null,
+      "page": "p060"
+    },
+    {
+      "id": "c121",
+      "parcel_id": "121/4",
+      "place": "Kerekodi",
+      "area": 15600,
+      "parent": null,
+      "page": "p064"
+    },
+    {
+      "id": "c117",
+      "parcel_id": "117/3",
+      "place": "Kerekodi",
+      "area": 29500,
+      "parent": null,
+      "page": "p070"
+    },
+    {
+      "id": "c27",
+      "parcel_id": "27/4",
+      "place": "Kerekodi",
+      "area": 27700,
+      "parent": null,
+      "page": "p074"
+    },
+    {
+      "id": "c71",
+      "parcel_id": "71/1",
+      "place": "Kerekodi",
+      "area": 25900,
+      "parent": null,
+      "page": "p079"
+    },
+    {
+      "id": "c33",
+      "parcel_id": "33/3",
+      "place": "Kerekodi",
+      "area": 14300,
+      "parent": null,
+      "page": "p083"
+    },
+    {
+      "id": "c118",
+      "parcel_id": "118/1",
+      "place": "Kerekodi",
+      "area": 28100,
+      "parent": null,
+      "page": "p090"
+    },
+    {
+      "id": "c25",
+      "parcel_id": "25/3",
+      "place": "Kerekodi",
+      "area": 9200,
+      "parent": null,
+      "page": "p094"
+    },
+    {
+      "id": "c41",
+      "parcel_id": "41/2",
+      "place": "Kerekodi",
+      "area": 29200,
+      "parent": null,
+      "page": "p098"
+    },
+    {
+      "id": "c67",
+      "parcel_id": "67/3",
+      "place": "Kerekodi",
+      "area": 21600,
+      "parent": null,
+      "page": "p102"
+    },
+    {
+      "id": "c140",
+      "parcel_id": "140/4",
+      "place": "Kerekodi",
+      "area": 22500,
+      "parent": null,
+      "page": "p113"
+    },
+    {
+      "id": "c83",
+      "parcel_id": "83/4",
+      "place": "Kerekodi",
+      "area": 29200,
+      "parent": null,
+      "page": "p117"
+    },
+    {
+      "id": "c84",
+      "parcel_id": "84/4",
+      "place": "Kerekodi",
+      "area": 27400,
+      "parent": null,
+      "page": "p122"
+    },
+    {
+      "id": "c60",
+      "parcel_id": "60/2",
+      "place": "Kerekodi",
+      "area": 22200,
+      "parent": null,
+      "page": "p128"
+    },
+    {
+      "id": "c16",
+      "parcel_id": "16/1",
+      "place": "Kerekodi",
+      "area": 12900,
+      "parent": null,
+      "page": "p135"
+    },
+    {
+      "id": "c38",
+      "parcel_id": "38/1",
+      "place": "Kerekodi",
+      "area": 11800,
+      "parent": null,
+      "page": "p139"
+    },
+    {
+      "id": "c15",
+      "parcel_id": "15/2",
+      "place": "Kerekodi",
+      "area": 21400,
+      "parent": null,
+      "page": "p145"
+    },
+    {
+      "id": "c81",
+      "parcel_id": "81/1",
+      "place": "Kerekodi",
+      "area": 5700,
+      "parent": null,
+      "page": "p149"
+    },
+    {
+      "id": "c119",
+      "parcel_id": "119/3",
+      "place": "Kerekodi",
+      "area": 25900,
+      "parent": null,
+      "page": "p152"
+    },
+    {
+      "id": "c144",
+      "parcel_id": "144/4",
+      "place": "Kerekodi",
+      "area": 14400,
+      "parent": null,
+      "page": "p157"
+    },
+    {
+      "id": "c47",
+      "parcel_id": "47/4",
+      "place": "Kerekodi",
+      "area": 21500,
+      "parent": null,
+      "page": "p163"
+    },
+    {
+      "id": "c63",
+      "parcel_id": "63/2",
+      "place": "Kerekodi",
+      "area": 2900,
+      "parent": null,
+      "page": "p168"
+    },
+    {
+      "id": "c155",
+      "parcel_id": "155/4",
+      "place": "Kerekodi",
+      "area": 10400,
+      "parent": null,
+      "page": "p175"
+    },
+    {
+      "id": "c79",
+      "parcel_id": "79",
+      "place": "Kerekodi",
+      "area": 12000,
+      "parent": null,
+      "page": "p185"
+    },
+    {
+      "id": "c79_1",
+      "parcel_id": "79/1",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c79",
+      "page": "p187"
+    },
+    {
+      "id": "c79_2",
+      "parcel_id": "79/2",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c79",
+      "page": "p189"
+    },
+    {
+      "id": "c79_3",
+      "parcel_id": "79/3",
+      "place": "Kerekodi",
+      "area": 4000,
+      "parent": "c79",
+      "page": "p191"
+    },
+    {
+      "id": "c137",
+      "parcel_id": "137",
+      "place": "Kerekodi",
+      "area": 15000,
+      "parent": null,
+      "page": "p193"
+    },
+    {
+      "id": "c137_1",
+      "parcel_id": "137/1",
+      "place": "Kerekodi",
+      "area": 7500,
+      "parent": "c137",
+      "page": "p195"
+    },
+    {
+      "id": "c137_2",
+      "parcel_id": "137/2",
+      "place": "Kerekodi",
+      "area": 7500,
+      "parent": "c137",
+      "page": "p201"
+    },
+    {
+      "id": "c136",
+      "parcel_id": "136",
+      "place": "Kerekodi",
+      "area": 15000,
+      "parent": null,
+      "page": "p207"
+    },
+    {
+      "id": "c136_1",
+      "parcel_id": "136/1",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c136",
+      "page": "p209"
+    },
+    {
+      "id": "c136_2",
+      "parcel_id": "136/2",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c136",
+      "page": "p213"
+    },
+    {
+      "id": "c136_3",
+      "parcel_id": "136/3",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c136",
+      "page": "p217"
+    },
+    {
+      "id": "c49",
+      "parcel_id": "49",
+      "place": "Kerekodi",
+      "area": 15000,
+      "parent": null,
+      "page": "p221"
+    },
+    {
+      "id": "c49_1",
+      "parcel_id": "49/1",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c49",
+      "page": "p223"
+    },
+    {
+      "id": "c49_2",
+      "parcel_id": "49/2",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c49",
+      "page": "p231"
+    },
+    {
+      "id": "c49_3",
+      "parcel_id": "49/3",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c49",
+      "page": "p234"
+    },
+    {
+      "id": "c130",
+      "parcel_id": "130",
+      "place": "Kerekodi",
+      "area": 15000,
+      "parent": null,
+      "page": "p240"
+    },
+    {
+      "id": "c130_1",
+      "parcel_id": "130/1",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c130",
+      "page": "p242"
+    },
+    {
+      "id": "c130_2",
+      "parcel_id": "130/2",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c130",
+      "page": "p245"
+    },
+    {
+      "id": "c130_3",
+      "parcel_id": "130/3",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c130",
+      "page": "p250"
+    },
+    {
+      "id": "c114",
+      "parcel_id": "114",
+      "place": "Kerekodi",
+      "area": 15000,
+      "parent": null,
+      "page": "p256"
+    },
+    {
+      "id": "c114_1",
+      "parcel_id": "114/1",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c114",
+      "page": "p258"
+    },
+    {
+      "id": "c114_2",
+      "parcel_id": "114/2",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c114",
+      "page": "p262"
+    },
+    {
+      "id": "c114_3",
+      "parcel_id": "114/3",
+      "place": "Kerekodi",
+      "area": 5000,
+      "parent": "c114",
+      "page": "p265"
+    },
+    {
+      "id": "c97",
+      "parcel_id": "97",
+      "place": "Kerekodi",
+      "area": 9000,
+      "parent": null,
+      "page": "p269"
+    },
+    {
+      "id": "c97_1",
+      "parcel_id": "97/1",
+      "place": "Kerekodi",
+      "area": 3000,
+      "parent": "c97",
+      "page": "p271"
+    },
+    {
+      "id": "c97_2",
+      "parcel_id": "97/2",
+      "place": "Kerekodi",
+      "area": 3000,
+      "parent": "c97",
+      "page": "p274"
+    },
+    {
+      "id": "c97_3",
+      "parcel_id": "97/3",
+      "place": "Kerekodi",
+      "area": 3000,
+      "parent": "c97",
+      "page": "p277"
+    },
+    {
+      "id": "c200",
+      "parcel_id": "200/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p281"
+    },
+    {
+      "id": "c201",
+      "parcel_id": "201/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p283"
+    },
+    {
+      "id": "c202",
+      "parcel_id": "202/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p285"
+    },
+    {
+      "id": "c203",
+      "parcel_id": "203/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p287"
+    },
+    {
+      "id": "c204",
+      "parcel_id": "204/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p289"
+    },
+    {
+      "id": "c205",
+      "parcel_id": "205/1",
+      "place": "Kerekodi",
+      "area": 4800,
+      "parent": null,
+      "page": "p291"
+    }
+  ],
+  "parties": [
+    {
+      "id": "bank0",
+      "name": "Kerekodi Grama Bank (fictional)"
+    },
+    {
+      "id": "bank1",
+      "name": "Cauvery Co-operative Society (fictional)"
+    },
+    {
+      "id": "v001",
+      "name": "Byregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "v002",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v003",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v004",
+      "name": "Chandrashekar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v005",
+      "name": "Siddappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagaraj"
+      }
+    },
+    {
+      "id": "v006",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagaraj"
+      }
+    },
+    {
+      "id": "v007",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v008",
+      "name": "Byregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Manjunath"
+      }
+    },
+    {
+      "id": "v009",
+      "name": "Byregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v010",
+      "name": "Srinivas",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v011",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v012",
+      "name": "Suresh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Srinivas"
+      }
+    },
+    {
+      "id": "v013",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v014",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Sannaiah"
+      }
+    },
+    {
+      "id": "v015",
+      "name": "Yogesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Srinivas"
+      }
+    },
+    {
+      "id": "v016",
+      "name": "Suresh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Harish"
+      }
+    },
+    {
+      "id": "v017",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v018",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v019",
+      "name": "Mohan",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v020",
+      "name": "Yashoda",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Harish"
+      }
+    },
+    {
+      "id": "v021",
+      "name": "Ningappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Prakash"
+      }
+    },
+    {
+      "id": "v022",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v023",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Raghu"
+      }
+    },
+    {
+      "id": "v024",
+      "name": "Ningappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Muniyappa"
+      }
+    },
+    {
+      "id": "v025",
+      "name": "Doddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v026",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v027",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v028",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chandrashekar"
+      }
+    },
+    {
+      "id": "v029",
+      "name": "Puttamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "v030",
+      "name": "Hemavathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Anand"
+      }
+    },
+    {
+      "id": "v031",
+      "name": "Hanumanthappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Manjunath"
+      }
+    },
+    {
+      "id": "v032",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "v033",
+      "name": "Chandrashekar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v034",
+      "name": "Sannaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chandrashekar"
+      }
+    },
+    {
+      "id": "v035",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Mallikarjun"
+      }
+    },
+    {
+      "id": "v036",
+      "name": "Nagaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "v037",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Gowramma"
+      }
+    },
+    {
+      "id": "v038",
+      "name": "Honnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "v039",
+      "name": "Leela",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Anand"
+      }
+    },
+    {
+      "id": "v040",
+      "name": "Raghu",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chandrashekar"
+      }
+    },
+    {
+      "id": "v041",
+      "name": "Hanumanthappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v042",
+      "name": "Kamala",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v043",
+      "name": "Pushpa",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Javaregowda"
+      }
+    },
+    {
+      "id": "v044",
+      "name": "Leela",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "v045",
+      "name": "Lokesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v046",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Siddappa"
+      }
+    },
+    {
+      "id": "v047",
+      "name": "Kempaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Javaregowda"
+      }
+    },
+    {
+      "id": "v048",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v049",
+      "name": "Sharada",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v050",
+      "name": "Sharadha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v051",
+      "name": "Girija",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Rangappa"
+      }
+    },
+    {
+      "id": "v052",
+      "name": "Girish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "v053",
+      "name": "Ravi",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Harish"
+      }
+    },
+    {
+      "id": "v054",
+      "name": "Gangadhar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Javaregowda"
+      }
+    },
+    {
+      "id": "v055",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v056",
+      "name": "Ramaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagaraj"
+      }
+    },
+    {
+      "id": "v057",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "v058",
+      "name": "Raghu",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v059",
+      "name": "Lakshmamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v060",
+      "name": "Lakshmama",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v061",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v062",
+      "name": "Anasuya",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Chandrashekar"
+      }
+    },
+    {
+      "id": "v063",
+      "name": "Byregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chandrashekar"
+      }
+    },
+    {
+      "id": "v064",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Anasuya"
+      }
+    },
+    {
+      "id": "v065",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v066",
+      "name": "Venkatesha",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v067",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "v068",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v069",
+      "name": "Muniyappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v070",
+      "name": "Lakshmama",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v071",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v072",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v073",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v074",
+      "name": "Kavya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Gowramma"
+      }
+    },
+    {
+      "id": "v075",
+      "name": "Leela",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Nagaraj"
+      }
+    },
+    {
+      "id": "v076",
+      "name": "Rukmini",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "v077",
+      "name": "Raghu",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v078",
+      "name": "Sumitra",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "v079",
+      "name": "Gangadhar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v080",
+      "name": "Bhagya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Sumitra"
+      }
+    },
+    {
+      "id": "v081",
+      "name": "Shankar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Sumitra"
+      }
+    },
+    {
+      "id": "v082",
+      "name": "Pushpa",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Sumitra"
+      }
+    },
+    {
+      "id": "v083",
+      "name": "Savitha",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Prakash"
+      }
+    },
+    {
+      "id": "v084",
+      "name": "Gangadhar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Savitha"
+      }
+    },
+    {
+      "id": "v085",
+      "name": "Sannaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Savitha"
+      }
+    },
+    {
+      "id": "v086",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Savitha"
+      }
+    },
+    {
+      "id": "v087",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Sannaiah"
+      }
+    },
+    {
+      "id": "v088",
+      "name": "Suresh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Gowramma"
+      }
+    },
+    {
+      "id": "v089",
+      "name": "Sowmya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v090",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v091",
+      "name": "Nagamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Prakash"
+      }
+    },
+    {
+      "id": "v092",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagamma"
+      }
+    },
+    {
+      "id": "v093",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v094",
+      "name": "Ravi",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lingaraju"
+      }
+    },
+    {
+      "id": "v095",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shantha"
+      }
+    },
+    {
+      "id": "v096",
+      "name": "Sowmya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shantha"
+      }
+    },
+    {
+      "id": "v097",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "v098",
+      "name": "Bhagya",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v099",
+      "name": "Prakash",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mallikarjun"
+      }
+    },
+    {
+      "id": "v100",
+      "name": "Sarojamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Nagamma"
+      }
+    },
+    {
+      "id": "v101",
+      "name": "Meenakshi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "v102",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ravi"
+      }
+    },
+    {
+      "id": "v103",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Meenakshi"
+      }
+    },
+    {
+      "id": "v104",
+      "name": "Rathnamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v105",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v106",
+      "name": "Rangappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Raghu"
+      }
+    },
+    {
+      "id": "v107",
+      "name": "Ningappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mohan"
+      }
+    },
+    {
+      "id": "v108",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v109",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v110",
+      "name": "Parvati",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v111",
+      "name": "Chennamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Anand"
+      }
+    },
+    {
+      "id": "v112",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lokesh"
+      }
+    },
+    {
+      "id": "v113",
+      "name": "Puttamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Chennamma"
+      }
+    },
+    {
+      "id": "v114",
+      "name": "Sharada",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ravi"
+      }
+    },
+    {
+      "id": "v115",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v116",
+      "name": "Raghu",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Muniyappa"
+      }
+    },
+    {
+      "id": "v117",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v118",
+      "name": "Gauramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v119",
+      "name": "Meenakshi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Siddappa"
+      }
+    },
+    {
+      "id": "v120",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Mallikarjun"
+      }
+    },
+    {
+      "id": "v121",
+      "name": "Srinivas",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v122",
+      "name": "Meenakshi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v123",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Prakash"
+      }
+    },
+    {
+      "id": "v124",
+      "name": "Shivanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Girish"
+      }
+    },
+    {
+      "id": "v125",
+      "name": "Ravi",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Raghu"
+      }
+    },
+    {
+      "id": "v126",
+      "name": "Savitha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v127",
+      "name": "Hemavathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v128",
+      "name": "Kavya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v129",
+      "name": "Jayamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v130",
+      "name": "Ningappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Umesh"
+      }
+    },
+    {
+      "id": "v131",
+      "name": "Meenakshi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Jayamma"
+      }
+    },
+    {
+      "id": "v132",
+      "name": "Gauramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v133",
+      "name": "Puttaswamy",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v134",
+      "name": "Nagaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Thimmaiah"
+      }
+    },
+    {
+      "id": "v135",
+      "name": "Bhagya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v136",
+      "name": "Chandrasekhar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v137",
+      "name": "Manjunath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mohan"
+      }
+    },
+    {
+      "id": "v138",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Gangadhar"
+      }
+    },
+    {
+      "id": "v139",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v140",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v141",
+      "name": "Muniyappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v142",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v143",
+      "name": "Muniyappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v144",
+      "name": "Lingaraju",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Thimmaiah"
+      }
+    },
+    {
+      "id": "v145",
+      "name": "Mahadev",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Srinivas"
+      }
+    },
+    {
+      "id": "v146",
+      "name": "Puttamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v147",
+      "name": "Siddappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Anand"
+      }
+    },
+    {
+      "id": "v148",
+      "name": "Mohan",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Rangappa"
+      }
+    },
+    {
+      "id": "v149",
+      "name": "Doddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Srinivas"
+      }
+    },
+    {
+      "id": "v150",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v151",
+      "name": "Yogesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "v152",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v153",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagaraj"
+      }
+    },
+    {
+      "id": "v154",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v155",
+      "name": "Chandrashekar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v156",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v157",
+      "name": "Shantha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v158",
+      "name": "Mallikarjun",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v159",
+      "name": "Rukmini",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Lingaraju"
+      }
+    },
+    {
+      "id": "v160",
+      "name": "Puttamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Manjunath"
+      }
+    },
+    {
+      "id": "v161",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "v162",
+      "name": "Manjunath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "v163",
+      "name": "Manjunath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "v164",
+      "name": "Mallikarjun",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v165",
+      "name": "Hemavathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Mohan"
+      }
+    },
+    {
+      "id": "v166",
+      "name": "Savitha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Byregowda"
+      }
+    },
+    {
+      "id": "v167",
+      "name": "Manjunath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Savitha"
+      }
+    },
+    {
+      "id": "v168",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Umesh"
+      }
+    },
+    {
+      "id": "v169",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Savitha"
+      }
+    },
+    {
+      "id": "v170",
+      "name": "Girija",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v171",
+      "name": "Meenakshi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Sannaiah"
+      }
+    },
+    {
+      "id": "v172",
+      "name": "Rangappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Meenakshi"
+      }
+    },
+    {
+      "id": "v173",
+      "name": "Jayamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Manjunath"
+      }
+    },
+    {
+      "id": "v174",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Jayamma"
+      }
+    },
+    {
+      "id": "v175",
+      "name": "Sowmya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Jayamma"
+      }
+    },
+    {
+      "id": "v176",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Jayamma"
+      }
+    },
+    {
+      "id": "v177",
+      "name": "Sannaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Doddaiah"
+      }
+    },
+    {
+      "id": "v178",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "v179",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ningappa"
+      }
+    },
+    {
+      "id": "v180",
+      "name": "Kempaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Muniyappa"
+      }
+    },
+    {
+      "id": "v181",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lingaraju"
+      }
+    },
+    {
+      "id": "v182",
+      "name": "Gowramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v183",
+      "name": "Sharada",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Siddappa"
+      }
+    },
+    {
+      "id": "v184",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Girish"
+      }
+    },
+    {
+      "id": "v185",
+      "name": "Doddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v186",
+      "name": "Chennamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Raghu"
+      }
+    },
+    {
+      "id": "v187",
+      "name": "Pushpa",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v188",
+      "name": "Sharada",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Lingaraju"
+      }
+    },
+    {
+      "id": "v189",
+      "name": "Sarojamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Manjunath"
+      }
+    },
+    {
+      "id": "v190",
+      "name": "Puttaswamy",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Sarojamma"
+      }
+    },
+    {
+      "id": "v191",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Suresh"
+      }
+    },
+    {
+      "id": "v192",
+      "name": "Yashoda",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v193",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Doddaiah"
+      }
+    },
+    {
+      "id": "v194",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mohan"
+      }
+    },
+    {
+      "id": "v195",
+      "name": "Javaregowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v196",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Shankar"
+      }
+    },
+    {
+      "id": "v197",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mahadev"
+      }
+    },
+    {
+      "id": "v198",
+      "name": "Shankar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Venkatesh"
+      }
+    },
+    {
+      "id": "v199",
+      "name": "Ravi",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Mohan"
+      }
+    },
+    {
+      "id": "v200",
+      "name": "Anand",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Umesh"
+      }
+    },
+    {
+      "id": "v201",
+      "name": "Gauramma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Srinivas"
+      }
+    },
+    {
+      "id": "v202",
+      "name": "Doddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ravi"
+      }
+    },
+    {
+      "id": "v203",
+      "name": "Parvati",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Shivanna"
+      }
+    },
+    {
+      "id": "v204",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Siddappa"
+      }
+    },
+    {
+      "id": "v205",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Honnappa"
+      }
+    },
+    {
+      "id": "v206",
+      "name": "Krishnappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "v207",
+      "name": "Nagaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Yogesh"
+      }
+    },
+    {
+      "id": "v208",
+      "name": "Prakash",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Doddaiah"
+      }
+    },
+    {
+      "id": "v209",
+      "name": "Lakshmamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Umesh"
+      }
+    },
+    {
+      "id": "v210",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Shankar"
+      }
+    },
+    {
+      "id": "v211",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "v212",
+      "name": "Doddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Anand"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d001",
+      "type": "Sale",
+      "doc_no": "KRK-1989-0001",
+      "date": "1989-10-15",
+      "grantors": [
+        "v002"
+      ],
+      "grantees": [
+        "v001"
+      ],
+      "parcel": "c92",
+      "page": "p002"
+    },
+    {
+      "id": "d002",
+      "type": "Lien",
+      "doc_no": "KRK-1993-0002",
+      "date": "1993-12-25",
+      "grantors": [
+        "v001"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c92",
+      "page": "p003"
+    },
+    {
+      "id": "d003",
+      "type": "LienRelease",
+      "doc_no": "KRK-1996-0003",
+      "date": "1996-02-19",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v001"
+      ],
+      "parcel": "c92",
+      "releases": "d002",
+      "page": "p004"
+    },
+    {
+      "id": "d004",
+      "type": "Gift",
+      "doc_no": "KRK-2000-0004",
+      "date": "2000-05-20",
+      "grantors": [
+        "v001"
+      ],
+      "grantees": [
+        "v003"
+      ],
+      "parcel": "c92",
+      "page": "p005"
+    },
+    {
+      "id": "d005",
+      "type": "Sale",
+      "doc_no": "KRK-1975-0005",
+      "date": "1975-09-19",
+      "grantors": [
+        "v005"
+      ],
+      "grantees": [
+        "v004"
+      ],
+      "parcel": "c48",
+      "page": "p007"
+    },
+    {
+      "id": "d006",
+      "type": "Sale",
+      "doc_no": "KRK-1979-0006",
+      "date": "1979-08-23",
+      "grantors": [
+        "v004"
+      ],
+      "grantees": [
+        "v006"
+      ],
+      "parcel": "c48",
+      "page": "p008"
+    },
+    {
+      "id": "d007",
+      "type": "Lien",
+      "doc_no": "KRK-1986-0007",
+      "date": "1986-11-19",
+      "grantors": [
+        "v006"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c48",
+      "page": "p009"
+    },
+    {
+      "id": "d008",
+      "type": "LienRelease",
+      "doc_no": "KRK-1991-0008",
+      "date": "1991-05-23",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v006"
+      ],
+      "parcel": "c48",
+      "releases": "d007",
+      "page": "p010"
+    },
+    {
+      "id": "d009",
+      "type": "Partition",
+      "doc_no": "KRK-1993-0009",
+      "date": "1993-04-25",
+      "grantors": [
+        "v008"
+      ],
+      "grantees": [
+        "v007"
+      ],
+      "parcel": "c111",
+      "page": "p012"
+    },
+    {
+      "id": "d010",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0010",
+      "date": "1997-05-05",
+      "grantors": [
+        "v007"
+      ],
+      "grantees": [
+        "v009"
+      ],
+      "parcel": "c111",
+      "page": "p013"
+    },
+    {
+      "id": "d011",
+      "type": "Partition",
+      "doc_no": "KRK-1985-0011",
+      "date": "1985-03-08",
+      "grantors": [
+        "v011"
+      ],
+      "grantees": [
+        "v010"
+      ],
+      "parcel": "c22",
+      "page": "p015"
+    },
+    {
+      "id": "d012",
+      "type": "Gift",
+      "doc_no": "KRK-1988-0012",
+      "date": "1988-05-01",
+      "grantors": [
+        "v010"
+      ],
+      "grantees": [
+        "v012"
+      ],
+      "parcel": "c22",
+      "page": "p016"
+    },
+    {
+      "id": "d013",
+      "type": "Partition",
+      "doc_no": "KRK-1985-0013",
+      "date": "1985-07-13",
+      "grantors": [
+        "v014"
+      ],
+      "grantees": [
+        "v013"
+      ],
+      "parcel": "c28",
+      "page": "p018"
+    },
+    {
+      "id": "d014",
+      "type": "Lien",
+      "doc_no": "KRK-1990-0014",
+      "date": "1990-01-07",
+      "grantors": [
+        "v013"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c28",
+      "page": "p019"
+    },
+    {
+      "id": "d015",
+      "type": "LienRelease",
+      "doc_no": "KRK-1992-0015",
+      "date": "1992-04-15",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v013"
+      ],
+      "parcel": "c28",
+      "releases": "d014",
+      "page": "p020"
+    },
+    {
+      "id": "d016",
+      "type": "Lien",
+      "doc_no": "KRK-1995-0016",
+      "date": "1995-02-01",
+      "grantors": [
+        "v013"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c28",
+      "page": "p021"
+    },
+    {
+      "id": "d017",
+      "type": "LienRelease",
+      "doc_no": "KRK-2001-0017",
+      "date": "2001-03-18",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v013"
+      ],
+      "parcel": "c28",
+      "releases": "d016",
+      "page": "p022"
+    },
+    {
+      "id": "d018",
+      "type": "Partition",
+      "doc_no": "KRK-1983-0018",
+      "date": "1983-10-12",
+      "grantors": [
+        "v016"
+      ],
+      "grantees": [
+        "v015"
+      ],
+      "parcel": "c147",
+      "page": "p024"
+    },
+    {
+      "id": "d019",
+      "type": "Lien",
+      "doc_no": "KRK-1988-0019",
+      "date": "1988-08-16",
+      "grantors": [
+        "v015"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c147",
+      "page": "p025"
+    },
+    {
+      "id": "d020",
+      "type": "LienRelease",
+      "doc_no": "KRK-1993-0020",
+      "date": "1993-05-03",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v015"
+      ],
+      "parcel": "c147",
+      "releases": "d019",
+      "page": "p026"
+    },
+    {
+      "id": "d021",
+      "type": "Partition",
+      "doc_no": "KRK-1975-0021",
+      "date": "1975-06-05",
+      "grantors": [
+        "v018"
+      ],
+      "grantees": [
+        "v017"
+      ],
+      "parcel": "c34",
+      "page": "p028"
+    },
+    {
+      "id": "d022",
+      "type": "POA",
+      "doc_no": "KRK-1978-0022",
+      "date": "1978-12-28",
+      "grantors": [
+        "v017"
+      ],
+      "grantees": [
+        "v019"
+      ],
+      "page": "p029"
+    },
+    {
+      "id": "d023",
+      "type": "Sale",
+      "doc_no": "KRK-1982-0023",
+      "date": "1982-09-18",
+      "grantors": [
+        "v019"
+      ],
+      "grantees": [
+        "v020"
+      ],
+      "parcel": "c34",
+      "under_poa": "d022",
+      "page": "p031"
+    },
+    {
+      "id": "d024",
+      "type": "Sale",
+      "doc_no": "KRK-1996-0024",
+      "date": "1996-09-16",
+      "grantors": [
+        "v022"
+      ],
+      "grantees": [
+        "v021"
+      ],
+      "parcel": "c103",
+      "page": "p033"
+    },
+    {
+      "id": "d025",
+      "type": "Lien",
+      "doc_no": "KRK-2000-0025",
+      "date": "2000-05-16",
+      "grantors": [
+        "v021"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c103",
+      "page": "p034"
+    },
+    {
+      "id": "d026",
+      "type": "LienRelease",
+      "doc_no": "KRK-2004-0026",
+      "date": "2004-04-23",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v021"
+      ],
+      "parcel": "c103",
+      "releases": "d025",
+      "page": "p035"
+    },
+    {
+      "id": "d027",
+      "type": "Sale",
+      "doc_no": "KRK-2010-0027",
+      "date": "2010-08-07",
+      "grantors": [
+        "v021"
+      ],
+      "grantees": [
+        "v023"
+      ],
+      "parcel": "c103",
+      "page": "p036"
+    },
+    {
+      "id": "d028",
+      "type": "Lien",
+      "doc_no": "KRK-2014-0028",
+      "date": "2014-08-21",
+      "grantors": [
+        "v023"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c103",
+      "page": "p037"
+    },
+    {
+      "id": "d029",
+      "type": "LienRelease",
+      "doc_no": "KRK-2018-0029",
+      "date": "2018-11-03",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v023"
+      ],
+      "parcel": "c103",
+      "releases": "d028",
+      "page": "p038"
+    },
+    {
+      "id": "d030",
+      "type": "Partition",
+      "doc_no": "KRK-1993-0030",
+      "date": "1993-02-26",
+      "grantors": [
+        "v025"
+      ],
+      "grantees": [
+        "v024"
+      ],
+      "parcel": "c24",
+      "page": "p040"
+    },
+    {
+      "id": "d031",
+      "type": "Inheritance",
+      "doc_no": "KRK-2001-0031",
+      "date": "2001-11-05",
+      "grantors": [
+        "v024"
+      ],
+      "grantees": [
+        "v026",
+        "v027"
+      ],
+      "parcel": "c24",
+      "page": "p043"
+    },
+    {
+      "id": "d032",
+      "type": "Sale",
+      "doc_no": "KRK-2006-0032",
+      "date": "2006-03-01",
+      "grantors": [
+        "v026",
+        "v027"
+      ],
+      "grantees": [
+        "v028"
+      ],
+      "parcel": "c24",
+      "page": "p044"
+    },
+    {
+      "id": "d033",
+      "type": "Sale",
+      "doc_no": "KRK-2008-0033",
+      "date": "2008-04-01",
+      "grantors": [
+        "v028"
+      ],
+      "grantees": [
+        "v029"
+      ],
+      "parcel": "c24",
+      "page": "p045"
+    },
+    {
+      "id": "d034",
+      "type": "Sale",
+      "doc_no": "KRK-1978-0034",
+      "date": "1978-12-12",
+      "grantors": [
+        "v031"
+      ],
+      "grantees": [
+        "v030"
+      ],
+      "parcel": "c139",
+      "page": "p047"
+    },
+    {
+      "id": "d035",
+      "type": "Sale",
+      "doc_no": "KRK-1983-0035",
+      "date": "1983-01-28",
+      "grantors": [
+        "v030"
+      ],
+      "grantees": [
+        "v032"
+      ],
+      "parcel": "c139",
+      "page": "p048"
+    },
+    {
+      "id": "d036",
+      "type": "Sale",
+      "doc_no": "KRK-1988-0036",
+      "date": "1988-02-18",
+      "grantors": [
+        "v032"
+      ],
+      "grantees": [
+        "v033"
+      ],
+      "parcel": "c139",
+      "page": "p049"
+    },
+    {
+      "id": "d037",
+      "type": "Gift",
+      "doc_no": "KRK-1990-0037",
+      "date": "1990-08-26",
+      "grantors": [
+        "v033"
+      ],
+      "grantees": [
+        "v034"
+      ],
+      "parcel": "c139",
+      "page": "p050"
+    },
+    {
+      "id": "d038",
+      "type": "Partition",
+      "doc_no": "KRK-1975-0038",
+      "date": "1975-06-20",
+      "grantors": [
+        "v036"
+      ],
+      "grantees": [
+        "v035"
+      ],
+      "parcel": "c64",
+      "page": "p052"
+    },
+    {
+      "id": "d039",
+      "type": "Gift",
+      "doc_no": "KRK-1981-0039",
+      "date": "1981-09-18",
+      "grantors": [
+        "v035"
+      ],
+      "grantees": [
+        "v037"
+      ],
+      "parcel": "c64",
+      "page": "p053"
+    },
+    {
+      "id": "d040",
+      "type": "Gift",
+      "doc_no": "KRK-1989-0040",
+      "date": "1989-05-18",
+      "grantors": [
+        "v037"
+      ],
+      "grantees": [
+        "v038"
+      ],
+      "parcel": "c64",
+      "page": "p054"
+    },
+    {
+      "id": "d041",
+      "type": "Sale",
+      "doc_no": "KRK-1992-0041",
+      "date": "1992-04-22",
+      "grantors": [
+        "v038"
+      ],
+      "grantees": [
+        "v039"
+      ],
+      "parcel": "c64",
+      "page": "p055"
+    },
+    {
+      "id": "d042",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0042",
+      "date": "1997-04-24",
+      "grantors": [
+        "v041"
+      ],
+      "grantees": [
+        "v040"
+      ],
+      "parcel": "c19",
+      "page": "p057"
+    },
+    {
+      "id": "d043",
+      "type": "Sale",
+      "doc_no": "KRK-2001-0043",
+      "date": "2001-06-14",
+      "grantors": [
+        "v040"
+      ],
+      "grantees": [
+        "v042"
+      ],
+      "parcel": "c19",
+      "page": "p058"
+    },
+    {
+      "id": "d044",
+      "type": "Sale",
+      "doc_no": "KRK-2004-0044",
+      "date": "2004-06-11",
+      "grantors": [
+        "v040"
+      ],
+      "grantees": [
+        "v043"
+      ],
+      "parcel": "c19",
+      "page": "p059"
+    },
+    {
+      "id": "d045",
+      "type": "Sale",
+      "doc_no": "KRK-1974-0045",
+      "date": "1974-10-10",
+      "grantors": [
+        "v045"
+      ],
+      "grantees": [
+        "v044"
+      ],
+      "parcel": "c32",
+      "page": "p061"
+    },
+    {
+      "id": "d046",
+      "type": "Lien",
+      "doc_no": "KRK-1978-0046",
+      "date": "1978-04-04",
+      "grantors": [
+        "v044"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c32",
+      "page": "p062"
+    },
+    {
+      "id": "d047",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0047",
+      "date": "1981-05-25",
+      "grantors": [
+        "v044"
+      ],
+      "grantees": [
+        "v046"
+      ],
+      "parcel": "c32",
+      "page": "p063"
+    },
+    {
+      "id": "d048",
+      "type": "Sale",
+      "doc_no": "KRK-1976-0048",
+      "date": "1976-05-02",
+      "grantors": [
+        "v048"
+      ],
+      "grantees": [
+        "v047"
+      ],
+      "parcel": "c121",
+      "page": "p065"
+    },
+    {
+      "id": "d049",
+      "type": "Sale",
+      "doc_no": "KRK-1979-0049",
+      "date": "1979-05-28",
+      "grantors": [
+        "v047"
+      ],
+      "grantees": [
+        "v049"
+      ],
+      "parcel": "c121",
+      "page": "p066"
+    },
+    {
+      "id": "d050",
+      "type": "Sale",
+      "doc_no": "KRK-1980-0050",
+      "date": "1980-01-17",
+      "grantors": [
+        "v050"
+      ],
+      "grantees": [
+        "v051"
+      ],
+      "parcel": "c121",
+      "page": "p067"
+    },
+    {
+      "id": "d051",
+      "type": "Lien",
+      "doc_no": "KRK-1987-0051",
+      "date": "1987-03-09",
+      "grantors": [
+        "v051"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c121",
+      "page": "p068"
+    },
+    {
+      "id": "d052",
+      "type": "LienRelease",
+      "doc_no": "KRK-1989-0052",
+      "date": "1989-03-07",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v051"
+      ],
+      "parcel": "c121",
+      "releases": "d051",
+      "page": "p069"
+    },
+    {
+      "id": "d053",
+      "type": "Partition",
+      "doc_no": "KRK-1992-0053",
+      "date": "1992-01-09",
+      "grantors": [
+        "v053"
+      ],
+      "grantees": [
+        "v052"
+      ],
+      "parcel": "c117",
+      "page": "p071"
+    },
+    {
+      "id": "d054",
+      "type": "Lien",
+      "doc_no": "KRK-1994-0054",
+      "date": "1994-09-16",
+      "grantors": [
+        "v052"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c117",
+      "page": "p072"
+    },
+    {
+      "id": "d055",
+      "type": "LienRelease",
+      "doc_no": "KRK-1997-0055",
+      "date": "1997-08-04",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v052"
+      ],
+      "parcel": "c117",
+      "releases": "d054",
+      "page": "p073"
+    },
+    {
+      "id": "d056",
+      "type": "Sale",
+      "doc_no": "KRK-1998-0056",
+      "date": "1998-06-07",
+      "grantors": [
+        "v055"
+      ],
+      "grantees": [
+        "v054"
+      ],
+      "parcel": "c27",
+      "page": "p075"
+    },
+    {
+      "id": "d057",
+      "type": "Sale",
+      "doc_no": "KRK-2001-0057",
+      "date": "2001-07-06",
+      "grantors": [
+        "v054"
+      ],
+      "grantees": [
+        "v056"
+      ],
+      "parcel": "c27",
+      "page": "p076"
+    },
+    {
+      "id": "d058",
+      "type": "Lien",
+      "doc_no": "KRK-2003-0058",
+      "date": "2003-09-22",
+      "grantors": [
+        "v056"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c27",
+      "page": "p077"
+    },
+    {
+      "id": "d059",
+      "type": "LienRelease",
+      "doc_no": "KRK-2007-0059",
+      "date": "2007-10-08",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v056"
+      ],
+      "parcel": "c27",
+      "releases": "d058",
+      "page": "p078"
+    },
+    {
+      "id": "d060",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0060",
+      "date": "1981-09-11",
+      "grantors": [
+        "v058"
+      ],
+      "grantees": [
+        "v057"
+      ],
+      "parcel": "c71",
+      "page": "p080"
+    },
+    {
+      "id": "d061",
+      "type": "Sale",
+      "doc_no": "KRK-1984-0061",
+      "date": "1984-11-07",
+      "grantors": [
+        "v057"
+      ],
+      "grantees": [
+        "v059"
+      ],
+      "parcel": "c71",
+      "page": "p081"
+    },
+    {
+      "id": "d062",
+      "type": "Sale",
+      "doc_no": "KRK-1986-0062",
+      "date": "1986-01-13",
+      "grantors": [
+        "v060"
+      ],
+      "grantees": [
+        "v061"
+      ],
+      "parcel": "c71",
+      "page": "p082"
+    },
+    {
+      "id": "d063",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0063",
+      "date": "1981-05-24",
+      "grantors": [
+        "v063"
+      ],
+      "grantees": [
+        "v062"
+      ],
+      "parcel": "c33",
+      "page": "p084"
+    },
+    {
+      "id": "d064",
+      "type": "Lien",
+      "doc_no": "KRK-1987-0064",
+      "date": "1987-12-23",
+      "grantors": [
+        "v062"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c33",
+      "page": "p085"
+    },
+    {
+      "id": "d065",
+      "type": "LienRelease",
+      "doc_no": "KRK-1993-0065",
+      "date": "1993-03-17",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v062"
+      ],
+      "parcel": "c33",
+      "releases": "d064",
+      "page": "p086"
+    },
+    {
+      "id": "d066",
+      "type": "Gift",
+      "doc_no": "KRK-2001-0066",
+      "date": "2001-11-19",
+      "grantors": [
+        "v062"
+      ],
+      "grantees": [
+        "v064"
+      ],
+      "parcel": "c33",
+      "page": "p087"
+    },
+    {
+      "id": "d067",
+      "type": "Sale",
+      "doc_no": "KRK-2009-0067",
+      "date": "2009-06-04",
+      "grantors": [
+        "v064"
+      ],
+      "grantees": [
+        "v065"
+      ],
+      "parcel": "c33",
+      "page": "p088"
+    },
+    {
+      "id": "d068",
+      "type": "Sale",
+      "doc_no": "KRK-2013-0068",
+      "date": "2013-08-09",
+      "grantors": [
+        "v066"
+      ],
+      "grantees": [
+        "v067"
+      ],
+      "parcel": "c33",
+      "page": "p089"
+    },
+    {
+      "id": "d069",
+      "type": "Partition",
+      "doc_no": "KRK-1986-0069",
+      "date": "1986-02-28",
+      "grantors": [
+        "v069"
+      ],
+      "grantees": [
+        "v068"
+      ],
+      "parcel": "c118",
+      "page": "p091"
+    },
+    {
+      "id": "d070",
+      "type": "Sale",
+      "doc_no": "KRK-1990-0070",
+      "date": "1990-07-03",
+      "grantors": [
+        "v068"
+      ],
+      "grantees": [
+        "v059"
+      ],
+      "parcel": "c118",
+      "page": "p092"
+    },
+    {
+      "id": "d071",
+      "type": "Sale",
+      "doc_no": "KRK-1994-0071",
+      "date": "1994-03-11",
+      "grantors": [
+        "v070"
+      ],
+      "grantees": [
+        "v071"
+      ],
+      "parcel": "c118",
+      "page": "p093"
+    },
+    {
+      "id": "d072",
+      "type": "Partition",
+      "doc_no": "KRK-1992-0072",
+      "date": "1992-05-23",
+      "grantors": [
+        "v073"
+      ],
+      "grantees": [
+        "v072"
+      ],
+      "parcel": "c25",
+      "page": "p095"
+    },
+    {
+      "id": "d073",
+      "type": "Gift",
+      "doc_no": "KRK-1998-0073",
+      "date": "1998-09-07",
+      "grantors": [
+        "v072"
+      ],
+      "grantees": [
+        "v074"
+      ],
+      "parcel": "c25",
+      "page": "p096"
+    },
+    {
+      "id": "d074",
+      "type": "Sale",
+      "doc_no": "KRK-2002-0074",
+      "date": "2002-04-03",
+      "grantors": [
+        "v074"
+      ],
+      "grantees": [
+        "v075"
+      ],
+      "parcel": "c25",
+      "page": "p097"
+    },
+    {
+      "id": "d075",
+      "type": "Partition",
+      "doc_no": "KRK-1974-0075",
+      "date": "1974-08-16",
+      "grantors": [
+        "v077"
+      ],
+      "grantees": [
+        "v076"
+      ],
+      "parcel": "c41",
+      "page": "p099"
+    },
+    {
+      "id": "d076",
+      "type": "Lien",
+      "doc_no": "KRK-1979-0076",
+      "date": "1979-11-15",
+      "grantors": [
+        "v076"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c41",
+      "page": "p100"
+    },
+    {
+      "id": "d077",
+      "type": "LienRelease",
+      "doc_no": "KRK-1984-0077",
+      "date": "1984-05-24",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v076"
+      ],
+      "parcel": "c41",
+      "releases": "d076",
+      "page": "p101"
+    },
+    {
+      "id": "d078",
+      "type": "Sale",
+      "doc_no": "KRK-1985-0078",
+      "date": "1985-04-23",
+      "grantors": [
+        "v079"
+      ],
+      "grantees": [
+        "v078"
+      ],
+      "parcel": "c67",
+      "page": "p103"
+    },
+    {
+      "id": "d079",
+      "type": "Inheritance",
+      "doc_no": "KRK-1989-0079",
+      "date": "1989-05-04",
+      "grantors": [
+        "v078"
+      ],
+      "grantees": [
+        "v080",
+        "v081",
+        "v082"
+      ],
+      "parcel": "c67",
+      "page": "p106"
+    },
+    {
+      "id": "d080",
+      "type": "Sale",
+      "doc_no": "KRK-1990-0080",
+      "date": "1990-06-07",
+      "grantors": [
+        "v080",
+        "v081",
+        "v082"
+      ],
+      "grantees": [
+        "v083"
+      ],
+      "parcel": "c67",
+      "page": "p107"
+    },
+    {
+      "id": "d081",
+      "type": "Inheritance",
+      "doc_no": "KRK-2001-0081",
+      "date": "2001-08-20",
+      "grantors": [
+        "v083"
+      ],
+      "grantees": [
+        "v084",
+        "v085",
+        "v086"
+      ],
+      "parcel": "c67",
+      "page": "p110"
+    },
+    {
+      "id": "d082",
+      "type": "Sale",
+      "doc_no": "KRK-2003-0082",
+      "date": "2003-07-11",
+      "grantors": [
+        "v084",
+        "v085",
+        "v086"
+      ],
+      "grantees": [
+        "v087"
+      ],
+      "parcel": "c67",
+      "page": "p111"
+    },
+    {
+      "id": "d083",
+      "type": "Gift",
+      "doc_no": "KRK-2007-0083",
+      "date": "2007-07-21",
+      "grantors": [
+        "v087"
+      ],
+      "grantees": [
+        "v088"
+      ],
+      "parcel": "c67",
+      "page": "p112"
+    },
+    {
+      "id": "d084",
+      "type": "Partition",
+      "doc_no": "KRK-1981-0084",
+      "date": "1981-09-08",
+      "grantors": [
+        "v090"
+      ],
+      "grantees": [
+        "v089"
+      ],
+      "parcel": "c140",
+      "page": "p114"
+    },
+    {
+      "id": "d085",
+      "type": "Sale",
+      "doc_no": "KRK-1986-0085",
+      "date": "1986-06-08",
+      "grantors": [
+        "v089"
+      ],
+      "grantees": [
+        "v091"
+      ],
+      "parcel": "c140",
+      "page": "p115"
+    },
+    {
+      "id": "d086",
+      "type": "Gift",
+      "doc_no": "KRK-1990-0086",
+      "date": "1990-12-28",
+      "grantors": [
+        "v091"
+      ],
+      "grantees": [
+        "v092"
+      ],
+      "parcel": "c140",
+      "page": "p116"
+    },
+    {
+      "id": "d087",
+      "type": "Sale",
+      "doc_no": "KRK-1984-0087",
+      "date": "1984-06-05",
+      "grantors": [
+        "v094"
+      ],
+      "grantees": [
+        "v093"
+      ],
+      "parcel": "c83",
+      "page": "p118"
+    },
+    {
+      "id": "d088",
+      "type": "Sale",
+      "doc_no": "KRK-1992-0088",
+      "date": "1992-01-14",
+      "grantors": [
+        "v095"
+      ],
+      "grantees": [
+        "v097"
+      ],
+      "parcel": "c83",
+      "page": "p121"
+    },
+    {
+      "id": "d089",
+      "type": "Sale",
+      "doc_no": "KRK-1994-0089",
+      "date": "1994-04-05",
+      "grantors": [
+        "v099"
+      ],
+      "grantees": [
+        "v098"
+      ],
+      "parcel": "c84",
+      "page": "p123"
+    },
+    {
+      "id": "d090",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0090",
+      "date": "1997-01-01",
+      "grantors": [
+        "v098"
+      ],
+      "grantees": [
+        "v091"
+      ],
+      "parcel": "c84",
+      "page": "p124"
+    },
+    {
+      "id": "d091",
+      "type": "Lien",
+      "doc_no": "KRK-2005-0091",
+      "date": "2005-11-23",
+      "grantors": [
+        "v091"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c84",
+      "page": "p125"
+    },
+    {
+      "id": "d092",
+      "type": "LienRelease",
+      "doc_no": "KRK-2009-0092",
+      "date": "2009-03-21",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v091"
+      ],
+      "parcel": "c84",
+      "releases": "d091",
+      "page": "p126"
+    },
+    {
+      "id": "d093",
+      "type": "Gift",
+      "doc_no": "KRK-2013-0093",
+      "date": "2013-02-04",
+      "grantors": [
+        "v091"
+      ],
+      "grantees": [
+        "v100"
+      ],
+      "parcel": "c84",
+      "page": "p127"
+    },
+    {
+      "id": "d094",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0094",
+      "date": "1981-06-21",
+      "grantors": [
+        "v102"
+      ],
+      "grantees": [
+        "v101"
+      ],
+      "parcel": "c60",
+      "page": "p129"
+    },
+    {
+      "id": "d095",
+      "type": "Gift",
+      "doc_no": "KRK-1984-0095",
+      "date": "1984-07-23",
+      "grantors": [
+        "v101"
+      ],
+      "grantees": [
+        "v103"
+      ],
+      "parcel": "c60",
+      "page": "p130"
+    },
+    {
+      "id": "d096",
+      "type": "Inheritance",
+      "doc_no": "KRK-1995-0096",
+      "date": "1995-07-12",
+      "grantors": [
+        "v103"
+      ],
+      "grantees": [
+        "v104",
+        "v105"
+      ],
+      "parcel": "c60",
+      "page": "p133"
+    },
+    {
+      "id": "d097",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0097",
+      "date": "1997-04-01",
+      "grantors": [
+        "v104",
+        "v105"
+      ],
+      "grantees": [
+        "v106"
+      ],
+      "parcel": "c60",
+      "page": "p134"
+    },
+    {
+      "id": "d098",
+      "type": "Partition",
+      "doc_no": "KRK-1981-0098",
+      "date": "1981-04-09",
+      "grantors": [
+        "v108"
+      ],
+      "grantees": [
+        "v107"
+      ],
+      "parcel": "c16",
+      "page": "p136"
+    },
+    {
+      "id": "d099",
+      "type": "Sale",
+      "doc_no": "KRK-1985-0099",
+      "date": "1985-10-05",
+      "grantors": [
+        "v107"
+      ],
+      "grantees": [
+        "v109"
+      ],
+      "parcel": "c16",
+      "page": "p137"
+    },
+    {
+      "id": "d100",
+      "type": "Sale",
+      "doc_no": "KRK-1989-0100",
+      "date": "1989-10-05",
+      "grantors": [
+        "v110"
+      ],
+      "grantees": [
+        "v009"
+      ],
+      "parcel": "c16",
+      "page": "p138"
+    },
+    {
+      "id": "d101",
+      "type": "Partition",
+      "doc_no": "KRK-1973-0101",
+      "date": "1973-04-06",
+      "grantors": [
+        "v112"
+      ],
+      "grantees": [
+        "v111"
+      ],
+      "parcel": "c38",
+      "page": "p140"
+    },
+    {
+      "id": "d102",
+      "type": "Gift",
+      "doc_no": "KRK-1979-0102",
+      "date": "1979-07-27",
+      "grantors": [
+        "v111"
+      ],
+      "grantees": [
+        "v113"
+      ],
+      "parcel": "c38",
+      "page": "p141"
+    },
+    {
+      "id": "d103",
+      "type": "Sale",
+      "doc_no": "KRK-1983-0103",
+      "date": "1983-02-18",
+      "grantors": [
+        "v113"
+      ],
+      "grantees": [
+        "v114"
+      ],
+      "parcel": "c38",
+      "page": "p142"
+    },
+    {
+      "id": "d104",
+      "type": "Lien",
+      "doc_no": "KRK-1991-0104",
+      "date": "1991-05-27",
+      "grantors": [
+        "v114"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c38",
+      "page": "p143"
+    },
+    {
+      "id": "d105",
+      "type": "LienRelease",
+      "doc_no": "KRK-1996-0105",
+      "date": "1996-02-02",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v114"
+      ],
+      "parcel": "c38",
+      "releases": "d104",
+      "page": "p144"
+    },
+    {
+      "id": "d106",
+      "type": "Sale",
+      "doc_no": "KRK-1987-0106",
+      "date": "1987-01-21",
+      "grantors": [
+        "v116"
+      ],
+      "grantees": [
+        "v115"
+      ],
+      "parcel": "c15",
+      "page": "p146"
+    },
+    {
+      "id": "d107",
+      "type": "Sale",
+      "doc_no": "KRK-1992-0107",
+      "date": "1992-04-24",
+      "grantors": [
+        "v115"
+      ],
+      "grantees": [
+        "v117"
+      ],
+      "parcel": "c15",
+      "page": "p147"
+    },
+    {
+      "id": "d108",
+      "type": "Sale",
+      "doc_no": "KRK-1993-0108",
+      "date": "1993-12-11",
+      "grantors": [
+        "v118"
+      ],
+      "grantees": [
+        "v119"
+      ],
+      "parcel": "c15",
+      "page": "p148"
+    },
+    {
+      "id": "d109",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0109",
+      "date": "1981-07-27",
+      "grantors": [
+        "v121"
+      ],
+      "grantees": [
+        "v120"
+      ],
+      "parcel": "c81",
+      "page": "p150"
+    },
+    {
+      "id": "d110",
+      "type": "Sale",
+      "doc_no": "KRK-1986-0110",
+      "date": "1986-03-20",
+      "grantors": [
+        "v120"
+      ],
+      "grantees": [
+        "v065"
+      ],
+      "parcel": "c81",
+      "page": "p151"
+    },
+    {
+      "id": "d111",
+      "type": "Sale",
+      "doc_no": "KRK-1982-0111",
+      "date": "1982-07-03",
+      "grantors": [
+        "v123"
+      ],
+      "grantees": [
+        "v122"
+      ],
+      "parcel": "c119",
+      "page": "p153"
+    },
+    {
+      "id": "d112",
+      "type": "Sale",
+      "doc_no": "KRK-1984-0112",
+      "date": "1984-02-09",
+      "grantors": [
+        "v122"
+      ],
+      "grantees": [
+        "v087"
+      ],
+      "parcel": "c119",
+      "page": "p154"
+    },
+    {
+      "id": "d113",
+      "type": "Lien",
+      "doc_no": "KRK-1990-0113",
+      "date": "1990-07-16",
+      "grantors": [
+        "v087"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c119",
+      "page": "p155"
+    },
+    {
+      "id": "d114",
+      "type": "LienRelease",
+      "doc_no": "KRK-1995-0114",
+      "date": "1995-03-08",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v087"
+      ],
+      "parcel": "c119",
+      "releases": "d113",
+      "page": "p156"
+    },
+    {
+      "id": "d115",
+      "type": "Sale",
+      "doc_no": "KRK-1985-0115",
+      "date": "1985-05-24",
+      "grantors": [
+        "v125"
+      ],
+      "grantees": [
+        "v124"
+      ],
+      "parcel": "c144",
+      "page": "p158"
+    },
+    {
+      "id": "d116",
+      "type": "Inheritance",
+      "doc_no": "KRK-1991-0116",
+      "date": "1991-07-09",
+      "grantors": [
+        "v124"
+      ],
+      "grantees": [
+        "v126",
+        "v127"
+      ],
+      "parcel": "c144",
+      "page": "p161"
+    },
+    {
+      "id": "d117",
+      "type": "Sale",
+      "doc_no": "KRK-1993-0117",
+      "date": "1993-08-27",
+      "grantors": [
+        "v126",
+        "v127"
+      ],
+      "grantees": [
+        "v128"
+      ],
+      "parcel": "c144",
+      "page": "p162"
+    },
+    {
+      "id": "d118",
+      "type": "Partition",
+      "doc_no": "KRK-1998-0118",
+      "date": "1998-10-07",
+      "grantors": [
+        "v130"
+      ],
+      "grantees": [
+        "v129"
+      ],
+      "parcel": "c47",
+      "page": "p164"
+    },
+    {
+      "id": "d119",
+      "type": "Gift",
+      "doc_no": "KRK-2000-0119",
+      "date": "2000-05-25",
+      "grantors": [
+        "v129"
+      ],
+      "grantees": [
+        "v131"
+      ],
+      "parcel": "c47",
+      "page": "p165"
+    },
+    {
+      "id": "d120",
+      "type": "Sale",
+      "doc_no": "KRK-2008-0120",
+      "date": "2008-06-11",
+      "grantors": [
+        "v131"
+      ],
+      "grantees": [
+        "v071"
+      ],
+      "parcel": "c47",
+      "page": "p166"
+    },
+    {
+      "id": "d121",
+      "type": "Sale",
+      "doc_no": "KRK-2010-0121",
+      "date": "2010-01-20",
+      "grantors": [
+        "v132"
+      ],
+      "grantees": [
+        "v065"
+      ],
+      "parcel": "c47",
+      "page": "p167"
+    },
+    {
+      "id": "d122",
+      "type": "Sale",
+      "doc_no": "KRK-1992-0122",
+      "date": "1992-01-26",
+      "grantors": [
+        "v134"
+      ],
+      "grantees": [
+        "v133"
+      ],
+      "parcel": "c63",
+      "page": "p169"
+    },
+    {
+      "id": "d123",
+      "type": "Gift",
+      "doc_no": "KRK-1997-0123",
+      "date": "1997-11-18",
+      "grantors": [
+        "v133"
+      ],
+      "grantees": [
+        "v135"
+      ],
+      "parcel": "c63",
+      "page": "p170"
+    },
+    {
+      "id": "d124",
+      "type": "Sale",
+      "doc_no": "KRK-2000-0124",
+      "date": "2000-05-14",
+      "grantors": [
+        "v135"
+      ],
+      "grantees": [
+        "v033"
+      ],
+      "parcel": "c63",
+      "page": "p171"
+    },
+    {
+      "id": "d125",
+      "type": "Sale",
+      "doc_no": "KRK-2003-0125",
+      "date": "2003-06-14",
+      "grantors": [
+        "v136"
+      ],
+      "grantees": [
+        "v137"
+      ],
+      "parcel": "c63",
+      "page": "p172"
+    },
+    {
+      "id": "d126",
+      "type": "Lien",
+      "doc_no": "KRK-2008-0126",
+      "date": "2008-11-07",
+      "grantors": [
+        "v137"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c63",
+      "page": "p173"
+    },
+    {
+      "id": "d127",
+      "type": "LienRelease",
+      "doc_no": "KRK-2013-0127",
+      "date": "2013-12-13",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v137"
+      ],
+      "parcel": "c63",
+      "releases": "d126",
+      "page": "p174"
+    },
+    {
+      "id": "d128",
+      "type": "Sale",
+      "doc_no": "KRK-1972-0128",
+      "date": "1972-03-01",
+      "grantors": [
+        "v139"
+      ],
+      "grantees": [
+        "v138"
+      ],
+      "parcel": "c155",
+      "page": "p176"
+    },
+    {
+      "id": "d129",
+      "type": "Lien",
+      "doc_no": "KRK-1974-0129",
+      "date": "1974-02-19",
+      "grantors": [
+        "v138"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c155",
+      "page": "p177"
+    },
+    {
+      "id": "d130",
+      "type": "LienRelease",
+      "doc_no": "KRK-1980-0130",
+      "date": "1980-06-24",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v138"
+      ],
+      "parcel": "c155",
+      "releases": "d129",
+      "page": "p178"
+    },
+    {
+      "id": "d131",
+      "type": "Lien",
+      "doc_no": "KRK-1986-0131",
+      "date": "1986-05-06",
+      "grantors": [
+        "v138"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c155",
+      "page": "p179"
+    },
+    {
+      "id": "d132",
+      "type": "LienRelease",
+      "doc_no": "KRK-1992-0132",
+      "date": "1992-03-03",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v138"
+      ],
+      "parcel": "c155",
+      "releases": "d131",
+      "page": "p180"
+    },
+    {
+      "id": "d133",
+      "type": "Inheritance",
+      "doc_no": "KRK-1998-0133",
+      "date": "1998-11-13",
+      "grantors": [
+        "v138"
+      ],
+      "grantees": [
+        "v140",
+        "v141"
+      ],
+      "parcel": "c155",
+      "page": "p183"
+    },
+    {
+      "id": "d134",
+      "type": "Sale",
+      "doc_no": "KRK-1999-0134",
+      "date": "1999-10-28",
+      "grantors": [
+        "v140",
+        "v141"
+      ],
+      "grantees": [
+        "v142"
+      ],
+      "parcel": "c155",
+      "page": "p184"
+    },
+    {
+      "id": "d135",
+      "type": "Partition",
+      "doc_no": "KRK-1998-0135",
+      "date": "1998-01-13",
+      "grantors": [
+        "v144"
+      ],
+      "grantees": [
+        "v143"
+      ],
+      "parcel": "c79",
+      "area": 12000,
+      "page": "p186"
+    },
+    {
+      "id": "d136",
+      "type": "Sale",
+      "doc_no": "KRK-2000-0136",
+      "date": "2000-06-04",
+      "grantors": [
+        "v143"
+      ],
+      "grantees": [
+        "v145"
+      ],
+      "parcel": "c79_1",
+      "area": 5000,
+      "page": "p188"
+    },
+    {
+      "id": "d137",
+      "type": "Sale",
+      "doc_no": "KRK-2001-0137",
+      "date": "2001-09-27",
+      "grantors": [
+        "v143"
+      ],
+      "grantees": [
+        "v146"
+      ],
+      "parcel": "c79_2",
+      "area": 5000,
+      "page": "p190"
+    },
+    {
+      "id": "d138",
+      "type": "Sale",
+      "doc_no": "KRK-2002-0138",
+      "date": "2002-02-13",
+      "grantors": [
+        "v143"
+      ],
+      "grantees": [
+        "v147"
+      ],
+      "parcel": "c79_3",
+      "area": 4000,
+      "page": "p192"
+    },
+    {
+      "id": "d139",
+      "type": "Partition",
+      "doc_no": "KRK-1991-0139",
+      "date": "1991-11-12",
+      "grantors": [
+        "v149"
+      ],
+      "grantees": [
+        "v148"
+      ],
+      "parcel": "c137",
+      "area": 15000,
+      "page": "p194"
+    },
+    {
+      "id": "d140",
+      "type": "Sale",
+      "doc_no": "KRK-1993-0140",
+      "date": "1993-01-01",
+      "grantors": [
+        "v148"
+      ],
+      "grantees": [
+        "v150"
+      ],
+      "parcel": "c137_1",
+      "area": 7500,
+      "page": "p196"
+    },
+    {
+      "id": "d141",
+      "type": "Sale",
+      "doc_no": "KRK-1996-0141",
+      "date": "1996-08-13",
+      "grantors": [
+        "v150"
+      ],
+      "grantees": [
+        "v151"
+      ],
+      "parcel": "c137_1",
+      "page": "p197"
+    },
+    {
+      "id": "d142",
+      "type": "Lien",
+      "doc_no": "KRK-1998-0142",
+      "date": "1998-07-12",
+      "grantors": [
+        "v151"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c137_1",
+      "page": "p198"
+    },
+    {
+      "id": "d143",
+      "type": "LienRelease",
+      "doc_no": "KRK-2000-0143",
+      "date": "2000-08-17",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v151"
+      ],
+      "parcel": "c137_1",
+      "releases": "d142",
+      "page": "p199"
+    },
+    {
+      "id": "d144",
+      "type": "Sale",
+      "doc_no": "KRK-2006-0144",
+      "date": "2006-02-24",
+      "grantors": [
+        "v151"
+      ],
+      "grantees": [
+        "v033"
+      ],
+      "parcel": "c137_1",
+      "page": "p200"
+    },
+    {
+      "id": "d145",
+      "type": "Sale",
+      "doc_no": "KRK-1994-0145",
+      "date": "1994-01-25",
+      "grantors": [
+        "v148"
+      ],
+      "grantees": [
+        "v152"
+      ],
+      "parcel": "c137_2",
+      "area": 7500,
+      "page": "p202"
+    },
+    {
+      "id": "d146",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0146",
+      "date": "1997-12-23",
+      "grantors": [
+        "v152"
+      ],
+      "grantees": [
+        "v153"
+      ],
+      "parcel": "c137_2",
+      "page": "p203"
+    },
+    {
+      "id": "d147",
+      "type": "Lien",
+      "doc_no": "KRK-2005-0147",
+      "date": "2005-08-10",
+      "grantors": [
+        "v153"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c137_2",
+      "page": "p204"
+    },
+    {
+      "id": "d148",
+      "type": "LienRelease",
+      "doc_no": "KRK-2008-0148",
+      "date": "2008-11-26",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v153"
+      ],
+      "parcel": "c137_2",
+      "releases": "d147",
+      "page": "p205"
+    },
+    {
+      "id": "d149",
+      "type": "Sale",
+      "doc_no": "KRK-2015-0149",
+      "date": "2015-10-25",
+      "grantors": [
+        "v153"
+      ],
+      "grantees": [
+        "v071"
+      ],
+      "parcel": "c137_2",
+      "page": "p206"
+    },
+    {
+      "id": "d150",
+      "type": "Partition",
+      "doc_no": "KRK-1977-0150",
+      "date": "1977-09-16",
+      "grantors": [
+        "v155"
+      ],
+      "grantees": [
+        "v154"
+      ],
+      "parcel": "c136",
+      "area": 15000,
+      "page": "p208"
+    },
+    {
+      "id": "d151",
+      "type": "Sale",
+      "doc_no": "KRK-1979-0151",
+      "date": "1979-06-12",
+      "grantors": [
+        "v154"
+      ],
+      "grantees": [
+        "v156"
+      ],
+      "parcel": "c136_1",
+      "area": 5000,
+      "page": "p210"
+    },
+    {
+      "id": "d152",
+      "type": "Lien",
+      "doc_no": "KRK-1982-0152",
+      "date": "1982-03-21",
+      "grantors": [
+        "v156"
+      ],
+      "grantees": [
+        "bank1"
+      ],
+      "parcel": "c136_1",
+      "page": "p211"
+    },
+    {
+      "id": "d153",
+      "type": "LienRelease",
+      "doc_no": "KRK-1986-0153",
+      "date": "1986-11-11",
+      "grantors": [
+        "bank1"
+      ],
+      "grantees": [
+        "v156"
+      ],
+      "parcel": "c136_1",
+      "releases": "d152",
+      "page": "p212"
+    },
+    {
+      "id": "d154",
+      "type": "Sale",
+      "doc_no": "KRK-1980-0154",
+      "date": "1980-11-28",
+      "grantors": [
+        "v154"
+      ],
+      "grantees": [
+        "v157"
+      ],
+      "parcel": "c136_2",
+      "area": 5000,
+      "page": "p214"
+    },
+    {
+      "id": "d155",
+      "type": "Sale",
+      "doc_no": "KRK-1983-0155",
+      "date": "1983-11-28",
+      "grantors": [
+        "v157"
+      ],
+      "grantees": [
+        "v158"
+      ],
+      "parcel": "c136_2",
+      "page": "p215"
+    },
+    {
+      "id": "d156",
+      "type": "Sale",
+      "doc_no": "KRK-1988-0156",
+      "date": "1988-02-15",
+      "grantors": [
+        "v158"
+      ],
+      "grantees": [
+        "v159"
+      ],
+      "parcel": "c136_2",
+      "page": "p216"
+    },
+    {
+      "id": "d157",
+      "type": "Sale",
+      "doc_no": "KRK-1981-0157",
+      "date": "1981-09-09",
+      "grantors": [
+        "v154"
+      ],
+      "grantees": [
+        "v160"
+      ],
+      "parcel": "c136_3",
+      "area": 5000,
+      "page": "p218"
+    },
+    {
+      "id": "d158",
+      "type": "Sale",
+      "doc_no": "KRK-1984-0158",
+      "date": "1984-04-05",
+      "grantors": [
+        "v160"
+      ],
+      "grantees": [
+        "v161"
+      ],
+      "parcel": "c136_3",
+      "page": "p219"
+    },
+    {
+      "id": "d159",
+      "type": "Sale",
+      "doc_no": "KRK-1988-0159",
+      "date": "1988-10-21",
+      "grantors": [
+        "v161"
+      ],
+      "grantees": [
+        "v162"
+      ],
+      "parcel": "c136_3",
+      "page": "p220"
+    },
+    {
+      "id": "d160",
+      "type": "Partition",
+      "doc_no": "KRK-1972-0160",
+      "date": "1972-06-18",
+      "grantors": [
+        "v164"
+      ],
+      "grantees": [
+        "v163"
+      ],
+      "parcel": "c49",
+      "area": 15000,
+      "page": "p222"
+    },
+    {
+      "id": "d161",
+      "type": "Sale",
+      "doc_no": "KRK-1974-0161",
+      "date": "1974-04-12",
+      "grantors": [
+        "v163"
+      ],
+      "grantees": [
+        "v165"
+      ],
+      "parcel": "c49_1",
+      "area": 5000,
+      "page": "p224"
+    },
+    {
+      "id": "d162",
+      "type": "Sale",
+      "doc_no": "KRK-1977-0162",
+      "date": "1977-04-23",
+      "grantors": [
+        "v165"
+      ],
+      "grantees": [
+        "v009"
+      ],
+      "parcel": "c49_1",
+      "page": "p225"
+    },
+    {
+      "id": "d163",
+      "type": "Gift",
+      "doc_no": "KRK-1980-0163",
+      "date": "1980-11-26",
+      "grantors": [
+        "v009"
+      ],
+      "grantees": [
+        "v166"
+      ],
+      "parcel": "c49_1",
+      "page": "p226"
+    },
+    {
+      "id": "d164",
+      "type": "Inheritance",
+      "doc_no": "KRK-1988-0164",
+      "date": "1988-08-08",
+      "grantors": [
+        "v166"
+      ],
+      "grantees": [
+        "v167",
+        "v168",
+        "v169"
+      ],
+      "parcel": "c49_1",
+      "page": "p229"
+    },
+    {
+      "id": "d165",
+      "type": "Sale",
+      "doc_no": "KRK-1990-0165",
+      "date": "1990-03-02",
+      "grantors": [
+        "v167",
+        "v168",
+        "v169"
+      ],
+      "grantees": [
+        "v170"
+      ],
+      "parcel": "c49_1",
+      "page": "p230"
+    },
+    {
+      "id": "d166",
+      "type": "Sale",
+      "doc_no": "KRK-1975-0166",
+      "date": "1975-03-14",
+      "grantors": [
+        "v163"
+      ],
+      "grantees": [
+        "v171"
+      ],
+      "parcel": "c49_2",
+      "area": 5000,
+      "page": "p232"
+    },
+    {
+      "id": "d167",
+      "type": "Gift",
+      "doc_no": "KRK-1978-0167",
+      "date": "1978-10-06",
+      "grantors": [
+        "v171"
+      ],
+      "grantees": [
+        "v172"
+      ],
+      "parcel": "c49_2",
+      "page": "p233"
+    },
+    {
+      "id": "d168",
+      "type": "Sale",
+      "doc_no": "KRK-1976-0168",
+      "date": "1976-12-18",
+      "grantors": [
+        "v163"
+      ],
+      "grantees": [
+        "v173"
+      ],
+      "parcel": "c49_3",
+      "area": 5000,
+      "page": "p235"
+    },
+    {
+      "id": "d169",
+      "type": "Inheritance",
+      "doc_no": "KRK-1981-0169",
+      "date": "1981-11-02",
+      "grantors": [
+        "v173"
+      ],
+      "grantees": [
+        "v174",
+        "v175",
+        "v176"
+      ],
+      "parcel": "c49_3",
+      "page": "p238"
+    },
+    {
+      "id": "d170",
+      "type": "Sale",
+      "doc_no": "KRK-1982-0170",
+      "date": "1982-12-02",
+      "grantors": [
+        "v174",
+        "v175",
+        "v176"
+      ],
+      "grantees": [
+        "v065"
+      ],
+      "parcel": "c49_3",
+      "page": "p239"
+    },
+    {
+      "id": "d171",
+      "type": "Partition",
+      "doc_no": "KRK-1992-0171",
+      "date": "1992-09-01",
+      "grantors": [
+        "v178"
+      ],
+      "grantees": [
+        "v177"
+      ],
+      "parcel": "c130",
+      "area": 15000,
+      "page": "p241"
+    },
+    {
+      "id": "d172",
+      "type": "Sale",
+      "doc_no": "KRK-1994-0172",
+      "date": "1994-12-11",
+      "grantors": [
+        "v177"
+      ],
+      "grantees": [
+        "v179"
+      ],
+      "parcel": "c130_1",
+      "area": 5000,
+      "page": "p243"
+    },
+    {
+      "id": "d173",
+      "type": "Sale",
+      "doc_no": "KRK-1997-0173",
+      "date": "1997-07-28",
+      "grantors": [
+        "v179"
+      ],
+      "grantees": [
+        "v059"
+      ],
+      "parcel": "c130_1",
+      "page": "p244"
+    },
+    {
+      "id": "d174",
+      "type": "Sale",
+      "doc_no": "KRK-1995-0174",
+      "date": "1995-08-27",
+      "grantors": [
+        "v177"
+      ],
+      "grantees": [
+        "v180"
+      ],
+      "parcel": "c130_2",
+      "area": 5000,
+      "page": "p246"
+    },
+    {
+      "id": "d175",
+      "type": "Sale",
+      "doc_no": "KRK-1998-0175",
+      "date": "1998-04-13",
+      "grantors": [
+        "v180"
+      ],
+      "grantees": [
+        "v181"
+      ],
+      "parcel": "c130_2",
+      "page": "p247"
+    },
+    {
+      "id": "d176",
+      "type": "Sale",
+      "doc_no": "KRK-2004-0176",
+      "date": "2004-03-12",
+      "grantors": [
+        "v181"
+      ],
+      "grantees": [
+        "v182"
+      ],
+      "parcel": "c130_2",
+      "page": "p248"
+    },
+    {
+      "id": "d177",
+      "type": "Sale",
+      "doc_no": "KRK-2007-0177",
+      "date": "2007-12-21",
+      "grantors": [
+        "v182"
+      ],
+      "grantees": [
+        "v033"
+      ],
+      "parcel": "c130_2",
+      "page": "p249"
+    },
+    {
+      "id": "d178",
+      "type": "Sale",
+      "doc_no": "KRK-1996-0178",
+      "date": "1996-10-25",
+      "grantors": [
+        "v177"
+      ],
+      "grantees": [
+        "v183"
+      ],
+      "parcel": "c130_3",
+      "area": 5000,
+      "page": "p251"
+    },
+    {
+      "id": "d179",
+      "type": "Lien",
+      "doc_no": "KRK-1999-0179",
+      "date": "1999-12-13",
+      "grantors": [
+        "v183"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c130_3",
+      "page": "p252"
+    },
+    {
+      "id": "d180",
+      "type": "LienRelease",
+      "doc_no": "KRK-2001-0180",
+      "date": "2001-04-07",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v183"
+      ],
+      "parcel": "c130_3",
+      "releases": "d179",
+      "page": "p253"
+    },
+    {
+      "id": "d181",
+      "type": "Lien",
+      "doc_no": "KRK-2004-0181",
+      "date": "2004-11-03",
+      "grantors": [
+        "v183"
+      ],
+      "grantees": [
+        "bank0"
+      ],
+      "parcel": "c130_3",
+      "page": "p254"
+    },
+    {
+      "id": "d182",
+      "type": "LienRelease",
+      "doc_no": "KRK-2008-0182",
+      "date": "2008-08-04",
+      "grantors": [
+        "bank0"
+      ],
+      "grantees": [
+        "v183"
+      ],
+      "parcel": "c130_3",
+      "releases": "d181",
+      "page": "p255"
+    },
+    {
+      "id": "d183",
+      "type": "Partition",
+      "doc_no": "KRK-1975-0183",
+      "date": "1975-01-12",
+      "grantors": [
+        "v185"
+      ],
+      "grantees": [
+        "v184"
+      ],
+      "parcel": "c114",
+      "area": 15000,
+      "page": "p257"
+    },
+    {
+      "id": "d184",
+      "type": "Sale",
+      "doc_no": "KRK-1977-0184",
+      "date": "1977-10-17",
+      "grantors": [
+        "v184"
+      ],
+      "grantees": [
+        "v186"
+      ],
+      "parcel": "c114_1",
+      "area": 5000,
+      "page": "p259"
+    },
+    {
+      "id": "d185",
+      "type": "Sale",
+      "doc_no": "KRK-1980-0185",
+      "date": "1980-02-12",
+      "grantors": [
+        "v186"
+      ],
+      "grantees": [
+        "v187"
+      ],
+      "parcel": "c114_1",
+      "page": "p260"
+    },
+    {
+      "id": "d186",
+      "type": "Sale",
+      "doc_no": "KRK-1985-0186",
+      "date": "1985-01-17",
+      "grantors": [
+        "v187"
+      ],
+      "grantees": [
+        "v188"
+      ],
+      "parcel": "c114_1",
+      "page": "p261"
+    },
+    {
+      "id": "d187",
+      "type": "Sale",
+      "doc_no": "KRK-1978-0187",
+      "date": "1978-06-16",
+      "grantors": [
+        "v184"
+      ],
+      "grantees": [
+        "v189"
+      ],
+      "parcel": "c114_2",
+      "area": 5000,
+      "page": "p263"
+    },
+    {
+      "id": "d188",
+      "type": "Gift",
+      "doc_no": "KRK-1981-0188",
+      "date": "1981-08-19",
+      "grantors": [
+        "v189"
+      ],
+      "grantees": [
+        "v190"
+      ],
+      "parcel": "c114_2",
+      "page": "p264"
+    },
+    {
+      "id": "d189",
+      "type": "Sale",
+      "doc_no": "KRK-1979-0189",
+      "date": "1979-10-06",
+      "grantors": [
+        "v184"
+      ],
+      "grantees": [
+        "v191"
+      ],
+      "parcel": "c114_3",
+      "area": 5000,
+      "page": "p266"
+    },
+    {
+      "id": "d190",
+      "type": "Sale",
+      "doc_no": "KRK-1982-0190",
+      "date": "1982-08-26",
+      "grantors": [
+        "v191"
+      ],
+      "grantees": [
+        "v192"
+      ],
+      "parcel": "c114_3",
+      "page": "p267"
+    },
+    {
+      "id": "d191",
+      "type": "Sale",
+      "doc_no": "KRK-1989-0191",
+      "date": "1989-06-04",
+      "grantors": [
+        "v192"
+      ],
+      "grantees": [
+        "v071"
+      ],
+      "parcel": "c114_3",
+      "page": "p268"
+    },
+    {
+      "id": "d192",
+      "type": "Partition",
+      "doc_no": "KRK-1984-0192",
+      "date": "1984-05-14",
+      "grantors": [
+        "v194"
+      ],
+      "grantees": [
+        "v193"
+      ],
+      "parcel": "c97",
+      "area": 9000,
+      "page": "p270"
+    },
+    {
+      "id": "d193",
+      "type": "Sale",
+      "doc_no": "KRK-1986-0193",
+      "date": "1986-07-21",
+      "grantors": [
+        "v193"
+      ],
+      "grantees": [
+        "v195"
+      ],
+      "parcel": "c97_1",
+      "area": 3000,
+      "page": "p272"
+    },
+    {
+      "id": "d194",
+      "type": "Sale",
+      "doc_no": "KRK-1989-0194",
+      "date": "1989-12-25",
+      "grantors": [
+        "v195"
+      ],
+      "grantees": [
+        "v170"
+      ],
+      "parcel": "c97_1",
+      "page": "p273"
+    },
+    {
+      "id": "d195",
+      "type": "Sale",
+      "doc_no": "KRK-1987-0195",
+      "date": "1987-06-17",
+      "grantors": [
+        "v193"
+      ],
+      "grantees": [
+        "v196"
+      ],
+      "parcel": "c97_2",
+      "area": 3000,
+      "page": "p275"
+    },
+    {
+      "id": "d196",
+      "type": "Sale",
+      "doc_no": "KRK-1990-0196",
+      "date": "1990-08-15",
+      "grantors": [
+        "v196"
+      ],
+      "grantees": [
+        "v197"
+      ],
+      "parcel": "c97_2",
+      "page": "p276"
+    },
+    {
+      "id": "d197",
+      "type": "Sale",
+      "doc_no": "KRK-1988-0197",
+      "date": "1988-03-11",
+      "grantors": [
+        "v193"
+      ],
+      "grantees": [
+        "v198"
+      ],
+      "parcel": "c97_3",
+      "area": 3000,
+      "page": "p278"
+    },
+    {
+      "id": "d198",
+      "type": "Sale",
+      "doc_no": "KRK-1991-0198",
+      "date": "1991-12-27",
+      "grantors": [
+        "v198"
+      ],
+      "grantees": [
+        "v199"
+      ],
+      "parcel": "c97_3",
+      "page": "p279"
+    },
+    {
+      "id": "d199",
+      "type": "Sale",
+      "doc_no": "KRK-1999-0199",
+      "date": "1999-09-12",
+      "grantors": [
+        "v199"
+      ],
+      "grantees": [
+        "v200"
+      ],
+      "parcel": "c97_3",
+      "page": "p280"
+    },
+    {
+      "id": "d200",
+      "type": "Partition",
+      "doc_no": "KRK-1994-0200",
+      "date": "1994-04-04",
+      "grantors": [
+        "v202"
+      ],
+      "grantees": [
+        "v201"
+      ],
+      "parcel": "c200",
+      "page": "p282"
+    },
+    {
+      "id": "d201",
+      "type": "Partition",
+      "doc_no": "KRK-2002-0201",
+      "date": "2002-01-13",
+      "grantors": [
+        "v204"
+      ],
+      "grantees": [
+        "v203"
+      ],
+      "parcel": "c201",
+      "page": "p284"
+    },
+    {
+      "id": "d202",
+      "type": "Partition",
+      "doc_no": "KRK-1999-0202",
+      "date": "1999-03-09",
+      "grantors": [
+        "v206"
+      ],
+      "grantees": [
+        "v205"
+      ],
+      "parcel": "c202",
+      "page": "p286"
+    },
+    {
+      "id": "d203",
+      "type": "Partition",
+      "doc_no": "KRK-1990-0203",
+      "date": "1990-12-19",
+      "grantors": [
+        "v208"
+      ],
+      "grantees": [
+        "v207"
+      ],
+      "parcel": "c203",
+      "page": "p288"
+    },
+    {
+      "id": "d204",
+      "type": "Partition",
+      "doc_no": "KRK-2003-0204",
+      "date": "2003-04-22",
+      "grantors": [
+        "v210"
+      ],
+      "grantees": [
+        "v209"
+      ],
+      "parcel": "c204",
+      "page": "p290"
+    },
+    {
+      "id": "d205",
+      "type": "Partition",
+      "doc_no": "KRK-2004-0205",
+      "date": "2004-05-21",
+      "grantors": [
+        "v212"
+      ],
+      "grantees": [
+        "v211"
+      ],
+      "parcel": "c205",
+      "page": "p292"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "v017",
+      "date": "1980-05-17",
+      "page": "p030"
+    },
+    {
+      "party": "v024",
+      "date": "1999-03-19",
+      "page": "p041"
+    },
+    {
+      "party": "v078",
+      "date": "1988-05-28",
+      "page": "p104"
+    },
+    {
+      "party": "v083",
+      "date": "1999-01-24",
+      "page": "p108"
+    },
+    {
+      "party": "v093",
+      "date": "1990-08-14",
+      "page": "p119"
+    },
+    {
+      "party": "v103",
+      "date": "1992-05-08",
+      "page": "p131"
+    },
+    {
+      "party": "v124",
+      "date": "1990-04-11",
+      "page": "p159"
+    },
+    {
+      "party": "v138",
+      "date": "1995-06-02",
+      "page": "p181"
+    },
+    {
+      "party": "v166",
+      "date": "1985-10-17",
+      "page": "p227"
+    },
+    {
+      "party": "v173",
+      "date": "1980-02-09",
+      "page": "p236"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "v026",
+      "of": "v024",
+      "page": "p042"
+    },
+    {
+      "heir": "v027",
+      "of": "v024",
+      "page": "p042"
+    },
+    {
+      "heir": "v080",
+      "of": "v078",
+      "page": "p105"
+    },
+    {
+      "heir": "v081",
+      "of": "v078",
+      "page": "p105"
+    },
+    {
+      "heir": "v082",
+      "of": "v078",
+      "page": "p105"
+    },
+    {
+      "heir": "v084",
+      "of": "v083",
+      "page": "p109"
+    },
+    {
+      "heir": "v085",
+      "of": "v083",
+      "page": "p109"
+    },
+    {
+      "heir": "v086",
+      "of": "v083",
+      "page": "p109"
+    },
+    {
+      "heir": "v095",
+      "of": "v093",
+      "page": "p120"
+    },
+    {
+      "heir": "v096",
+      "of": "v093",
+      "page": "p120"
+    },
+    {
+      "heir": "v104",
+      "of": "v103",
+      "page": "p132"
+    },
+    {
+      "heir": "v105",
+      "of": "v103",
+      "page": "p132"
+    },
+    {
+      "heir": "v126",
+      "of": "v124",
+      "page": "p160"
+    },
+    {
+      "heir": "v127",
+      "of": "v124",
+      "page": "p160"
+    },
+    {
+      "heir": "v140",
+      "of": "v138",
+      "page": "p182"
+    },
+    {
+      "heir": "v141",
+      "of": "v138",
+      "page": "p182"
+    },
+    {
+      "heir": "v167",
+      "of": "v166",
+      "page": "p228"
+    },
+    {
+      "heir": "v168",
+      "of": "v166",
+      "page": "p228"
+    },
+    {
+      "heir": "v169",
+      "of": "v166",
+      "page": "p228"
+    },
+    {
+      "heir": "v174",
+      "of": "v173",
+      "page": "p237"
+    },
+    {
+      "heir": "v175",
+      "of": "v173",
+      "page": "p237"
+    },
+    {
+      "heir": "v176",
+      "of": "v173",
+      "page": "p237"
+    }
+  ]
+}

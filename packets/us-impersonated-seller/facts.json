@@ -1,0 +1,82 @@
+{
+  "name": "Vacant lot, Pine Hollow County: the seller died years ago (fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "ames",
+    "parcel": "lot17",
+    "page": "p004"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-104-221-017.md",
+      "excerpt": "APN 104-221-017, Pine Hollow County measures 21,780 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-1987-004412.md",
+      "excerpt": "Lillian M. Ortiz sells APN 104-221-017, Pine Hollow County to Harold W. Ames."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-harold-w-ames.md",
+      "excerpt": "Harold W. Ames died on 2021-08-14."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-offer-being-checked.md",
+      "excerpt": "Harold W. Ames offers APN 104-221-017, Pine Hollow County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "lot17",
+      "parcel_id": "104-221-017",
+      "place": "Pine Hollow County",
+      "area": 21780,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "ortiz",
+      "name": "Lillian M. Ortiz",
+      "clues": {
+        "middle": "M"
+      }
+    },
+    {
+      "id": "ames",
+      "name": "Harold W. Ames",
+      "clues": {
+        "middle": "W"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d1987",
+      "type": "Sale",
+      "doc_no": "1987-004412",
+      "date": "1987-04-22",
+      "grantors": [
+        "ortiz"
+      ],
+      "grantees": [
+        "ames"
+      ],
+      "parcel": "lot17",
+      "page": "p002"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "ames",
+      "date": "2021-08-14",
+      "page": "p003"
+    }
+  ],
+  "heirs": []
+}

@@ -1,6 +1,6 @@
 // R3: a power of attorney was used after the owner died or cancelled it
 MATCH (pr:Party)-[:GRANTOR]->(poa:Deed {type:'POA'})<-[:EXECUTED_UNDER]-(sale:Deed)
-MATCH (agent:Party)-[:GRANTOR]->(sale)
+MATCH (poa)-[:GRANTEE]->(agent:Party)
 OPTIONAL MATCH (pr)-[:DIED_ON]->(death:Event)
 OPTIONAL MATCH (rev:Deed {type:'Revocation'})-[:REVOKES]->(poa)
 WITH pr, poa, sale, agent, death, rev
@@ -22,7 +22,8 @@ RETURN 'R3' AS rule, 'high' AS severity,
   [x IN [gp.id, dp.id, rp.id, sp.id] WHERE x IS NOT NULL] AS pages,
   [x IN [poa.id, rev.id, sale.id] WHERE x IS NOT NULL] AS deeds,
   [x IN [pr.id, agent.id, poa.id, sale.id, rev.id] +
-     CASE WHEN death.date IS NOT NULL AND sale.date >= death.date THEN [death.id] ELSE [] END
+     CASE WHEN death.date IS NOT NULL AND sale.date >= death.date THEN [death.id] ELSE [] END +
+     [(sale)-[:CONVEYS]->(c:Parcel) | c.id]
    WHERE x IS NOT NULL] AS nodes,
   // the power ended (death or cancellation) before it was used for this sale
   [{from: CASE WHEN death.date IS NOT NULL AND sale.date >= death.date THEN death.id ELSE rev.id END,

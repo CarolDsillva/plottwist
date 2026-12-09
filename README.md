@@ -5,7 +5,7 @@ shows exactly which document breaks the chain.**
 
 **Live demo:** https://caroldsillva.github.io/plottwist/web/ (runs in your browser, nothing uploaded)
 
-> **All sample data is fictional.** Every village, person and survey number in this
+> **All sample data is fictional.** Every place, person and parcel number in this
 > repo is made up. **Plot Twist is not legal advice.** It only checks the papers it is
 > given, with fixed rules. A property lawyer should review any land purchase.
 
@@ -15,19 +15,17 @@ checks written in Cypher, and returns a verdict. Every problem comes with the ch
 steps that shows it and the pages it came from.
 
 ```
-Packet: Survey 47/2, Hosakere (fictional)
-Verdict: STOP   (4 findings)
+Packet: Vacant lot, Pine Hollow County: the seller died years ago (fictional)
+Verdict: STOP   (1 finding)
 
-1. [HIGH] R3: Suresh sold this land on 2018-07-10 using a power of attorney from
-   Lakshmamma, who had died on 2016-02-02. The power ended then, so this sale may be invalid.
-2. [HIGH] R6: 'Lakshmama' and 'Lakshmamma' may be the same person, and 'Sy No 47-2,
-   Hosakeri' and 'Survey No. 47/2, Hosakere' may be the same land. If so, it was sold
-   twice: to Venkatesh on 2014-11-20 and to Prakash on 2018-07-10.
-3. [HIGH] R7: Kavya is a legal heir of Lakshmamma (died 2016-02-02), but never signed
-   away their share of Survey No. 47/2, Hosakere.
-4. [MEDIUM] R5: Survey No. 47/2, Hosakere was mortgaged to Hosakere Co-operative Bank
-   (fictional) on 2012-09-15, and no document shows the loan was repaid before the sale
-   on 2018-07-10.
+1. [HIGH] R8: Harold W. Ames is named as the seller of APN 104-221-017, Pine Hollow County,
+   but Harold W. Ames died on 2021-08-14.
+     - Harold W. Ames died (2021-08-14)
+     - The sale you are checking names Harold W. Ames as the seller
+     - A dead person cannot sign: someone may be pretending to be the owner
+     Source pages: p003, p004
+     Ask the seller: Ask to meet the seller with photo ID, and check the death record and
+     who now holds the estate.
 ```
 
 ## The problem
@@ -69,16 +67,14 @@ runs in your browser on Relate's WebAssembly build. Nothing is uploaded.
 
 ```
 pip install -e .
-plottwist check packets/hosakere                      # verdict STOP, 4 findings
-plottwist report packets/hosakere -o report.html      # one-file report you can open offline
+plottwist check packets/us-impersonated-seller                  # verdict STOP (R8)
+plottwist report packets/us-impersonated-seller -o report.html  # one-file report you can open offline
 ```
 
-Ready-made reports for all three sample packets are in [docs/samples/](docs/samples/).
+Ready-made reports are in [docs/samples/](docs/samples/).
 
 The report and the demo both draw **the chain of documents**: every deed and death in date
 order, with the documents a finding points at marked in red (serious) or amber (ask a lawyer).
-In `hosakere` the 2010 power of attorney, the 2016 death and the 2018 sale light up; change
-the death date in the demo and the R3 marks disappear.
 
 **From an AI assistant (MCP).** `plottwist mcp` lets Claude Desktop or Claude Code run the
 checks and query the graph read-only. The assistant can explain the findings but can't
@@ -88,9 +84,16 @@ change them. Setup and example questions are in [mcp/README.md](mcp/README.md).
 
 | Packet | Story | Verdict |
 |---|---|---|
-| `hosakere` | Lakshmamma gives Suresh a power of attorney, takes a loan, and dies. A misspelt "Lakshmama" sells the land to Venkatesh; then Suresh sells it again to Prakash using the dead owner's power of attorney. One heir never signed. | STOP: R3, R5, R6, R7 |
-| `split-plot` | Girish splits a 12,000 sq ft parcel into plots totalling 16,000 sq ft, sells one plot twice, and Farhan sells a plot he never got. | STOP: R1, R2, R4 |
-| `clean` | A simple chain with nothing wrong. | NO PROBLEMS FOUND |
+| `us-impersonated-seller` | Vacant lot; its owner died in 2021. Someone using his name offers to sell it. | STOP: R8 |
+| `us-poa-after-death` | Her son sells the lot with her power of attorney after she died (a different owner, Margaret A. Ellis). | STOP: R3 |
+| `us-clean` | A simple chain with a loan taken and repaid. | NO PROBLEMS FOUND |
+| `in-heir-missing` | An owner dies; one of three heirs never signs, yet the plot is sold. | STOP: R7 |
+| `in-oversold-split` | A 12,000 sq ft parcel is split into plots totalling 16,000 sq ft. | STOP: R4 |
+| `ke-double-sale` | The same title is transferred to two different buyers. | STOP: R2 |
+| `ke-unpaid-loan` | A charged parcel is sold with no discharge of the charge. | ASK YOUR LAWYER: R5 |
+| `in-village` | A whole fictional village (`scripts/make_village.py --seed 7`): 200+ documents, spelling variants, look-alike names, and five problems planted at random plots. | STOP |
+
+All sample packets are rebuilt by `python scripts/make_samples.py` and `python scripts/make_village.py`.
 
 The best possible verdict is **NO PROBLEMS FOUND**. That only means these checks found
 nothing in these papers. Plot Twist never says the land is safe to buy.
@@ -110,7 +113,8 @@ involved in any verdict. If a fact a check needs is missing, Plot Twist says
 | R4 | More land sold out of a parcel than it has |
 | R5 | A mortgage with no discharge before a later sale |
 | R6 | Spelling variants of a name and a survey number that reveal a possible double sale (Relate full-text fuzzy search) |
-| R7 | A legal heir of a dead owner never signed |
+| R7 | A legal heir of a dead owner never signed, and the land was later sold |
+| R8 | The seller (or a past transfer) is in the name of someone already dead: seller impersonation |
 
 **Verdicts:** any HIGH finding gives **STOP**. A MEDIUM finding gives **ASK YOUR LAWYER**.
 A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOUND**.

@@ -55,7 +55,7 @@ def test_browser_uses_the_same_words_as_the_cli_and_report():
 @needs_node
 def test_browser_and_python_agree_when_a_death_date_is_missing(tmp_path):
     d = tmp_path / "nodeath"
-    shutil.copytree(ROOT / "packets" / "hosakere", d)
+    shutil.copytree(ROOT / "packets" / "us-poa-after-death", d)
     facts = json.loads((d / "facts.json").read_text())
     facts["deaths"][0]["date"] = None
     (d / "facts.json").write_text(json.dumps(facts))

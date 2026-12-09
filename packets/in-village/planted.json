@@ -1,0 +1,229 @@
+{
+  "seed": 7,
+  "problems": [
+    {
+      "kind": "poa_after_death",
+      "parcel": "c34",
+      "deeds": [
+        "d022",
+        "d023"
+      ],
+      "rule": "R3"
+    },
+    {
+      "kind": "double_sale",
+      "parcel": "c19",
+      "deeds": [
+        "d043",
+        "d044"
+      ],
+      "rule": "R2"
+    },
+    {
+      "kind": "unpaid_loan",
+      "parcel": "c32",
+      "deeds": [
+        "d046",
+        "d047"
+      ],
+      "rule": "R5"
+    },
+    {
+      "kind": "heir_not_signed",
+      "parcel": "c83",
+      "deeds": [
+        "d088"
+      ],
+      "heir": "v096",
+      "rule": "R7"
+    },
+    {
+      "kind": "oversold_split",
+      "parcel": "c79",
+      "deeds": [
+        "d136",
+        "d137",
+        "d138"
+      ],
+      "rule": "R4"
+    }
+  ],
+  "variants": [
+    {
+      "a": "v049",
+      "b": "v050",
+      "names": [
+        "Sharada",
+        "Sharadha"
+      ]
+    },
+    {
+      "a": "v059",
+      "b": "v060",
+      "names": [
+        "Lakshmamma",
+        "Lakshmama"
+      ]
+    },
+    {
+      "a": "v065",
+      "b": "v066",
+      "names": [
+        "Venkatesh",
+        "Venkatesha"
+      ]
+    },
+    {
+      "a": "v059",
+      "b": "v070",
+      "names": [
+        "Lakshmamma",
+        "Lakshmama"
+      ]
+    },
+    {
+      "a": "v109",
+      "b": "v110",
+      "names": [
+        "Parvathi",
+        "Parvati"
+      ]
+    },
+    {
+      "a": "v117",
+      "b": "v118",
+      "names": [
+        "Gowramma",
+        "Gauramma"
+      ]
+    },
+    {
+      "a": "v071",
+      "b": "v132",
+      "names": [
+        "Gowramma",
+        "Gauramma"
+      ]
+    },
+    {
+      "a": "v033",
+      "b": "v136",
+      "names": [
+        "Chandrashekar",
+        "Chandrasekhar"
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "a": "v087",
+      "b": "v201",
+      "names": [
+        "Gowramma",
+        "Gauramma"
+      ]
+    },
+    {
+      "a": "v120",
+      "b": "v203",
+      "names": [
+        "Parvathi",
+        "Parvati"
+      ]
+    },
+    {
+      "a": "v102",
+      "b": "v205",
+      "names": [
+        "Krishnappa",
+        "Krishnappa"
+      ]
+    },
+    {
+      "a": "v036",
+      "b": "v207",
+      "names": [
+        "Nagaraj",
+        "Nagaraj"
+      ]
+    },
+    {
+      "a": "v059",
+      "b": "v209",
+      "names": [
+        "Lakshmamma",
+        "Lakshmamma"
+      ]
+    },
+    {
+      "a": "v184",
+      "b": "v211",
+      "names": [
+        "Thimmaiah",
+        "Thimmaiah"
+      ]
+    }
+  ],
+  "clean_parcels": [
+    "c92",
+    "c48",
+    "c111",
+    "c22",
+    "c28",
+    "c147",
+    "c103",
+    "c24",
+    "c139",
+    "c64",
+    "c121",
+    "c117",
+    "c27",
+    "c71",
+    "c33",
+    "c118",
+    "c25",
+    "c41",
+    "c67",
+    "c140",
+    "c84",
+    "c60",
+    "c16",
+    "c38",
+    "c15",
+    "c81",
+    "c119",
+    "c144",
+    "c47",
+    "c63",
+    "c155",
+    "c137_1",
+    "c137_2",
+    "c137",
+    "c136_1",
+    "c136_2",
+    "c136_3",
+    "c136",
+    "c49_1",
+    "c49_2",
+    "c49_3",
+    "c49",
+    "c130_1",
+    "c130_2",
+    "c130_3",
+    "c130",
+    "c114_1",
+    "c114_2",
+    "c114_3",
+    "c114",
+    "c97_1",
+    "c97_2",
+    "c97_3",
+    "c97",
+    "c200",
+    "c201",
+    "c202",
+    "c203",
+    "c204",
+    "c205"
+  ]
+}

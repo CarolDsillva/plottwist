@@ -12,6 +12,7 @@ export const RULE_FILES = [
   "R4_oversold.cypher",
   "R5_unpaid_loan.cypher",
   "R7_heir_not_signed.cypher",
+  "R8_dead_owner_signed.cypher",
 ];
 
 export const SEVERITY_ORDER = { high: 0, medium: 1, cant_check: 2 };

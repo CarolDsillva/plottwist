@@ -1,0 +1,143 @@
+{
+  "name": "Survey 47/2, Doddahalli: a legal heir never signed (fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "prakash",
+    "parcel": "s47",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-47-2.md",
+      "excerpt": "Survey No. 47/2, Doddahalli measures 10,890 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1994-0001.md",
+      "excerpt": "Kalappa s/o Doddaiah divides family land; Survey No. 47/2, Doddahalli goes to Ramaiah s/o Kalappa."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-ramaiah.md",
+      "excerpt": "Ramaiah s/o Kalappa died on 2016-02-02."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-heirs-of-ramaiah.md",
+      "excerpt": "The legal heirs of the late Ramaiah s/o Kalappa are: Suresh s/o Ramaiah, Kavya d/o Ramaiah."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2019-0002.md",
+      "excerpt": "Suresh s/o Ramaiah sells Survey No. 47/2, Doddahalli to Prakash s/o Nagaraj."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Prakash s/o Nagaraj offers Survey No. 47/2, Doddahalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "s47",
+      "parcel_id": "47/2",
+      "place": "Doddahalli",
+      "area": 10890,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "kalappa",
+      "name": "Kalappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Doddaiah"
+      }
+    },
+    {
+      "id": "ramaiah",
+      "name": "Ramaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kalappa"
+      }
+    },
+    {
+      "id": "suresh",
+      "name": "Suresh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "kavya",
+      "name": "Kavya",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ramaiah"
+      }
+    },
+    {
+      "id": "prakash",
+      "name": "Prakash",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Nagaraj"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d1994",
+      "type": "Partition",
+      "doc_no": "1994-0001",
+      "date": "1994-05-01",
+      "grantors": [
+        "kalappa"
+      ],
+      "grantees": [
+        "ramaiah"
+      ],
+      "parcel": "s47",
+      "page": "p002"
+    },
+    {
+      "id": "d2019",
+      "type": "Sale",
+      "doc_no": "2019-0002",
+      "date": "2019-03-11",
+      "grantors": [
+        "suresh"
+      ],
+      "grantees": [
+        "prakash"
+      ],
+      "parcel": "s47",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "ramaiah",
+      "date": "2016-02-02",
+      "page": "p003"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "suresh",
+      "of": "ramaiah",
+      "page": "p004"
+    },
+    {
+      "heir": "kavya",
+      "of": "ramaiah",
+      "page": "p004"
+    }
+  ]
+}

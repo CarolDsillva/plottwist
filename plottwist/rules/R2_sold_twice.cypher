@@ -2,7 +2,9 @@
 MATCH (s:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(a:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
 MATCH (s)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(b:Deed {type:'Sale'})-[:CONVEYS]->(c)
 WHERE a.date < b.date AND a <> b
-  AND NOT (s)<-[:GRANTEE]-(:Deed {type:'Sale'})-[:CONVEYS]->(c)
+  // fine if they got it back in between (bought it again, inherited it, were gifted it)
+  AND size([(s)<-[:GRANTEE]-(back:Deed)-[:CONVEYS]->(c)
+            WHERE back.date > a.date AND back.date < b.date | back]) = 0
 OPTIONAL MATCH (a)-[:CITED_IN]->(ap:SourcePage)
 OPTIONAL MATCH (b)-[:CITED_IN]->(bp:SourcePage)
 RETURN DISTINCT 'R2' AS rule, 'high' AS severity,

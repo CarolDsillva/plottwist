@@ -28,10 +28,12 @@ problem is shown as a short chain of steps plus the source pages it came from.
 ```
 pip install -e ".[dev]"
 pytest -q
-plottwist check packets/hosakere      # verdict STOP, 4 findings
-plottwist check packets/clean         # NO PROBLEMS FOUND
-plottwist check packets/split-plot    # verdict STOP, 3 findings (R1, R2, R4)
-plottwist report packets/hosakere -o report.html   # one-file HTML report
+plottwist check packets/us-impersonated-seller   # STOP (R8), the default demo case
+plottwist check packets/us-clean                 # NO PROBLEMS FOUND
+plottwist check packets/in-village               # STOP, the five planted problems (+ spelling noise until step 2)
+plottwist report packets/us-impersonated-seller -o report.html
+python scripts/make_samples.py                   # rebuild the 7 small cases
+python scripts/make_village.py --seed 7          # rebuild the village (+ planted.json, tests only)
 ```
 
 ## Layout
@@ -52,7 +54,10 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
 - `plottwist/mcp_server.py`: MCP server (official `mcp` SDK, FastMCP, stdio). Tools: list_packets,
   check_packet, read_page, query_graph (read-only connection). Builds graphs in a temp dir,
   never writes to `packets/`. Setup + example questions: `mcp/README.md`
-- `docs/samples/*-report.html`: reports for the three sample packets
+- `docs/samples/*-report.html`: reports for some sample packets
+- `regions/{us,in,ke}.json`: region packs. ALL local words, parcel-label formats, area units and
+  name clues live here; rules use neutral terms (owner, parcel_id, POA, Lien, heir). Test enforces it.
+- `scripts/casekit.py` (writes cases + pages with the banner), `make_samples.py`, `make_village.py`
 - `web/`: browser demo, no install. `graph.js` draws the Relate graph with Cytoscape
   (vendored in `web/vendor/cytoscape/`, MIT) and lights up the clicked finding. `engine.js` ports the loader + R6 + verdict to JS and runs
   the same `plottwist/rules/*.cypher` on relate-wasm (vendored in `web/vendor/`, Apache-2.0).
@@ -78,7 +83,8 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
 | R4 | More land sold than exists (adds up plots carved from a parcel) | done |
 | R5 | Mortgage with no discharge before a later sale | done |
 | R6 | Spelling variants of a name and survey number reveal a possible double sale | done |
-| R7 | A legal heir never signed | done |
+| R7 | A legal heir never signed (only once the land moved on after the death) | done |
+| R8 | A transfer or the offer is in the name of someone already dead (seller impersonation) | done |
 
 ## Relate notes (learned the hard way)
 - `''` escaping inside strings fails; use double-quoted strings.
