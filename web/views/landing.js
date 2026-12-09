@@ -58,15 +58,17 @@ export async function renderLanding(root, app) {
           el("p", {}, `${CHECKS.length} fixed checks walk the chain and show what's wrong, the pages behind it, and what to ask the seller.`)))),
 
     el("section", { class: "l-section", id: "need" },
-      el("h2", {}, "What you'll need"),
-      el("p", { class: "l-lede" }, "You type the facts in, or import a case file (JSON). Plot Twist does not read scans or PDFs."),
+      el("h2", {}, "What you'll need: just the seller's papers"),
+      el("p", { class: "l-lede" }, "You don't need to understand them, and you don't need all of them. Each paper " +
+        "can look fine on its own; the problem usually sits between two of them, like a sale signed after the " +
+        "owner died, or an heir who never agreed. Plot Twist lines them up and finds that gap."),
       el("ul", { class: "need-list" },
-        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "The plot number and place")),
-        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "Every document that moved the land, with dates")),
-        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "Who is offering to sell it to you")),
-        el("li", {}, el("strong", {}, "If an owner died"), el("span", {}, "Death certificates and the list of legal heirs")),
-        el("li", {}, el("strong", {}, "If any"), el("span", {}, "Powers of attorney, loans on the land and their releases")),
-        el("li", {}, el("strong", {}, "Optional"), el("span", {}, "Plot areas, and clues like a father's name that tell people apart")))),
+        el("li", {}, el("strong", {}, "To start"), el("span", {}, "Which plot it is, and who is offering to sell it to you")),
+        el("li", {}, el("strong", {}, "From the seller"), el("span", {}, "The deeds they show you: sale, gift, partition or inheritance papers")),
+        el("li", {}, el("strong", {}, "If someone died"), el("span", {}, "Death certificates or the list of legal heirs, if you were given them")),
+        el("li", {}, el("strong", {}, "If any"), el("span", {}, "Powers of attorney, loan papers and their releases")),
+        el("li", {}, el("strong", {}, "Missing something?"), el("span", {}, "Leave it out. Plot Twist says what it couldn't check, and which papers to ask the seller for.")),
+        el("li", {}, el("strong", {}, "How it goes in"), el("span", {}, "You type in what each paper says, or import a case file (JSON). It doesn't read scans or PDFs.")))),
 
     el("section", { class: "l-section", id: "example" },
       el("h2", {}, "What a finding looks like"),

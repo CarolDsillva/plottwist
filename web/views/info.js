@@ -29,12 +29,14 @@ const how = () => [
       el("p", {}, `${RULE_FILES.length} checks written in Cypher look for broken links. Each finding shows its steps, ` +
         "the pages behind it, and what to ask the seller. No AI decides anything."))),
   el("h3", {}, "What you'll need"),
+  el("p", {}, "The papers the seller gave you. Missing ones are fine: the checks that need them say \"can't check\", " +
+    "and the results list which papers to ask for."),
   el("table", { class: "needs" },
     el("thead", {}, el("tr", {}, el("th", {}, "Item"), el("th", {}, "Needed?"), el("th", {}, "Used by"))),
     el("tbody", {}, ...[
-      ["The plot number and place", "Required", "Everything"],
-      ["Every sale, gift, partition or inheritance document, with dates", "Required", "R0, R1, R2"],
-      ["Who is offering to sell to you", "Required for the sale checks", "R7, R8"],
+      ["The plot number and place", "To start", "Everything"],
+      ["Each sale, gift, partition or inheritance document you were shown", "As many as you have; a missing date gives \"can't check\"", "R0, R1, R2"],
+      ["Who is offering to sell to you", "For the checks on the sale itself", "R7, R8"],
       ["Death certificates of past owners", "If an owner died", "R3, R7, R8"],
       ["Heirship papers (legal heirs)", "If an owner died", "R7"],
       ["Powers of attorney and cancellations", "If anyone signed for someone else", "R3"],
