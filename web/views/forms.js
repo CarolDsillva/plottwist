@@ -153,19 +153,23 @@ const textField = { key: "text", label: "What the document says", type: "textare
   hint: "Shown as this fact's source page. Leave it as it is to keep the original page." };
 
 // ---- The forms ----
-export function deedForm(app, deed = null) {
+// preset: starting values for a new document (e.g. {parcel} from a plot card).
+export function deedForm(app, deed = null, preset = {}) {
   const r = app.region;
   const types = Object.keys(r.deed_types).map((t) => [t, deedType(r, t)]);
   const values = deed ? { ...deed, area: deed.area ?? "", text: pageTextOf(app, deed.page) }
-                      : { type: "Sale", grantors: [], grantees: [], date: "", text: "" };
+                      : { type: "Sale", grantors: [], grantees: [], date: "", text: "",
+                          // one plot in the case (or the one on sale): start with it chosen
+                          parcel: app.case.facts.parcels.length === 1 ? app.case.facts.parcels[0].id
+                            : app.case.facts.proposed_sale?.parcel || "", ...preset };
   openForm({
     title: deed ? `Edit: ${deedType(r, deed.type)} ${deed.doc_no || ""}` : "Add a document",
     intro: "Every change saves to this browser and re-runs all the checks.",
     values,
     fields: [
       { key: "type", label: "Kind of document", type: "select", options: types, required: true },
-      { key: "doc_no", label: "Document number", placeholder: "as written on it" },
-      { key: "date", label: "Date", type: "date", hint: "Leave empty if the date can't be read: checks that need it will say so." },
+      { key: "doc_no", label: "Document number", placeholder: "as written on it, e.g. 1432/2009" },
+      { key: "date", label: "Date", type: "date", hint: "Leave empty if the date can't be read: checks that need it will say \"can't check\" instead of guessing." },
       { key: "grantors", label: (s) => (SIDES[s.type] || SIDES.Sale)[0], type: "people", options: peopleOptions(app), required: true },
       { key: "grantees", label: (s) => (SIDES[s.type] || SIDES.Sale)[1], type: "people", options: peopleOptions(app),
         show: (s) => s.type !== "Revocation" },
@@ -309,7 +313,8 @@ export function offerForm(app) {
   openForm({
     title: "The sale you are checking",
     intro: "Who is offering to sell you which plot. Checks R7 and R8 look at this.",
-    values: sale ? { ...sale, text: pageTextOf(app, sale.page) } : { seller: "", parcel: "", text: "" },
+    values: sale ? { ...sale, text: pageTextOf(app, sale.page) }
+      : { seller: "", parcel: app.case.facts.parcels.length === 1 ? app.case.facts.parcels[0].id : "", text: "" },
     fields: [
       { key: "seller", label: "Seller (as named in the offer)", type: "select", options: peopleOptions(app), required: true },
       { key: "parcel", label: term(app.region, "parcel_id"), type: "select", options: plotOptions(app), required: true },
@@ -336,5 +341,16 @@ export function newCaseForm(regions, regionId, onCreate) {
       { key: "place", label: "Place (village, county or registration section)" },
     ],
     onSave: async (s) => { await onCreate(s); return []; },
+  });
+}
+
+// Edit the text of a page you typed in (pages from a sample packet are read-only).
+export function pageForm(app, page) {
+  openForm({
+    title: `Edit page ${page.id}`,
+    intro: "This is what you typed as the document's text. Plot Twist does not read scans; it shows this text as the source.",
+    values: { text: pageTextOf(app, page.id) },
+    fields: [{ key: "text", label: "What the document says", type: "textarea", required: true }],
+    onSave: (s) => app.commit((next) => { setPageText(next, page.id, s.text, page.id); }),
   });
 }

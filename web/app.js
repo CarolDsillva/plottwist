@@ -19,6 +19,9 @@ import { renderCase } from "./views/case.js";
 import { renderReport } from "./views/report.js";
 import { renderLanding } from "./views/landing.js";
 import { renderDemo } from "./views/demo.js";
+import { renderWizard } from "./views/wizard.js";
+import { renderInfo } from "./views/info.js";
+import { setTechMode, techMode } from "./ui.js";
 
 const root = $("app");
 const status = $("status");
@@ -75,6 +78,13 @@ const app = {
     }
     return this.traced[id];
   },
+  // The open case checked again with every query recorded (the technical view shows them).
+  // Same facts, same worker: the verdict is the same as the last check.
+  async traceOpen() {
+    const { result } = await ask({ type: "check", facts: this.case.facts, region: this.region, trace: true });
+    this.result = result;
+    return result;
+  },
   defaultPlace() { return this.case.facts.parcels[0]?.place || ""; },
   go(hash) { if (location.hash === hash) route(); else location.hash = hash; },
 
@@ -96,7 +106,7 @@ const app = {
     this.edited = true;
     // Finding numbers shift when the checks change, so don't stay on "finding N".
     const caseHash = `#/case/${encodeURIComponent(next.id)}`;
-    if (location.hash.includes("/finding/")) location.hash = caseHash;   // hashchange re-routes
+    if (location.hash.includes("/finding/")) location.hash = `${caseHash}/findings`;   // hashchange re-routes
     else route();
     return [];
   },
@@ -226,8 +236,15 @@ function setLayout(kind) { document.body.classList.toggle("full", kind === "full
 
 // ---- Router ----
 let lastTop = null;
+const NAV_OF = { "": "home", cases: "cases", case: "cases", report: "cases", new: "new", how: "how", help: "help", tech: "tech", demo: "demo" };
 async function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  for (const a of document.querySelectorAll("#main-nav a")) {
+    a.toggleAttribute("aria-current", a.dataset.nav === NAV_OF[parts[0]]);
+    if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "page");
+  }
+  document.querySelector(".nav-toggle")?.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("nav-open");
   if (parts[0] !== lastTop) window.scrollTo(0, 0);   // a new screen starts at the top
   lastTop = parts[0];
   setLayout("app");
@@ -236,6 +253,8 @@ async function route() {
       await openCase(parts[1]);
       const [kind, arg] = [parts[2], parts[3]];
       app.view = kind === "plot" || kind === "person" ? { kind, id: arg } : { kind: kind === "finding" ? "finding" : "case" };
+      app.view.tab = ["plot", "person", "finding", "findings"].includes(kind) ? "findings"
+        : ["history", "evidence", "graph"].includes(kind) ? kind : "overview";
       app.selected = kind === "finding" ? Number(arg) - 1 : null;
       renderCase(root, app);
       document.title = `${app.case.title}: Plot Twist`;
@@ -247,6 +266,13 @@ async function route() {
       await openCase(parts[1]);
       renderReport(root, app);
       document.title = `Report: ${app.case.title}`;
+    } else if (parts[0] === "new") {
+      // The step-by-step editor: #/new (start), #/new/<case>/<step> (an open case)
+      if (parts[1]) await openCase(parts[1]);
+      await renderWizard(root, app, parts[1] || null, Number(parts[2]) || 1);
+      document.title = "Start a property check: Plot Twist";
+    } else if (parts[0] === "how" || parts[0] === "help" || parts[0] === "tech") {
+      await renderInfo(root, app, parts[0]);
     } else if (parts[0] === "cases") {
       await renderHome(root, app);
       document.title = "Plot Twist: check a seller's land papers";
@@ -280,6 +306,15 @@ async function start() {
     PARTY_SEARCH + "\n\n" + app.ruleText.R6;
   // No hash: the landing page. (A refresh keeps the hash, so an open case stays open.)
   if (!location.hash) location.replace("#/");
+  const tech = document.getElementById("tech-mode");
+  setTechMode(techMode());
+  tech.checked = techMode();
+  tech.addEventListener("change", () => { setTechMode(tech.checked); route(); });
+  const toggle = document.querySelector(".nav-toggle");
+  toggle.addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
   window.addEventListener("hashchange", route);
   await route();
 }

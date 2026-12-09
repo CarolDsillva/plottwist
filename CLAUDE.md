@@ -70,7 +70,10 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
   steps move only on Next/Back/arrow keys, the screen never scrolls), `#/cases` (region picker, samples,
   village, new case, saved cases, import), `#/case/<id>[/finding/<n>|/plot/<id>|/person/<id>]`, `#/report/<id>`.
   `app.js` (state, router, commit = validate -> re-check in worker -> save, `traceCase`),
-  `views/{landing,demo,home,case,forms,report}.js`. `checkOpen(..., trace=true)` also returns every query run
+  `views/{landing,demo,home,case,forms,report,wizard,info}.js`. More routes: `#/new[/<id>/<step>]` (4-step wizard:
+  property, ownership history, evidence, review), `#/how`, `#/help`, `#/tech` (every query of the open case, timed).
+  Case tabs: `#/case/<id>/{history,findings,evidence,graph}` (Overview is the default). "Technical mode" in the header
+  (localStorage `plottwist-tech`) opens Cypher/details everywhere. UI-only text per rule (`WHY` in ui.js) never decides anything. `checkOpen(..., trace=true)` also returns every query run
   (`{load, match, rules}`); `parity.mjs --trace` exposes it to the tests. Dark theme; the report stays light for print.
   `store.js` (case JSON in OPFS, localStorage fallback), `ui.js` (DOM helpers, region words),
   `graph.js` (Cytoscape, vendored MIT), `worker.js` (relate-wasm; keeps the last graph open for search),

@@ -133,3 +133,29 @@ export function coverageList(rows) {
     el("span", { class: "cov-text" }, el("b", {}, c.area), " ", c.detail,
       c.ask && isGap(c) ? el("span", { class: "cov-ask" }, `Ask for: ${c.ask}`) : null))));
 }
+
+// ---- Technical mode: shows Cypher, timings and graph internals open by default ----
+export const techMode = () => localStorage.getItem("plottwist-tech") === "1";
+export function setTechMode(on) {
+  localStorage.setItem("plottwist-tech", on ? "1" : "0");
+  document.body.classList.toggle("tech", on);
+}
+
+// Verdicts never rely on colour alone: each has a symbol and words.
+export const VERDICT_ICON = { STOP: "✕", "ASK YOUR LAWYER": "!", INCOMPLETE: "?", "NO PROBLEMS FOUND": "✓" };
+export const verdictClass = (v) => `v-${v.split(" ")[0].toLowerCase()}`;
+export const SEVERITY_ICON = { high: "✕", medium: "!", cant_check: "?" };
+
+// Why each kind of finding matters to a buyer, in plain words. Keyed by rule id; the finding
+// itself (what happened, its steps, pages and question) always comes from the Cypher rule.
+export const WHY = {
+  R0: "Without this date, checks that compare dates cannot run, so a problem could be hiding there.",
+  R1: "If the seller never received the land, they may have nothing to sell you.",
+  R2: "If the land was already sold to someone else, that earlier buyer may have the better claim.",
+  R3: "A power of attorney ends when the owner dies or cancels it. A sale signed with it afterwards may not bind the owner's estate.",
+  R4: "Someone ends up holding paper for land that does not exist. Your plot could be the one that is short.",
+  R5: "An unpaid loan usually stays attached to the land, so the lender may still be able to claim it after you buy.",
+  R6: "If these are one person, the chain may connect (or a double sale may appear). If not, a link may be missing.",
+  R7: "An heir who never signed may still own a share, and can challenge the sale later.",
+  R8: "A dead person cannot sign. This is a common sign of someone impersonating the owner.",
+};

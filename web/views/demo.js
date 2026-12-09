@@ -208,8 +208,8 @@ export async function renderDemo(root, app, stepNo) {
   const stage = el("div", { class: "d-graph", "aria-label": "Live Relate graph of the example case" });
   const tag = el("p", { class: "d-tag" });
   const ran = el("div", { class: "d-ran", "aria-live": "polite" });
-  const back = button("Back", () => go(n0 - 1), { class: "ghost" });
-  const next = button("Next", () => (n0 === STEPS.length - 1 ? location.assign(`#/case/${DEMO_CASE}`) : go(n0 + 1)),
+  const back = button("Back", () => { stopPlay(); go(n0 - 1); }, { class: "ghost" });
+  const next = button("Next", () => { stopPlay(); n0 === STEPS.length - 1 ? location.assign(`#/case/${DEMO_CASE}`) : go(n0 + 1); },
                       { class: "primary" });
   const bar = el("ol", { class: "d-bar" }, ...STEPS.map((s, i) =>
     el("li", {}, el("button", { type: "button", "aria-label": `Step ${i + 1}: ${s.short}`, on: { click: () => go(i) } },
@@ -217,10 +217,25 @@ export async function renderDemo(root, app, stepNo) {
   const legend = el("ul", { class: "d-legend", "aria-label": "Legend" }, ...Object.entries(LABEL_NAME).map(([k, v]) =>
     el("li", {}, el("span", { class: "sw", style: `background:${LABEL_COLOUR[k]}` }), v)));
   const dialog = el("dialog", { class: "page-dialog" });
+  // Play advances one step every few seconds; it is off until pressed and stops on the last step.
+  const BROKEN = STEPS.findIndex((s) => s.lit);
+  let timer = null;
+  const stopPlay = () => { clearInterval(timer); timer = null; play.textContent = "Play"; play.setAttribute("aria-pressed", "false"); };
+  const play = button("Play", () => {
+    if (timer) return stopPlay();
+    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
+    timer = setInterval(() => {
+      if (!node.isConnected || n0 >= STEPS.length - 1) return stopPlay();
+      go(n0 + 1);
+    }, 7000);
+  }, { class: "ghost small", "aria-pressed": "false" });
+  const restart = button("Restart", () => { stopPlay(); go(0); }, { class: "ghost small" });
+  const skip = button("Skip to findings", () => { stopPlay(); go(BROKEN >= 0 ? BROKEN : STEPS.length - 1); }, { class: "ghost small" });
   const node = el("div", { class: "demo" },
     el("header", { class: "d-top" },
       el("a", { href: "#/", class: "l-logo" }, mark(), "Plot Twist"),
-      el("p", { class: "d-title" }, "Guided demo, on a fictional case"),
+      el("p", { class: "d-title" }, el("span", { class: "demo-badge" }, "Demo data"), " Guided demo on a fictional case"),
+      el("div", { class: "d-tools" }, play, restart, skip),
       el("a", { href: "#/", class: "d-exit" }, "Exit demo")),
     el("div", { class: "d-body" }, story,
       el("section", { class: "d-stage" }, stage, tag, ran, legend)),
@@ -239,8 +254,8 @@ export async function renderDemo(root, app, stepNo) {
   const onKey = (e) => {
     if (!node.isConnected) return document.removeEventListener("keydown", onKey);
     if (dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(n0 + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(n0 - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stopPlay(); go(n0 + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stopPlay(); go(n0 - 1); }
   };
   document.addEventListener("keydown", onKey);
 
@@ -342,6 +357,8 @@ export async function renderDemo(root, app, stepNo) {
       el("p", { class: "d-count" }, `Step ${i + 1} of ${STEPS.length}`),
       el("h1", {}, step.title(ctx)),
       el("p", { class: "d-text" }, step.body(ctx)),
+      i === 0 ? el("p", { class: "d-intro" }, "This walks through one fictional case, a step at a time, on the real " +
+        "Relate graph built in your browser. Use Next or the arrow keys, or press Play.") : null,
       step.panel ? step.panel(ctx, d) : null].filter(Boolean));
 
     story.classList.remove("enter");

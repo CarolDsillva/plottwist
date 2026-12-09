@@ -4,7 +4,8 @@
 import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { PARTY_SEARCH } from "../engine.js";
 import { buildElements, STYLE, highlight } from "../graph.js";
-import { el, button, count, mark } from "../ui.js";
+import { el, button, count, mark, WHY, SEVERITY_ICON } from "../ui.js";
+import { SEVERITY_LABEL } from "../engine.js";
 import { DEMO_CASE, CHECKS } from "./demo.js";
 
 
@@ -21,28 +22,56 @@ export async function renderLanding(root, app) {
   const heroNote = el("p", { class: "hero-note" }, "Relate is building the example graph in your browser…");
   const loadSnippet = el("pre", { class: "code" }, "…");
   const loadStat = el("p", { class: "tile-stat" }, "");
+  const example = el("div", { class: "example-finding" }, el("p", { class: "hint" }, "Running the example case…"));
 
   root.replaceChildren(el("div", { class: "landing" },
     el("nav", { class: "l-nav" },
       el("a", { href: "#/", class: "l-logo" }, mark(), "Plot Twist"),
       el("div", { class: "l-links" },
-        button("How it works", () => jump("how"), { class: "l-jump" }),
+        button("How it works", () => jump("steps"), { class: "l-jump" }),
         button("The checks", () => jump("checks"), { class: "l-jump" }),
-        el("a", { href: "#/cases" }, "Cases")),
-      el("a", { href: "#/demo", class: "pill" }, "Watch the demo")),
+        el("a", { href: "#/cases" }, "My investigations"),
+        el("a", { href: "#/help" }, "Help")),
+      el("a", { href: "#/new", class: "pill" }, "Start my property check")),
 
     el("header", { class: "hero" },
       el("p", { class: "hero-kicker" }, mark(), "Chain-of-title checks, built on Relate"),
       el("h1", {}, el("span", {}, "Find the broken link"), el("br"), "before you pay for land."),
       el("p", { class: "hero-sub" },
-        "A graph-powered due diligence engine for land. It rebuilds the ownership history from the " +
-        "facts in a seller's papers, checks every link with fixed Cypher rules, and shows which document " +
-        "breaks the chain and the page it came from."),
+        "Trace property ownership, connect the evidence and uncover suspicious transfers before you " +
+        "commit to a purchase."),
       el("div", { class: "hero-ctas" },
-        el("a", { href: "#/demo", class: "btn primary big" }, "Start the step-by-step demo"),
-        el("a", { href: "#/cases", class: "btn ghost big" }, "Check a case yourself")),
+        el("a", { href: "#/new", class: "btn primary big" }, "Start my property check"),
+        el("a", { href: "#/demo", class: "btn ghost big" }, "Explore an example investigation")),
+      el("p", { class: "hero-fine" }, "Free, runs in your browser, nothing uploaded. Sample data is fictional. Not legal advice."),
       el("figure", { class: "hero-stage" }, heroGraph,
         el("figcaption", {}, heroNote))),
+
+    el("section", { class: "l-section", id: "steps" },
+      el("h2", {}, "How it works"),
+      el("ol", { class: "l-steps" },
+        el("li", {}, el("h3", {}, "Enter the seller's papers"),
+          el("p", {}, "Type in who transferred the land to whom, when, deaths, heirs and loans. A guided form takes you through it.")),
+        el("li", {}, el("h3", {}, "Plot Twist connects the evidence"),
+          el("p", {}, "Every person, document and plot becomes part of one graph, and every fact keeps a link to its page.")),
+        el("li", {}, el("h3", {}, "See the broken link"),
+          el("p", {}, `${CHECKS.length} fixed checks walk the chain and show what's wrong, the pages behind it, and what to ask the seller.`)))),
+
+    el("section", { class: "l-section", id: "need" },
+      el("h2", {}, "What you'll need"),
+      el("p", { class: "l-lede" }, "You type the facts in, or import a case file (JSON). Plot Twist does not read scans or PDFs."),
+      el("ul", { class: "need-list" },
+        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "The plot number and place")),
+        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "Every document that moved the land, with dates")),
+        el("li", { class: "req" }, el("strong", {}, "Required"), el("span", {}, "Who is offering to sell it to you")),
+        el("li", {}, el("strong", {}, "If an owner died"), el("span", {}, "Death certificates and the list of legal heirs")),
+        el("li", {}, el("strong", {}, "If any"), el("span", {}, "Powers of attorney, loans on the land and their releases")),
+        el("li", {}, el("strong", {}, "Optional"), el("span", {}, "Plot areas, and clues like a father's name that tell people apart")))),
+
+    el("section", { class: "l-section", id: "example" },
+      el("h2", {}, "What a finding looks like"),
+      el("p", { class: "l-lede" }, "This is a real result from the checks, run just now on a fictional example case."),
+      example),
 
     el("section", { class: "l-section", id: "how" },
       el("h2", {}, "How Plot Twist uses Relate"),
@@ -76,7 +105,7 @@ export async function renderLanding(root, app) {
             "An AI assistant can read it through a read-only MCP server, but never change it.")))),
 
     el("section", { class: "l-section", id: "scope" },
-      el("h2", {}, "What it does today, and what it doesn't"),
+      el("h2", {}, "What you can trust, and what you can't"),
       el("p", { class: "l-lede" }, "A clean result is only as good as the papers behind it, so here is exactly where the line is."),
       el("ul", { class: "scope" },
         el("li", { class: "yes" }, el("strong", {}, "Type in the facts from the papers"),
@@ -88,7 +117,11 @@ export async function renderLanding(root, app) {
         el("li", { class: "no" }, el("strong", {}, "Read scans or PDFs"),
           el("span", {}, "Not yet. A person reads the papers and enters the facts. Plot Twist never guesses a fact it wasn't given.")),
         el("li", { class: "no" }, el("strong", {}, "Apply each country's property law"),
-          el("span", {}, "Region packs (India, US, Kenya) change the words, parcel formats and name clues. The checks themselves are the same everywhere: chain-of-title consistency, not legal validation.")))),
+          el("span", {}, "Region packs (India, US, Kenya) change the words, parcel formats and name clues. The checks themselves are the same everywhere: chain-of-title consistency, not legal validation.")),
+        el("li", { class: "no" }, el("strong", {}, "Tell whether a paper is genuine"),
+          el("span", {}, "It checks that the facts entered agree with each other. Entered is not verified: check originals with a lawyer.")),
+        el("li", { class: "yes" }, el("strong", {}, "Keep your case private"),
+          el("span", {}, "Cases are saved only in this browser. Nothing is uploaded, and nothing syncs between devices.")))),
 
     el("section", { class: "l-section", id: "checks" },
       el("div", { class: "big-figure" },
@@ -103,8 +136,8 @@ export async function renderLanding(root, app) {
       el("h2", {}, "Watch it find the heir who never signed."),
       el("p", {}, "One fictional family plot in Karnataka, step by step, with the live graph at every step."),
       el("div", { class: "hero-ctas" },
-        el("a", { href: "#/demo", class: "btn primary big" }, "Start the demo"),
-        el("a", { href: "#/cases", class: "btn ghost big" }, "Browse every case"))),
+        el("a", { href: "#/demo", class: "btn primary big" }, "Explore an example investigation"),
+        el("a", { href: "#/new", class: "btn ghost big" }, "Start my property check"))),
 
     el("footer", { class: "l-foot" },
       el("p", {}, "Sample data is fictional: every person, place and parcel number is made up. " +
@@ -118,6 +151,7 @@ export async function renderLanding(root, app) {
     run = await app.traceCase(DEMO_CASE);
   } catch (err) {
     heroNote.textContent = `The live graph could not be built: ${err.message}`;
+    example.replaceChildren(el("p", {}, `The example could not run: ${err.message}`));
     return;
   }
   if (!heroGraph.isConnected) return;               // the user already left the page
@@ -143,5 +177,17 @@ export async function renderLanding(root, app) {
     `${count(queries, "query", "queries")} in ${result.ms} ms. `,
     flag ? el("strong", {}, `${flag.rule}: ${flag.summary}`) : "No problems found.");
   loadSnippet.textContent = lines(firstQuery(result.trace, "CREATE (d:Deed"), 6);
+  example.replaceChildren(flag ? el("article", { class: `ex-card s-${flag.severity}` },
+    el("p", { class: "ex-label" }, "Example (fictional case)"),
+    el("p", { class: "ex-head" }, el("span", { class: "badge" }, `${SEVERITY_ICON[flag.severity]} ${SEVERITY_LABEL[flag.severity]}`),
+      el("span", { class: "rule" }, flag.rule), el("b", {}, flag.summary)),
+    el("div", { class: "ex-grid" },
+      el("div", {}, el("h4", {}, "What happened?"), el("ol", { class: "steps" }, ...flag.steps.map((x) => el("li", {}, x)))),
+      el("div", {}, el("h4", {}, "Why does it matter?"), el("p", {}, WHY[flag.rule] || ""),
+        el("h4", {}, "What evidence supports this?"), el("p", {}, `Source pages: ${flag.pages.join(", ") || "none"}`),
+        flag.question ? el("h4", {}, "What should I investigate next?") : null,
+        flag.question ? el("p", {}, flag.question) : null)),
+    el("a", { href: "#/demo", class: "btn" }, "See how it was found, step by step"))
+    : el("p", {}, "The example case found no problems."));
   loadStat.textContent = `${result.trace.load.length} load queries for this case, run when you opened the page.`;
 }

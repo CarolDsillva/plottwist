@@ -2,7 +2,6 @@
 // reopen a saved one, or import one from a JSON file.
 import { el, button, count } from "../ui.js";
 import { listCases, deleteCase } from "../store.js";
-import { newCaseForm } from "./forms.js";
 
 const BLURB = {
   "us-impersonated-seller": "Vacant lot. Someone offers it for sale in the owner's name, but the owner died years ago.",
@@ -40,7 +39,7 @@ export async function renderHome(root, app) {
 
   root.replaceChildren(el("div", { class: "home" },
     el("section", { class: "home-intro" },
-      el("h2", {}, "Check a seller's papers before you pay"),
+      el("h2", {}, "My investigations"),
       el("p", {}, "Plot Twist loads the facts from every document into a graph in your browser (Relate, " +
         "running as WebAssembly) and walks the chain link by link with fixed Cypher rules. It shows the link " +
         "that breaks, and the page it came from."),
@@ -51,25 +50,30 @@ export async function renderHome(root, app) {
       el("p", { class: "hint" }, `Document names, parcel numbers (${region.terms.parcel_id}) and name clues follow ${region.name}.`)),
 
     el("section", {},
-      el("h3", {}, "Sample cases"),
-      samples.length
-        ? el("ul", { class: "case-grid" }, ...samples.map((s, i) => card(s, i === 0 && !s.big)))
-        : el("p", { class: "hint" }, "No sample cases for this region yet.")),
-
-    el("section", {},
-      el("h3", {}, "Your own case"),
+      el("h3", {}, "Your own checks"),
       el("div", { class: "home-actions" },
-        button("Start a new case", () => newCaseForm(app.regions, region.id, (s) => app.newCase(s)), { class: "primary" }),
+        el("a", { class: "btn primary", href: "#/new" }, "Start a property check"),
         button("Import a case (JSON)", () => fileInput.click()), fileInput),
       saved.length ? el("ul", { class: "saved" }, ...saved.map((c) => el("li", {},
         el("a", { href: `#/case/${encodeURIComponent(c.id)}` }, c.title),
         el("span", { class: "case-meta" },
           ` ${count(c.documents, "document")}, saved ${c.updated.slice(0, 16).replace("T", " ")}` + (c.source ? " (copy of a sample)" : "")),
+        el("a", { class: "link-a", href: `#/new/${encodeURIComponent(c.id)}/2` }, "Edit step by step"),
         button("Delete", async () => {
           if (!confirm(`Delete "${c.title}" from this browser? This can't be undone.`)) return;
           await deleteCase(c.id);
           renderHome(root, app);
-        }, { class: "link danger" })))) : el("p", { class: "hint" },
-        "Cases you open or start are saved in this browser, so a refresh doesn't lose them.")),
+        }, { class: "link danger" })))) : el("div", { class: "empty" },
+          el("p", { class: "empty-title" }, `No saved checks for ${region.name} yet.`),
+          el("p", { class: "hint" }, "Start one, import a file, or open a sample below. Sample cases are saved here once you change them.")),
+      el("p", { class: "hint storage-note" }, "Saved only in this browser on this device. Nothing is uploaded and nothing syncs " +
+        "to other devices; clearing site data deletes it. Export a case as JSON to keep a copy.")),
+
+    el("section", {},
+      el("h3", {}, "Sample cases (fictional)"),
+      samples.length
+        ? el("ul", { class: "case-grid" }, ...samples.map((s, i) => card(s, i === 0 && !s.big)))
+        : el("p", { class: "hint" }, "No sample cases for this region yet.")),
+
   ));
 }
