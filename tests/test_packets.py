@@ -190,3 +190,15 @@ def test_every_finding_points_at_nodes_in_the_graph(case, tmp_path):
     for f in r["flags"]:
         if f["rule"] in {"R1", "R3", "R5", "R6", "R7", "R8"}:
             assert f["missing"], f["rule"]
+
+
+def test_cli_and_report_use_the_packets_region_words(tmp_path, capsys):
+    from plottwist.checks import check
+    from plottwist.cli import main
+    from plottwist.report import render
+    shutil.copytree(ROOT / "ke-unpaid-loan", tmp_path / "ke")
+    assert main(["check", str(tmp_path / "ke")]) in (0, 1)
+    assert "Region: Kenya" in capsys.readouterr().out
+    html = render(check(tmp_path / "ke"))
+    assert "Kenya (example registration section)" in html
+    assert '"Lien": "Charge"' in html          # the timeline names documents the Kenyan way

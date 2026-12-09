@@ -12,8 +12,10 @@ from .checks import check
 from .loader import load
 
 
-def _print(flags, result, packet_name):
+def _print(flags, result, packet_name, region_name=None):
     print(f"\nPacket: {packet_name}")
+    if region_name:
+        print(f"Region: {region_name} (local words come from regions/*.json; the rules are the same everywhere)")
     print(f"Verdict: {result}   ({len(flags)} finding{'s' if len(flags) != 1 else ''})\n")
     for i, f in enumerate(flags, 1):
         print(f"{i}. [{LABEL.get(f['severity'], f['severity'])}] {f['rule']}: {f['summary']}")
@@ -43,7 +45,7 @@ def _answer(args) -> int:
                               **({"note": args.note} if args.note else {})})
     path.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     result = check(args.packet)
-    _print(result["flags"], result["verdict"], result["name"])
+    _print(result["flags"], result["verdict"], result["name"], result.get("region_name"))
     return 0
 
 
@@ -94,7 +96,7 @@ def main(argv=None):
         print(json.dumps({"packet": result["name"], "verdict": result["verdict"],
                           "flags": result["flags"]}, indent=2))
     else:
-        _print(result["flags"], result["verdict"], result["name"])
+        _print(result["flags"], result["verdict"], result["name"], result.get("region_name"))
     return 0
 
 

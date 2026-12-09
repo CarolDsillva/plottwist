@@ -59,9 +59,18 @@ python -m http.server 8000
 # open http://localhost:8000/web/
 ```
 
-Pick a sample packet and press **Run checks**. Then change Lakshmamma's date of death:
-move it after 2018 and check R3 goes away, or clear it and get "can't check". Everything
-runs in your browser on Relate's WebAssembly build. Nothing is uploaded.
+The first screen asks where the land is (United States, India or Kenya) and offers that
+region's sample cases, a whole fictional village of 200+ documents, or **Start a new case**
+to type in a seller's papers yourself. In a case you can:
+
+- see every document as a graph, and click a finding to light up its broken link;
+- search for a person or parcel (misspellings too), and open a parcel's history and deed chain;
+- add, edit or delete a document, a death record or an heir: the checks re-run on every change;
+- answer "are these the same person?" questions; your answer is stored in the graph;
+- export the case as JSON, import one, and print a report.
+
+Cases are saved in your browser's own storage (OPFS), so a refresh doesn't lose them.
+Everything runs on Relate's WebAssembly build. Nothing is uploaded.
 
 **On the command line** (Python 3.10 or newer):
 
@@ -111,10 +120,22 @@ involved in any verdict. If a fact a check needs is missing, Plot Twist says
 | R2 | The same owner sold the same land twice |
 | R3 | Power of attorney used after the owner died or cancelled it |
 | R4 | More land sold out of a parcel than it has |
-| R5 | A mortgage with no discharge before a later sale |
-| R6 | Spelling variants of a name and a survey number that reveal a possible double sale (Relate full-text fuzzy search) |
+| R5 | A loan secured on the land (mortgage, deed of trust, charge) with no release before a later sale |
+| R6 | Two names may be one person. A question for you, never a verdict: see below |
 | R7 | A legal heir of a dead owner never signed, and the land was later sold |
 | R8 | The seller (or a past transfer) is in the name of someone already dead: seller impersonation |
+
+### "Same person?" questions
+
+Records spell names differently ("Gowramma", "Gauramma"), and different people share names.
+Plot Twist suggests that two names are one person only when **the names are alike** (Relate's
+full-text fuzzy search finds the candidates) **and** at least one more clue agrees: the same
+father's or husband's name (India), the same middle initial (US), a shared surname (Kenya), or
+both names on the papers for the same parcel. A clue that disagrees (a different father, Jr
+against Sr) rules the match out. Each question lists its reasons. Your answer is stored as a
+`SAME_AS` or `NOT_SAME` edge, and the checks run again: confirming a match can reveal a
+double sale hidden behind a spelling. `plottwist answer <case> <id> <id> same|different` does
+the same from the command line.
 
 **Verdicts:** any HIGH finding gives **STOP**. A MEDIUM finding gives **ASK YOUR LAWYER**.
 A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOUND**.
@@ -131,17 +152,36 @@ A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOU
   CLI. [tests/test_web_parity.py](tests/test_web_parity.py) checks that both give
   identical findings for every packet.
 - **Graph features do the work.** Variable-length paths follow plots back to their
-  parent parcel (`SUBDIVIDED_INTO*0..`). Full-text fuzzy search finds "Lakshmama" when
-  the deed says "Lakshmamma". A read-only connection lets an AI assistant look but not
+  parent parcel (`SUBDIVIDED_INTO*0..`). Full-text fuzzy search finds "Gauramma" when
+  another deed says "Gowramma". A read-only connection lets an AI assistant look but not
   touch.
+
+## Regions
+
+The rules use neutral words only: owner, parcel, power of attorney (`POA`), loan on the land
+(`Lien`, ended by a `LienRelease`), heir. Everything local lives in a **region pack** in
+[regions/](regions/): what each document is called, how a parcel number is written, the area
+unit, the glossary, and which name clues tell people apart.
+
+| Pack | Parcel number | A `Lien` is called | Name clues |
+|------|---------------|--------------------|------------|
+| `us.json` | APN 104-221-017 | Deed of trust | middle name or initial, suffix (Jr, Sr) |
+| `in.json` | Survey No. 47/2 | Mortgage | father's or husband's name (s/o, d/o, w/o) |
+| `ke.json` | Mwiti Ridge/1187 | Charge | one or two surnames |
+
+**To add a region,** copy a pack, change its words, and set `region` in a case's
+`facts.json`. No rule changes. A test fails if any rule file uses a word from a region pack,
+or any name, parcel number or date from the sample data.
 
 ## Graph model
 
 ```
 (:Party)-[:GRANTOR]->(:Deed)-[:GRANTEE]->(:Party)
 (:Deed)-[:CONVEYS]->(:Parcel)              (:Parcel)-[:SUBDIVIDED_INTO]->(:Parcel)
-(:Deed)-[:EXECUTED_UNDER]->(:Deed {type:'GPA'})
-(:Deed)-[:REVOKES|DISCHARGES]->(:Deed)
+(:Deed)-[:EXECUTED_UNDER]->(:Deed {type:'POA'})
+(:Deed)-[:REVOKES|RELEASES]->(:Deed)
+(:Party)-[:MAYBE_SAME {reasons}]->(:Party)  (suggested; R6 asks you)
+(:Party)-[:SAME_AS|NOT_SAME]->(:Party)      (your answer)
 (:Party)-[:DIED_ON]->(:Event)              (:Party)-[:HEIR_OF]->(:Party)
 (:Offer)-[:SELLER]->(:Party)               (:Offer)-[:OF]->(:Parcel)
 every fact -[:CITED_IN]->(:SourcePage)
@@ -153,20 +193,27 @@ A packet is a folder with `facts.json` (the facts, each pointing to a page) and
 
 ## Glossary
 
-- **Survey number:** the government's ID for a piece of land, such as "Survey No. 47/2".
-- **GPA (General Power of Attorney):** a document that lets someone act for the owner,
-  including selling. It ends when the owner dies or cancels it.
-- **Encumbrance certificate:** a government record of loans and sales registered on a
-  piece of land. A mortgage that is never discharged shows up as an encumbrance.
-- **Khata:** the local council's record of who pays property tax on the land. It is
-  often confused with ownership.
-- **Legal heir:** a family member who inherits when the owner dies. All heirs usually
-  need to sign before the land can be sold.
+- **Parcel number:** the official ID for a piece of land (an APN in a US county, a survey
+  number in India, a title number in Kenya).
+- **Power of attorney:** a document that lets someone act for the owner, including selling.
+  It ends when the owner dies or cancels it.
+- **Loan on the land (lien):** a mortgage, deed of trust or charge. Until it is released,
+  the lender has a claim on the land.
+- **Heir:** a family member who inherits when the owner dies. All heirs usually need to
+  sign before the land can be sold.
+- **Seller impersonation:** someone pretends to be the owner, often of vacant land whose
+  owner has died or lives far away, and "sells" it.
+
+Each region pack has its own local glossary (khata and encumbrance certificate in India,
+escrow and title insurance in the US, and so on).
 
 ## Limits
 
-- **Sample data only.** All packets are fictional and the facts are typed in by hand.
-  Plot Twist doesn't read scans, handwriting or regional languages yet.
+- **Sample data only.** All packets are fictional. Facts are typed in by hand (or
+  generated by `scripts/`); Plot Twist doesn't read scans, handwriting or regional
+  languages yet.
+- **Region packs are examples.** They give each place its words, not its law. The same
+  eight checks run everywhere.
 - **It checks only the papers it's given.** It doesn't pull government records, so a
   missing document can hide a problem.
 - **The rules are simplified.** The heir rule only checks that each heir signed. It

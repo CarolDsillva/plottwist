@@ -66,7 +66,11 @@ def check(target: str | Path, store: str | Path | None = None) -> dict:
 
 def _check_open(db, packet_dir: Path | None) -> dict:
     packet = dict(list(db.execute(
-        "MATCH (p:Packet) RETURN p.name AS name, p.fictional AS fictional, p.rule_pack AS rule_pack"))[0])
+        "MATCH (p:Packet) RETURN p.name AS name, p.fictional AS fictional, p.rule_pack AS rule_pack, "
+        "p.region AS region"))[0])
+    region = pack(packet["region"])
+    packet["region_name"] = region["name"]
+    packet["deed_types"] = region["deed_types"]   # local names for the document types (display only)
     flags = run_checks(db)
     result = verdict(flags)
     save_run(db, flags, result)

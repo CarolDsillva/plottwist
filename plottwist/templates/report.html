@@ -11,10 +11,11 @@
 <body>
 <main>
   {% if r.fictional %}
-  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  <p class="banner"><b>Fictional sample.</b> Every person, place and parcel number in this packet is made up.</p>
   {% endif %}
 
   <h1>{{ r.name }}</h1>
+  <p class="sub">{{ r.region_name }}: {{ r.rule_pack }}.</p>
   <p class="sub">Plot Twist checks, version {{ r.rules_version }}. Each problem below is a chain of steps
     taken from the documents, with links to the pages it came from.</p>
 
@@ -27,11 +28,11 @@
   <h2>The chain of documents</h2>
   <p class="sub">Every document in date order. A coloured mark means a finding below points at it.</p>
   <div id="chain"><noscript>Turn on JavaScript to see the chain drawn here; the findings below are complete without it.</noscript></div>
-  <script type="application/json" id="chain-data">{{ {"rows": r.chain, "flags": r.flags} | tojson }}</script>
+  <script type="application/json" id="chain-data">{{ {"rows": r.chain, "flags": r.flags, "words": r.deed_types} | tojson }}</script>
   <script type="module">
 {% include "chain.js" %}
 const data = JSON.parse(document.getElementById("chain-data").textContent);
-document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags)));
+document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags, data.words)));
   </script>
   <h2>Findings</h2>
   {% endif %}
