@@ -1,13 +1,5 @@
 [
   {
-    "id": "us-impersonated-seller",
-    "region": "us",
-    "name": "Vacant lot, Pine Hollow County: the seller died years ago (fictional)",
-    "documents": 1,
-    "people": 2,
-    "big": false
-  },
-  {
     "id": "in-heir-missing",
     "region": "in",
     "name": "Survey 47/2, Doddahalli: a legal heir never signed (fictional)",
@@ -53,6 +45,14 @@
     "name": "Corner lot, Pine Hollow County: nothing wrong (fictional)",
     "documents": 4,
     "people": 4,
+    "big": false
+  },
+  {
+    "id": "us-impersonated-seller",
+    "region": "us",
+    "name": "Vacant lot, Pine Hollow County: the seller died years ago (fictional)",
+    "documents": 1,
+    "people": 2,
     "big": false
   },
   {

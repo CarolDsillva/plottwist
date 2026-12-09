@@ -3,7 +3,7 @@
 // app around it, so "Print" gives a clean document.
 import { SEVERITY_LABEL, VERDICT_NOTE } from "../engine.js";
 import { chainSteps, drawChain } from "../../plottwist/templates/chain.js";
-import { el, button, count, term, plotFamily, today } from "../ui.js";
+import { el, button, count, term, plotFamily, today, coverageList } from "../ui.js";
 
 export function renderReport(root, app) {
   const c = app.case;
@@ -50,6 +50,9 @@ export function renderReport(root, app) {
         fl.question ? el("p", {}, el("b", {}, "Ask the seller: "), fl.question) : null,
         fl.pages.length ? el("p", { class: "r-pages" }, "Sources: ", fl.pages.map((p) => `page ${p}`).join(", ")) : null)))
         : el("p", {}, "No problems found in these papers. The checks only see the documents in this case.")),
+    el("section", {}, el("h2", {}, "What the papers cover"),
+      el("p", {}, "The checks only see what is entered. Gaps are not findings, but a clean result means less where the papers are thin."),
+      coverageList(r.coverage)),
     histories.length ? el("section", {}, el("h2", {}, "History of the land involved"), ...histories) : null,
     cited.length ? el("section", {}, el("h2", {}, "Source pages cited"),
       ...cited.map((id) => el("div", { class: "r-page", id }, el("h3", {}, `Page ${id}`), el("pre", {}, pageText(id))))) : null,

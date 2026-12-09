@@ -1,7 +1,9 @@
 # Plot Twist
 
-**Before you pay for land, Plot Twist checks the seller's paperwork link by link and
-shows exactly which document breaks the chain.**
+**Find the broken link before you pay for land.** Plot Twist is a graph-powered due
+diligence engine for land: it rebuilds the ownership history from the facts in a seller's
+papers, traces every transfer with deterministic Cypher checks running on Relate, and
+explains each broken link with the documents and source pages behind it.
 
 **Live demo:** https://caroldsillva.github.io/plottwist/web/ (runs in your browser, nothing uploaded)
 
@@ -9,23 +11,49 @@ shows exactly which document breaks the chain.**
 > repo is made up. **Plot Twist is not legal advice.** It only checks the papers it is
 > given, with fixed rules. A property lawyer should review any land purchase.
 
+## What goes in, and what doesn't
+
+| | |
+|---|---|
+| Enter the facts from the papers (people, parcels, documents, deaths, heirs), each pointing at its source page | **Supported** (browser forms) |
+| Import or export a case as JSON (`facts.json`) | **Supported** (browser, CLI, MCP) |
+| Check every link and list what the papers leave out | **Supported** (9 Cypher checks + a coverage report) |
+| Upload scans or PDFs and read them automatically | **Not supported.** A person reads the papers and enters the facts |
+| Apply each country's property law | **Not supported.** Region packs change words, parcel formats and name clues; the checks are the same everywhere |
+
 Built for the Relate by Neo4j Hackathon. Plot Twist loads a packet of property
-documents into a single [Relate](https://github.com/relatedb/relate) graph file, runs
+facts into a single [Relate](https://github.com/relatedb/relate) graph file, runs
 checks written in Cypher, and returns a verdict. Every problem comes with the chain of
 steps that shows it and the pages it came from.
 
 ```
-Packet: Vacant lot, Pine Hollow County: the seller died years ago (fictional)
+Packet: Survey 47/2, Doddahalli: a legal heir never signed (fictional)
+Region: India (Karnataka-style example) (local words come from regions/*.json; the rules are the same everywhere)
 Verdict: STOP   (1 finding)
 
-1. [HIGH] R8: Harold W. Ames is named as the seller of APN 104-221-017, Pine Hollow County,
-   but Harold W. Ames died on 2021-08-14.
-     - Harold W. Ames died (2021-08-14)
-     - The sale you are checking names Harold W. Ames as the seller
-     - A dead person cannot sign: someone may be pretending to be the owner
+1. [HIGH] R7: Kavya is a legal heir of Ramaiah (died 2016-02-02), but never signed away their share of Survey No. 47/2, Doddahalli.
+     - Ramaiah owned Survey No. 47/2, Doddahalli
+     - Ramaiah died (2016-02-02)
+     - Kavya became a legal heir
+     - No document signed by Kavya
      Source pages: p003, p004
-     Ask the seller: Ask to meet the seller with photo ID, and check the death record and
-     who now holds the estate.
+     Ask the seller: Ask for a release or transfer signed by Kavya.
+
+What the papers cover (the checks can only see what is entered):
+  Supplied      The sale being checked: Prakash is selling Survey No. 47/2, Doddahalli.
+  Not verified  Ownership history: 2 transfer documents, dated 1994-05-01 to 2019-03-11. Nothing older was supplied, so ownership before the first one is not checked.
+                Ask for: Ask for older documents that show how the first owner here got the land.
+  Supplied      Death records: 1 death record.
+  Not verified  Heirs: 2 heirs entered. Plot Twist checks that each one signed, but it cannot tell whether the list names every heir.
+                Ask for: Ask for the official list of legal heirs of each owner who died.
+  Not supplied  Loans on the land: No loan records supplied. That does not mean there are no loans: Plot Twist can't see a loan that isn't entered.
+                Ask for: Ask for an official search of loans registered on the land.
+  Supplied      Dates and areas: Every document has a date, and every divided parcel has an area.
+  Supplied      Source pages: Every fact points at the page it came from.
+
+Saved as run 1 in packet.rl (see every run: plottwist history <packet>).
+Plot Twist checks facts typed in from the papers (or imported as JSON); it does not read scans or PDFs.
+Sample data is fictional. This is not legal advice.
 ```
 
 ## The problem
@@ -82,8 +110,10 @@ Everything runs on Relate's WebAssembly build. Nothing is uploaded.
 
 ```
 pip install -e .
+plottwist check packets/in-heir-missing                         # verdict STOP (R7)
 plottwist check packets/us-impersonated-seller                  # verdict STOP (R8)
-plottwist report packets/us-impersonated-seller -o report.html  # one-file report you can open offline
+plottwist history packets/in-heir-missing                       # every check run stored in packet.rl
+plottwist report packets/in-heir-missing -o report.html         # one-file report you can open offline
 ```
 
 Ready-made reports are in [docs/samples/](docs/samples/).
@@ -102,7 +132,7 @@ change them. Setup and example questions are in [mcp/README.md](mcp/README.md).
 | `us-impersonated-seller` | Vacant lot; its owner died in 2021. Someone using his name offers to sell it. | STOP: R8 |
 | `us-poa-after-death` | Her son sells the lot with her power of attorney after she died (a different owner, Margaret A. Ellis). | STOP: R3 |
 | `us-clean` | A simple chain with a loan taken and repaid. | NO PROBLEMS FOUND |
-| `in-heir-missing` | An owner dies; one of three heirs never signs, yet the plot is sold. | STOP: R7 |
+| `in-heir-missing` | An owner dies; one of his two heirs never signs, yet the plot is sold. (The guided demo.) | STOP: R7 |
 | `in-oversold-split` | A 12,000 sq ft parcel is split into plots totalling 16,000 sq ft. | STOP: R4 |
 | `ke-double-sale` | The same title is transferred to two different buyers. | STOP: R2 |
 | `ke-unpaid-loan` | A charged parcel is sold with no discharge of the charge. | ASK YOUR LAWYER: R5 |
@@ -149,9 +179,10 @@ A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOU
 ## Why Relate
 
 - **One file per case.** A packet becomes one `packet.rl` file that holds the documents,
-  the graph, and a record of every check run:
-  `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)`. A buyer can hand that one
-  file to their lawyer. The sample `.rl` files are committed in `packets/`.
+  the graph, and an append-only record of every check run:
+  `(:Run {seq, at, verdict})-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
+  `(:Flag)-[:POINTS_AT]->(:Deed)`. The graph is rebuilt from `facts.json` on each check;
+  earlier runs are carried over. A buyer can hand that one file to their lawyer.
 - **Embedded, nothing to run.** The CLI uses the `relate-db` Python package, and the
   browser demo uses `@relate/relate-wasm` (both 1.5.0). There's no server and no account.
 - **The same Cypher everywhere.** The browser runs the exact same `.cypher` files as the
@@ -161,6 +192,42 @@ A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOU
   parent parcel (`SUBDIVIDED_INTO*0..`). Full-text fuzzy search finds "Gauramma" when
   another deed says "Gowramma". A read-only connection lets an AI assistant look but not
   touch.
+
+## Where the persistent Relate store is
+
+The committed sample stores are `packets/<case>/packet.rl` (for example
+[packets/in-heir-missing/packet.rl](packets/in-heir-missing/packet.rl)). To inspect one:
+
+```
+plottwist check packets/in-heir-missing      # rebuilds the graph, appends run N
+plottwist history packets/in-heir-missing    # every run stored in packet.rl
+python -c "import relate; db = relate.connect('packets/in-heir-missing/packet.rl', read_only=True); print(list(db.execute('MATCH (r:Run)-[:RAISED]->(f:Flag) RETURN r.seq, r.verdict, f.rule, f.summary')))"
+```
+
+The MCP server's `query_graph` tool runs read-only Cypher against the same files.
+
+**The browser is different on purpose.** relate-wasm runs in memory inside a Web Worker:
+each check builds a fresh graph from the case JSON (saved in the browser's OPFS), so an
+edit can never leave stale data behind. The browser never writes a `.rl` file. The
+persistent store is the CLI's `packet.rl`, and a parity test proves both give the same
+findings.
+
+## What the papers cover
+
+A clean result can hide missing papers, so every check also reports coverage
+([plottwist/queries/coverage.cypher](plottwist/queries/coverage.cypher), which decides
+nothing and never changes the verdict). Each area is **Supplied**, **Gaps**,
+**Not supplied**, **Not verified** or **Not needed**:
+
+- **Ownership history:** always "not verified". Nobody can tell from the papers that
+  nothing came before the oldest document.
+- **Death records:** "not supplied" if none are entered; the dead-owner checks (R3, R7,
+  R8) only see deaths that are entered.
+- **Heirs:** "gaps" if an owner died with no heirs entered; otherwise "not verified",
+  since R7 checks that each entered heir signed but can't know the list is complete.
+- **Loans, dates and areas, source pages.**
+
+The CLI, the case screen and both reports show this list next to the findings.
 
 ## Regions
 
@@ -219,7 +286,11 @@ escrow and title insurance in the US, and so on).
   generated by `scripts/`); Plot Twist doesn't read scans, handwriting or regional
   languages yet.
 - **Region packs are examples.** They give each place its words, not its law. The same
-  eight checks run everywhere.
+  nine checks run everywhere: this is chain-of-title consistency, not legal validation.
+- **It can't know what wasn't entered.** An heir left off the list, an older deed, or an
+  unrecorded death is invisible to the checks. The coverage report says where the papers
+  are thin, and tests in [tests/test_edge_cases.py](tests/test_edge_cases.py) pin down
+  how each of those cases behaves.
 - **It checks only the papers it's given.** It doesn't pull government records, so a
   missing document can hide a problem.
 - **The rules are simplified.** The heir rule only checks that each heir signed. It

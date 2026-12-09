@@ -67,15 +67,22 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
 .badge { font-size:12px; font-weight:700; padding:0 7px; border-radius:10px; color:#fff; text-decoration:none; }
 .flag:target { outline:3px solid #1a5fb4; }
 @media print { .step { break-inside:avoid; } .step, .badge { print-color-adjust:exact; } }
+.coverage { list-style:none; padding:0; margin:0 0 24px; }
+.coverage li { display:grid; grid-template-columns:110px 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+.cov-status { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+.cov-partial .cov-status, .cov-not_supplied .cov-status, .cov-unverified .cov-status { color:#9a5b00; }
+.cov-supplied .cov-status { color:#2f6b3c; }
+.cov-ask { display:block; margin-top:4px; color:var(--muted); font-size:14px; }
 </style>
 </head>
 <body>
 <main>
   
-  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  <p class="banner"><b>Fictional sample.</b> Every person, place and parcel number in this packet is made up.</p>
   
 
   <h1>Survey 88, Doddahalli: more land sold than exists (fictional)</h1>
+  <p class="sub">India (Karnataka-style example): example rules modelled on Indian registration practice, not legal advice.</p>
   <p class="sub">Plot Twist checks, version 0.1.0. Each problem below is a chain of steps
     taken from the documents, with links to the pages it came from.</p>
 
@@ -88,7 +95,7 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
   <h2>The chain of documents</h2>
   <p class="sub">Every document in date order. A coloured mark means a finding below points at it.</p>
   <div id="chain"><noscript>Turn on JavaScript to see the chain drawn here; the findings below are complete without it.</noscript></div>
-  <script type="application/json" id="chain-data">{"flags": [{"deeds": ["d2010", "d2012", "d2015"], "missing": [], "nodes": ["s88", "girish", "s88_1", "s88_2", "s88_3", "d2010", "d2012", "d2015"], "pages": ["p001", "p006", "p007", "p008"], "question": "Ask for a measured plan showing where each plot sold out of Survey No. 88, Doddahalli lies.", "rule": "R4", "severity": "high", "steps": ["Survey No. 88, Doddahalli has 12000 sq ft", "Survey No. 88/1, Doddahalli: 6000 sq ft (first sold 2010-01-12)", "Survey No. 88/2, Doddahalli: 6000 sq ft (first sold 2012-06-30)", "Survey No. 88/3, Doddahalli: 4000 sq ft (first sold 2015-10-05)", "Total sold by Girish: 16000 sq ft"], "summary": "Girish sold 16000 sq ft out of Survey No. 88, Doddahalli, but it has only 12000 sq ft."}], "rows": [{"date": "2001-08-20", "doc_no": "2001-0001", "givers": ["Siddappa"], "id": "d2001", "kind": "deed", "on_behalf_of": null, "page": "p005", "parcel": "Survey No. 88, Doddahalli", "takers": ["Girish"], "type": "Partition"}, {"date": "2010-01-12", "doc_no": "2010-0002", "givers": ["Girish"], "id": "d2010", "kind": "deed", "on_behalf_of": null, "page": "p006", "parcel": "Survey No. 88/1, Doddahalli", "takers": ["Asha"], "type": "Sale"}, {"date": "2012-06-30", "doc_no": "2012-0003", "givers": ["Girish"], "id": "d2012", "kind": "deed", "on_behalf_of": null, "page": "p007", "parcel": "Survey No. 88/2, Doddahalli", "takers": ["Bhaskar"], "type": "Sale"}, {"date": "2015-10-05", "doc_no": "2015-0004", "givers": ["Girish"], "id": "d2015", "kind": "deed", "on_behalf_of": null, "page": "p008", "parcel": "Survey No. 88/3, Doddahalli", "takers": ["Chandra"], "type": "Sale"}, {"date": null, "doc_no": null, "givers": ["Chandra"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p009", "parcel": "Survey No. 88/3, Doddahalli", "takers": [], "type": "Offer"}]}</script>
+  <script type="application/json" id="chain-data">{"flags": [{"deeds": ["d2010", "d2012", "d2015"], "missing": [], "nodes": ["s88", "girish", "s88_1", "s88_2", "s88_3", "d2010", "d2012", "d2015"], "pages": ["p001", "p006", "p007", "p008"], "question": "Ask for a measured plan showing where each plot sold out of Survey No. 88, Doddahalli lies.", "rule": "R4", "severity": "high", "steps": ["Survey No. 88, Doddahalli has 12000 sq ft", "Survey No. 88/1, Doddahalli: 6000 sq ft (first sold 2010-01-12)", "Survey No. 88/2, Doddahalli: 6000 sq ft (first sold 2012-06-30)", "Survey No. 88/3, Doddahalli: 4000 sq ft (first sold 2015-10-05)", "Total sold by Girish: 16000 sq ft"], "summary": "Girish sold 16000 sq ft out of Survey No. 88, Doddahalli, but it has only 12000 sq ft."}], "rows": [{"date": "2001-08-20", "doc_no": "2001-0001", "givers": ["Siddappa"], "id": "d2001", "kind": "deed", "on_behalf_of": null, "page": "p005", "parcel": "Survey No. 88, Doddahalli", "takers": ["Girish"], "type": "Partition"}, {"date": "2010-01-12", "doc_no": "2010-0002", "givers": ["Girish"], "id": "d2010", "kind": "deed", "on_behalf_of": null, "page": "p006", "parcel": "Survey No. 88/1, Doddahalli", "takers": ["Asha"], "type": "Sale"}, {"date": "2012-06-30", "doc_no": "2012-0003", "givers": ["Girish"], "id": "d2012", "kind": "deed", "on_behalf_of": null, "page": "p007", "parcel": "Survey No. 88/2, Doddahalli", "takers": ["Bhaskar"], "type": "Sale"}, {"date": "2015-10-05", "doc_no": "2015-0004", "givers": ["Girish"], "id": "d2015", "kind": "deed", "on_behalf_of": null, "page": "p008", "parcel": "Survey No. 88/3, Doddahalli", "takers": ["Chandra"], "type": "Sale"}, {"date": null, "doc_no": null, "givers": ["Chandra"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p009", "parcel": "Survey No. 88/3, Doddahalli", "takers": [], "type": "Offer"}], "words": {"Gift": "Gift deed", "Inheritance": "Inheritance (mutation)", "Lien": "Mortgage", "LienRelease": "Mortgage discharged", "POA": "General power of attorney (GPA)", "Partition": "Partition deed", "Release": "Release deed", "Revocation": "GPA cancelled", "Sale": "Sale deed"}}</script>
   <script type="module">
 // Draws "the chain": every document in date order, with the findings that point at it.
 // One file, used twice: inlined into the HTML report, and imported by the browser demo.
@@ -104,7 +111,8 @@ const WHAT = {
 
 // Pure: chain rows + findings -> plain steps to draw. Tested in Node.
 // A finding points at a deed through its `deeds`, and at a death through its `pages`.
-export function chainSteps(rows, flags) {
+// words (optional): the region pack's deed_types, e.g. {Lien: "Deed of trust"}.
+export function chainSteps(rows, flags, words = {}) {
   return rows.map((r) => {
     const hits = flags
       .map((f, i) => ({ f, n: i + 1 }))
@@ -120,7 +128,7 @@ export function chainSteps(rows, flags) {
       title = "Now: the sale you are checking";
       line = `${who} offers ${r.parcel ?? "the land"} for sale`;
     } else {
-      title = WHAT[r.type] ?? r.type;
+      title = words[r.type] ?? WHAT[r.type] ?? r.type;
       line = `${who} → ${r.takers.join(", ")}`;
       if (r.on_behalf_of) line += ` (signed for ${r.on_behalf_of}, using a power of attorney)`;
     }
@@ -176,7 +184,7 @@ export function drawChain(doc, steps) {
   return ol;
 }
 const data = JSON.parse(document.getElementById("chain-data").textContent);
-document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags)));
+document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags, data.words)));
   </script>
   <h2>Findings</h2>
   
@@ -197,6 +205,36 @@ document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(
     <div class="ask"><b>Ask the seller:</b> Ask for a measured plan showing where each plot sold out of Survey No. 88, Doddahalli lies.</div>
   </section>
   
+
+  <h2>What the papers cover</h2>
+  <p>The checks only see what is entered. Gaps are not findings, but a clean result means less where the papers are thin.</p>
+  <ul class="coverage">
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>The sale being checked</b> Chandra is selling Survey No. 88/3, Doddahalli.</span></li>
+  
+    <li class="cov-unverified"><span class="cov-status">Not verified</span>
+      <span><b>Ownership history</b> 4 transfer documents, dated 2001-08-20 to 2015-10-05. Nothing older was supplied, so ownership before the first one is not checked.
+      <span class="cov-ask">Ask for: Ask for older documents that show how the first owner here got the land.</span></span></li>
+  
+    <li class="cov-not_supplied"><span class="cov-status">Not supplied</span>
+      <span><b>Death records</b> None supplied. Plot Twist can&#39;t tell whether anyone named here has died: the checks for a dead owner (R3, R7, R8) only see deaths that are entered.
+      <span class="cov-ask">Ask for: For every earlier owner who may have died, ask for the death record.</span></span></li>
+  
+    <li class="cov-not_needed"><span class="cov-status">Not needed</span>
+      <span><b>Heirs</b> No owner here has a recorded death, so no heirs were needed (as far as the death records go).</span></li>
+  
+    <li class="cov-not_supplied"><span class="cov-status">Not supplied</span>
+      <span><b>Loans on the land</b> No loan records supplied. That does not mean there are no loans: Plot Twist can&#39;t see a loan that isn&#39;t entered.
+      <span class="cov-ask">Ask for: Ask for an official search of loans registered on the land.</span></span></li>
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>Dates and areas</b> Every document has a date, and every divided parcel has an area.</span></li>
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>Source pages</b> Every fact points at the page it came from.</span></li>
+  
+  </ul>
 
   <h2>Source pages</h2>
   

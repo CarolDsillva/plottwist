@@ -147,7 +147,7 @@ class Case:
 
 # The browser can't list folders, so the home screen reads this index. Order: the default
 # case first, then by region and name. tests/test_no_hardcoding.py checks it is up to date.
-FIRST = "us-impersonated-seller"
+FIRST = "in-heir-missing"   # India first: the starting market (also the guided demo)
 
 
 def index_entries(packets: Path) -> list[dict]:

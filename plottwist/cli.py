@@ -8,11 +8,16 @@ from pathlib import Path
 
 from . import report
 from .checks import SEVERITY_LABEL as LABEL
-from .checks import check
+from .checks import COVERAGE_GAPS, COVERAGE_LABEL, check, read_history
 from .loader import load
 
 
-def _print(flags, result, packet_name, region_name=None):
+def _print_result(result):
+    _print(result["flags"], result["verdict"], result["name"], result.get("region_name"), result.get("coverage"),
+           result.get("run"))
+
+
+def _print(flags, result, packet_name, region_name=None, coverage=None, run=None):
     print(f"\nPacket: {packet_name}")
     if region_name:
         print(f"Region: {region_name} (local words come from regions/*.json; the rules are the same everywhere)")
@@ -26,7 +31,33 @@ def _print(flags, result, packet_name, region_name=None):
         if f.get("question"):
             print(f"     Ask the seller: {f['question']}")
         print()
+    if coverage:
+        print("What the papers cover (the checks can only see what is entered):")
+        for c in coverage:
+            print(f"  {COVERAGE_LABEL.get(c['status'], c['status']):<13} {c['area']}: {c['detail']}")
+            if c["ask"] and c["status"] in COVERAGE_GAPS:
+                print(f"  {'':<13} Ask for: {c['ask']}")
+        print()
+    if run:
+        print(f"Saved as run {run} in packet.rl (see every run: plottwist history <packet>).")
+    print("Plot Twist checks facts typed in from the papers (or imported as JSON); it does not read scans or PDFs.")
     print("Sample data is fictional. This is not legal advice.\n")
+
+
+def _history(args) -> int:
+    """Every check run stored in the packet's Relate file, oldest first."""
+    target = Path(args.target)
+    path = target / "packet.rl" if target.is_dir() else target
+    runs = read_history(path)
+    if not runs:
+        print(f"No check runs stored in {path}. Run: plottwist check {args.target}")
+        return 1
+    print(f"\n{len(runs)} check run{'s' if len(runs) != 1 else ''} stored in {path}:\n")
+    for r in runs:
+        rules = ", ".join(sorted({f["rule"] for f in r["flags"]})) or "none"
+        print(f"  run {r['seq']:>3}  {r['at']}  rules {r['rules_version']}  {r['verdict']:<18} findings: {rules}")
+    print()
+    return 0
 
 
 def _answer(args) -> int:
@@ -45,7 +76,7 @@ def _answer(args) -> int:
                               **({"note": args.note} if args.note else {})})
     path.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     result = check(args.packet)
-    _print(result["flags"], result["verdict"], result["name"], result.get("region_name"))
+    _print_result(result)
     return 0
 
 
@@ -66,6 +97,8 @@ def main(argv=None):
     s.add_argument("b", help="party id")
     s.add_argument("answer", choices=["same", "different"])
     s.add_argument("--note", help="why (for example: same ID card)")
+    h = sub.add_parser("history", help="list every check run stored in a packet's Relate file")
+    h.add_argument("target", help="packet folder or .rl file")
     m = sub.add_parser("mcp", help="run the MCP server (stdio) for Claude Desktop / Claude Code")
     m.add_argument("--packets", help="folder of packets to serve (default: this repo's packets/)")
     args = ap.parse_args(argv)
@@ -86,6 +119,8 @@ def main(argv=None):
 
     if args.cmd == "answer":
         return _answer(args)
+    if args.cmd == "history":
+        return _history(args)
 
     result = check(args.target)
     if args.cmd == "report":
@@ -93,10 +128,10 @@ def main(argv=None):
         print(f"Verdict: {result['verdict']}. Report saved to {out}")
         return 0
     if args.json:
-        print(json.dumps({"packet": result["name"], "verdict": result["verdict"],
-                          "flags": result["flags"]}, indent=2))
+        print(json.dumps({"packet": result["name"], "verdict": result["verdict"], "run": result["run"],
+                          "flags": result["flags"], "coverage": result["coverage"]}, indent=2))
     else:
-        _print(result["flags"], result["verdict"], result["name"], result.get("region_name"))
+        _print_result(result)
     return 0
 
 

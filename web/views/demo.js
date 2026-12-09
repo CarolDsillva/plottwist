@@ -6,9 +6,11 @@
 import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { RULE_FILES, VERDICT_NOTE } from "../engine.js";
 import { buildElements, STYLE, LABEL_COLOUR, highlight, clearHighlight, showPages } from "../graph.js";
-import { el, button, count, mark, deedType, personLabel } from "../ui.js";
+import { el, button, count, mark, deedType, personLabel, isGap } from "../ui.js";
 
-export const DEMO_CASE = "us-impersonated-seller";
+// India first: the market Plot Twist starts with. A family plot sold on after the owner's death,
+// with one legal heir who never signed. The steps below read everything from the case itself.
+export const DEMO_CASE = "in-heir-missing";
 
 // What each rule file checks, in plain words (the landing page lists them too).
 export const CHECKS = [
@@ -27,6 +29,9 @@ const CHECK_NAME = Object.fromEntries(CHECKS.map(([id, name]) => [id, name]));
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const query = (ctx, part, needle) => ctx.result.trace[part].find((q) => q.query.includes(needle));
 const year = (d) => (d ? d.slice(0, 4) : "no date");
+const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+// Links that belong to a later step than both their ends: they appear with that step's label.
+const LATE_REL = { HEIR_OF: "Event", DIED_ON: "Event" };
 const LABEL_NAME = { SourcePage: "Page", Party: "Person", Parcel: "Land", Deed: "Deed", Event: "Death", Offer: "Offer" };
 const NOUN = { SourcePage: ["page"], Party: ["person", "people"], Parcel: ["parcel"], Deed: ["deed"],
                Event: ["death"], Offer: ["offer"] };
@@ -48,8 +53,8 @@ const STEPS = [
   {
     short: "The papers",
     labels: ["SourcePage"],
-    title: () => "A seller offers you a vacant lot.",
-    body: (c) => `${c.seller.name} offers ${c.parcelLabel} for sale and wants a quick cash closing. ` +
+    title: () => "Someone offers you a plot.",
+    body: (c) => `${personLabel(c.region, c.seller)} offers ${c.parcelLabel} for sale. ` +
       `Before you pay, you gather the papers: ${count(c.facts.pages.length, "page")}. ` +
       "Each page goes into Relate first, so every fact can point back at where it came from.",
     cypher: (c) => ({ label: "Load the pages", q: query(c, "load", ":SourcePage") }),
@@ -60,37 +65,38 @@ const STEPS = [
     labels: ["Party", "Parcel"],
     title: () => "People and land become nodes.",
     body: (c) => `Everyone named in the papers is a node, and so is the land: ` +
-      `${c.facts.parties.map((p) => personLabel(c.region, p)).join(" and ")}, and ${c.parcelLabel}. ` +
+      `${list(c.facts.parties.map((p) => personLabel(c.region, p)))}, and ${c.parcelLabel}. ` +
       "Each one keeps a CITED_IN link to its page; the pages are hidden from here on to keep the picture clear.",
     cypher: (c) => ({ label: "Create the people", q: query(c, "load", "CREATE (p:Party") }),
   },
   {
     short: "The deed",
     labels: ["Party", "Parcel", "Deed"],
-    title: () => "The deed links them.",
+    title: (c) => (c.facts.deeds.length === 1 ? "The deed links them." : "The deeds link them."),
     body: (c) => {
-      const d = c.facts.deeds[0];
-      const names = (ids) => ids.map((id) => c.people[id].name).join(", ");
-      return `The ${deedType(c.region, d.type).toLowerCase()} of ${year(d.date)} (no. ${d.doc_no}) is a node with ` +
-        `three kinds of link: ${names(d.grantors)} signed it (GRANTOR), ${names(d.grantees)} received the land ` +
-        "(GRANTEE), and it covers the lot (CONVEYS).";
+      const names = (ids) => list(ids.map((id) => c.people[id].name));
+      const deeds = [...c.facts.deeds].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      return "Each document is a node with three kinds of link: who signed it (GRANTOR), who received the land " +
+        "(GRANTEE), and which land it covers (CONVEYS). " + deeds.map((d) =>
+          `${year(d.date)}, ${deedType(c.region, d.type).toLowerCase()}: ${names(d.grantors)} to ${names(d.grantees)}.`).join(" ");
     },
     cypher: (c) => ({ label: "Create the deeds", q: query(c, "load", "CREATE (d:Deed") }),
   },
   {
-    short: "The death",
+    short: "Death and heirs",
     labels: ["Party", "Parcel", "Deed", "Event"],
-    title: () => "A death record joins the graph.",
+    title: (c) => (c.heirs.length ? "A death, and the heirs." : "A death record joins the graph."),
     body: (c) => `${c.death.name} died on ${c.death.date}. The death is an event node linked to the person ` +
-      "(DIED_ON), so any check can compare it with the date of a later signature.",
+      "(DIED_ON), so any check can compare it with the date of a later signature." +
+      (c.heirs.length ? ` The heirship papers name ${list(c.heirs)} as legal heirs (HEIR_OF).` : ""),
     cypher: (c) => ({ label: "Record the death", q: query(c, "load", "DIED_ON") }),
   },
   {
     short: "The offer",
     labels: ["Party", "Parcel", "Deed", "Event", "Offer"],
     title: () => "The sale you're being offered.",
-    body: (c) => `The offer in front of you is a node too. Its SELLER link points at ${c.seller.name}, ` +
-      `the owner on record. The graph now holds the whole case: ${count(c.nodes, "node")} and ` +
+    body: (c) => `The offer in front of you is a node too. Its SELLER link points at ${c.seller.name}. ` +
+      `The graph now holds the whole case: ${count(c.nodes, "node")} and ` +
       `${count(c.rels, "relationship")}.`,
     cypher: (c) => ({ label: "Add the offer", q: query(c, "load", "CREATE (o:Offer") }),
   },
@@ -133,6 +139,7 @@ const STEPS = [
       c.flag && c.flag.question ? el("div", { class: "ask" }, el("strong", {}, "Ask the seller: "), c.flag.question) : null,
       c.flag ? el("p", { class: "d-cited" }, "Evidence: ",
         ...c.flag.pages.map((id) => button(pageName(c, id), () => d.openPage(id), { class: "page-link" }))) : null,
+      gapNote(c),
       el("div", { class: "d-next" },
         el("a", { class: "btn primary", href: `#/case/${DEMO_CASE}` }, "Open this case in the app"),
         el("a", { class: "btn ghost", href: "#/cases" }, "Try another case"))),
@@ -141,6 +148,14 @@ const STEPS = [
 
 // "middle name or initial" (US), "father's or husband's name" (India): from the region pack.
 const clueWords = (region) => region.name_clues.filter((x) => x.evidence).map((x) => x.label.toLowerCase()).join(", ") || "another clue";
+
+// The verdict only covers what was entered: say what the papers leave out (coverage.cypher).
+function gapNote(c) {
+  const gaps = c.result.coverage.filter(isGap);
+  if (!gaps.length) return null;
+  return el("div", { class: "d-gaps" }, el("strong", {}, "What these papers leave out"),
+    el("ul", {}, ...gaps.map((g) => el("li", {}, el("b", {}, `${g.area}: `), g.detail))));
+}
 
 const pageName = (c, id) => {
   const p = c.facts.pages.find((x) => x.id === id);
@@ -245,6 +260,7 @@ export async function renderDemo(root, app, stepNo) {
     seller: people[facts.proposed_sale?.seller] || facts.parties[0],
     parcelLabel: app.labelOfIn(region, parcel),
     death: { name: people[facts.deaths[0]?.party]?.name, date: facts.deaths[0]?.date },
+    heirs: facts.heirs.filter((h) => h.of === facts.deaths[0]?.party).map((h) => people[h.heir].name),
     flag: result.flags.find((f) => f.severity === "high") || result.flags[0],
     matches: result.flags.filter((f) => f.rule === "R6").length,
     nodes: result.graph.filter((r) => r.kind === "node").length,
@@ -297,7 +313,9 @@ export async function renderDemo(root, app, stepNo) {
     // Pages are shown on step 1 only; after that their CITED_IN links would crowd the picture.
     const on = step.labels === "all" ? cy.nodes().not('[label = "SourcePage"]')
       : cy.nodes().filter((x) => step.labels.includes(x.data("label")) && (i === 0 || x.data("label") !== "SourcePage"));
-    const now = on.union(on.edgesWith(on));
+    const shownLabels = step.labels === "all" ? null : step.labels;
+    const now = on.union(on.edgesWith(on).filter((e) =>
+      !shownLabels || !LATE_REL[e.data("rel")] || shownLabels.includes(LATE_REL[e.data("rel")])));
     cy.stop(true, true);
     cy.batch(() => {
       clearHighlight(cy);

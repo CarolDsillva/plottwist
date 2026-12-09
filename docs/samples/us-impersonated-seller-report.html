@@ -67,15 +67,22 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
 .badge { font-size:12px; font-weight:700; padding:0 7px; border-radius:10px; color:#fff; text-decoration:none; }
 .flag:target { outline:3px solid #1a5fb4; }
 @media print { .step { break-inside:avoid; } .step, .badge { print-color-adjust:exact; } }
+.coverage { list-style:none; padding:0; margin:0 0 24px; }
+.coverage li { display:grid; grid-template-columns:110px 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+.cov-status { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+.cov-partial .cov-status, .cov-not_supplied .cov-status, .cov-unverified .cov-status { color:#9a5b00; }
+.cov-supplied .cov-status { color:#2f6b3c; }
+.cov-ask { display:block; margin-top:4px; color:var(--muted); font-size:14px; }
 </style>
 </head>
 <body>
 <main>
   
-  <p class="banner"><b>Fictional sample.</b> Every person, place and survey number in this packet is made up.</p>
+  <p class="banner"><b>Fictional sample.</b> Every person, place and parcel number in this packet is made up.</p>
   
 
   <h1>Vacant lot, Pine Hollow County: the seller died years ago (fictional)</h1>
+  <p class="sub">United States (example county): example rules modelled on US county recording practice, not legal advice.</p>
   <p class="sub">Plot Twist checks, version 0.1.0. Each problem below is a chain of steps
     taken from the documents, with links to the pages it came from.</p>
 
@@ -88,7 +95,7 @@ footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px sol
   <h2>The chain of documents</h2>
   <p class="sub">Every document in date order. A coloured mark means a finding below points at it.</p>
   <div id="chain"><noscript>Turn on JavaScript to see the chain drawn here; the findings below are complete without it.</noscript></div>
-  <script type="application/json" id="chain-data">{"flags": [{"deeds": ["d1987"], "missing": [{"from": "death:ames", "label": "signed after death", "to": "offer"}], "nodes": ["ames", "death:ames", "offer", "lot17"], "pages": ["p003", "p004"], "question": "Ask to meet the seller with photo ID, and check the death record and who now holds the estate.", "rule": "R8", "severity": "high", "steps": ["Harold W. Ames died (2021-08-14)", "The sale you are checking names Harold W. Ames as the seller", "A dead person cannot sign: someone may be pretending to be the owner"], "summary": "Harold W. Ames is named as the seller of APN 104-221-017, Pine Hollow County, but Harold W. Ames died on 2021-08-14."}], "rows": [{"date": "1987-04-22", "doc_no": "1987-004412", "givers": ["Lillian M. Ortiz"], "id": "d1987", "kind": "deed", "on_behalf_of": null, "page": "p002", "parcel": "APN 104-221-017, Pine Hollow County", "takers": ["Harold W. Ames"], "type": "Sale"}, {"date": "2021-08-14", "doc_no": null, "givers": ["Harold W. Ames"], "id": null, "kind": "death", "on_behalf_of": null, "page": "p003", "parcel": null, "takers": [], "type": "Death"}, {"date": null, "doc_no": null, "givers": ["Harold W. Ames"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p004", "parcel": "APN 104-221-017, Pine Hollow County", "takers": [], "type": "Offer"}]}</script>
+  <script type="application/json" id="chain-data">{"flags": [{"deeds": ["d1987"], "missing": [{"from": "death:ames", "label": "signed after death", "to": "offer"}], "nodes": ["ames", "death:ames", "offer", "lot17"], "pages": ["p003", "p004"], "question": "Ask to meet the seller with photo ID, and check the death record and who now holds the estate.", "rule": "R8", "severity": "high", "steps": ["Harold W. Ames died (2021-08-14)", "The sale you are checking names Harold W. Ames as the seller", "A dead person cannot sign: someone may be pretending to be the owner"], "summary": "Harold W. Ames is named as the seller of APN 104-221-017, Pine Hollow County, but Harold W. Ames died on 2021-08-14."}], "rows": [{"date": "1987-04-22", "doc_no": "1987-004412", "givers": ["Lillian M. Ortiz"], "id": "d1987", "kind": "deed", "on_behalf_of": null, "page": "p002", "parcel": "APN 104-221-017, Pine Hollow County", "takers": ["Harold W. Ames"], "type": "Sale"}, {"date": "2021-08-14", "doc_no": null, "givers": ["Harold W. Ames"], "id": null, "kind": "death", "on_behalf_of": null, "page": "p003", "parcel": null, "takers": [], "type": "Death"}, {"date": null, "doc_no": null, "givers": ["Harold W. Ames"], "id": null, "kind": "offer", "on_behalf_of": null, "page": "p004", "parcel": "APN 104-221-017, Pine Hollow County", "takers": [], "type": "Offer"}], "words": {"Gift": "Gift deed", "Inheritance": "Affidavit of heirship", "Lien": "Deed of trust", "LienRelease": "Deed of reconveyance", "POA": "Power of attorney", "Partition": "Partition deed", "Release": "Quitclaim deed", "Revocation": "Power of attorney revoked", "Sale": "Warranty deed"}}</script>
   <script type="module">
 // Draws "the chain": every document in date order, with the findings that point at it.
 // One file, used twice: inlined into the HTML report, and imported by the browser demo.
@@ -104,7 +111,8 @@ const WHAT = {
 
 // Pure: chain rows + findings -> plain steps to draw. Tested in Node.
 // A finding points at a deed through its `deeds`, and at a death through its `pages`.
-export function chainSteps(rows, flags) {
+// words (optional): the region pack's deed_types, e.g. {Lien: "Deed of trust"}.
+export function chainSteps(rows, flags, words = {}) {
   return rows.map((r) => {
     const hits = flags
       .map((f, i) => ({ f, n: i + 1 }))
@@ -120,7 +128,7 @@ export function chainSteps(rows, flags) {
       title = "Now: the sale you are checking";
       line = `${who} offers ${r.parcel ?? "the land"} for sale`;
     } else {
-      title = WHAT[r.type] ?? r.type;
+      title = words[r.type] ?? WHAT[r.type] ?? r.type;
       line = `${who} → ${r.takers.join(", ")}`;
       if (r.on_behalf_of) line += ` (signed for ${r.on_behalf_of}, using a power of attorney)`;
     }
@@ -176,7 +184,7 @@ export function drawChain(doc, steps) {
   return ol;
 }
 const data = JSON.parse(document.getElementById("chain-data").textContent);
-document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags)));
+document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(data.rows, data.flags, data.words)));
   </script>
   <h2>Findings</h2>
   
@@ -197,6 +205,36 @@ document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(
     <div class="ask"><b>Ask the seller:</b> Ask to meet the seller with photo ID, and check the death record and who now holds the estate.</div>
   </section>
   
+
+  <h2>What the papers cover</h2>
+  <p>The checks only see what is entered. Gaps are not findings, but a clean result means less where the papers are thin.</p>
+  <ul class="coverage">
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>The sale being checked</b> Harold W. Ames is selling APN 104-221-017, Pine Hollow County.</span></li>
+  
+    <li class="cov-unverified"><span class="cov-status">Not verified</span>
+      <span><b>Ownership history</b> 1 transfer document, dated 1987-04-22. Nothing older was supplied, so ownership before the first one is not checked.
+      <span class="cov-ask">Ask for: Ask for older documents that show how the first owner here got the land.</span></span></li>
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>Death records</b> 1 death record.</span></li>
+  
+    <li class="cov-partial"><span class="cov-status">Gaps</span>
+      <span><b>Heirs</b> No heirs entered for Harold W. Ames. R7 can only check heirs who are entered.
+      <span class="cov-ask">Ask for: Ask for the official list of legal heirs of each owner who died.</span></span></li>
+  
+    <li class="cov-not_supplied"><span class="cov-status">Not supplied</span>
+      <span><b>Loans on the land</b> No loan records supplied. That does not mean there are no loans: Plot Twist can&#39;t see a loan that isn&#39;t entered.
+      <span class="cov-ask">Ask for: Ask for an official search of loans registered on the land.</span></span></li>
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>Dates and areas</b> Every document has a date, and every divided parcel has an area.</span></li>
+  
+    <li class="cov-supplied"><span class="cov-status">Supplied</span>
+      <span><b>Source pages</b> Every fact points at the page it came from.</span></li>
+  
+  </ul>
 
   <h2>Source pages</h2>
   

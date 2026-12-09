@@ -28,7 +28,9 @@ problem is shown as a short chain of steps plus the source pages it came from.
 ```
 pip install -e ".[dev]"
 pytest -q
-plottwist check packets/us-impersonated-seller   # STOP (R8), the default demo case
+plottwist check packets/in-heir-missing          # STOP (R7), the default demo case (India first)
+plottwist check packets/us-impersonated-seller   # STOP (R8)
+plottwist history packets/<case>                 # every run stored in packet.rl (append-only)
 plottwist check packets/us-clean                 # NO PROBLEMS FOUND
 plottwist check packets/in-village               # STOP: the five planted problems + 'same person?' questions
 plottwist answer packets/<case> <id> <id> same|different   # record SAME_AS / NOT_SAME, re-check
@@ -46,11 +48,13 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
   links that should exist but don't, drawn dashed red; `to: null` means nothing to point at)
 - `plottwist/queries/chain.cypher`: every document in date order (for drawing; decides nothing)
 - `plottwist/queries/graph.cypher`: every node and relationship (draws the demo graph; decides nothing)
+- `plottwist/queries/coverage.cypher`: what the papers cover (supplied / partial / not_supplied / unverified /
+  not_needed per area). Shown in CLI, case screen, reports, demo. Decides nothing, never changes the verdict.
 - `plottwist/templates/chain.js`: draws the chain; inlined in the report, imported by the demo
 - `plottwist/matching.py`: same-person suggestions (MAYBE_SAME edges). Name must be alike AND a
   region clue or shared plot must agree; a conflicting clue (other father, Jr vs Sr) rules it out.
   R1 accepts MAYBE_SAME/SAME_AS names; R2 only SAME_AS. Ported 1:1 in `web/engine.js`.
-- `plottwist/checks.py`: runs the matcher, then the rules, verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
+- `plottwist/checks.py`: runs the matcher, then the rules, verdict, appends `(:Run {seq})-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
   `(:Flag)-[:POINTS_AT]->(:Deed)` into the file
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
 - `plottwist/cli.py`: `plottwist load | check | report | mcp`
@@ -62,7 +66,7 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
   name clues live here; rules use neutral terms (owner, parcel_id, POA, Lien, heir). Test enforces it.
 - `scripts/casekit.py` (writes cases + pages with the banner), `make_samples.py`, `make_village.py`
 - `web/`: the browser app, no install. Hash routes: `#/` landing page (how Relate is used, live hero graph),
-  `#/demo/<step>` guided demo on `us-impersonated-seller` (replays the recorded queries on the live graph;
+  `#/demo/<step>` guided demo on `in-heir-missing` (DEMO_CASE in views/demo.js) (replays the recorded queries on the live graph;
   steps move only on Next/Back/arrow keys, the screen never scrolls), `#/cases` (region picker, samples,
   village, new case, saved cases, import), `#/case/<id>[/finding/<n>|/plot/<id>|/person/<id>]`, `#/report/<id>`.
   `app.js` (state, router, commit = validate -> re-check in worker -> save, `traceCase`),
@@ -74,7 +78,8 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
   Serve the repo root (`python -m http.server`) and open `/web/`. `tests/test_web_parity.py` needs Node.
 - `packets/index.json`: the home screen's list, written by the case scripts (a test checks it).
 - `packets/<name>/facts.json` + `pages/*.md`
-- `tests/test_packets.py`
+- `tests/test_packets.py`; `tests/test_edge_cases.py` (missing heir, partial history, legit transfer after death,
+  two-level subdivision, missing dates/areas/pages, run history)
 
 ## Graph model
 `(:Party)-[:GRANTOR]->(:Deed)-[:GRANTEE]->(:Party)`,

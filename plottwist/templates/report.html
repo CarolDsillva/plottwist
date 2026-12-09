@@ -54,6 +54,16 @@ document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(
   </section>
   {% endfor %}
 
+  <h2>What the papers cover</h2>
+  <p>The checks only see what is entered. Gaps are not findings, but a clean result means less where the papers are thin.</p>
+  <ul class="coverage">
+  {% for c in r.coverage %}
+    <li class="cov-{{ c.status }}"><span class="cov-status">{{ coverage_label.get(c.status, c.status) }}</span>
+      <span><b>{{ c.area }}</b> {{ c.detail }}{% if c.ask and c.status in coverage_gaps %}
+      <span class="cov-ask">Ask for: {{ c.ask }}</span>{% endif %}</span></li>
+  {% endfor %}
+  </ul>
+
   <h2>Source pages</h2>
   {% for p in r.pages.values() %}
   <div class="page" id="{{ p.id }}">

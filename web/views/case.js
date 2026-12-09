@@ -5,7 +5,7 @@ import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { SEVERITY_LABEL, VERDICT_NOTE } from "../engine.js";
 import { buildElements, STYLE, highlight, clearHighlight, showPages } from "../graph.js";
 import { chainSteps, drawChain } from "../../plottwist/templates/chain.js";
-import { el, button, count, term, deedType, personLabel, index, plotFamily, neighbourhood, nodeCount } from "../ui.js";
+import { el, button, count, term, deedType, personLabel, index, plotFamily, neighbourhood, nodeCount, coverageList, isGap } from "../ui.js";
 import { deedForm, deathForm, heirForm, personForm, plotForm, offerForm } from "./forms.js";
 
 const BIG = 60;   // above this many nodes, the graph shows only the part around what's selected
@@ -112,13 +112,20 @@ function drawFindings(app) {
   const kids = [el("h3", {}, flags.length ? `Findings (${flags.length})` : "Findings")];
   if (!flags.length) {
     kids.push(el("p", { class: "hint" }, "No problems found in these papers. That is not a promise the " +
-      "title is good: the checks only see the documents in this case."));
+      "title is good: the checks only see the documents in this case. See what the papers leave out below."));
   } else {
     kids.push(el("p", { class: "hint" }, "Pick one to light up its path in the graph."));
     const list = el("ol", { class: "findings" });
     flags.forEach((f, i) => list.append(findingCard(app, f, i)));
     kids.push(list);
   }
+  const gaps = app.result.coverage.filter(isGap).length;
+  kids.push(el("details", { class: "coverage-box", open: gaps && !flags.length ? "" : null },
+    el("summary", {}, "What the papers cover ", el("span", { class: "cov-count" },
+      gaps ? `${gaps} to confirm` : "nothing to confirm")),
+    el("p", { class: "hint" }, "The checks only see what is entered here. Gaps are not findings, " +
+      "but a clean result means less where the papers are thin."),
+    coverageList(app.result.coverage)));
   box.replaceChildren(...kids);
 }
 

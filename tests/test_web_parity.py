@@ -37,6 +37,7 @@ def test_browser_and_python_agree(packet, tmp_path):
     assert js["flags"] == py["flags"]
     assert js["chain"] == py["chain"]
     assert js["graph"] == py["graph"]
+    assert js["coverage"] == py["coverage"]
 
 
 @needs_node
@@ -136,6 +137,7 @@ def test_a_case_with_no_sale_being_checked_still_runs(tmp_path):
                                    capture_output=True, text=True, check=True, cwd=WEB).stdout)
     assert py["verdict"] == js["verdict"] == "NO PROBLEMS FOUND"
     assert js["graph"] == py["graph"]
+    assert js["coverage"] == py["coverage"]
 
 
 @needs_node

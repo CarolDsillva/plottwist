@@ -47,7 +47,7 @@ const app = {
   regions: {},          // id -> region pack
   samples: [],          // packets/index.json
   ruleText: {},         // rule id -> Cypher text (shown under each finding)
-  homeRegion: localStorage.getItem("plottwist-region") || "us",
+  homeRegion: localStorage.getItem("plottwist-region") || "in",   // India first: the starting market
   case: null,           // the open case {id, title, region, source, facts, pageText}
   region: null,         // its region pack
   result: null,         // last check result
@@ -272,7 +272,7 @@ async function start() {
   ]);
   app.samples = samples;
   for (const p of packs) app.regions[p.id] = p;
-  if (!app.regions[app.homeRegion]) app.homeRegion = "us";
+  if (!app.regions[app.homeRegion]) app.homeRegion = "in";
   await Promise.all(RULE_FILES.map(async (f) => {
     app.ruleText[f.split("_")[0]] = await (await fetchText(`../plottwist/rules/${f}`)).text();
   }));

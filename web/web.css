@@ -444,3 +444,23 @@ pre.code, .d-cypher pre { margin: 0; padding: .9rem 1rem; overflow: hidden; bord
   .step, .r-findings > li, .r-page { break-inside: avoid; }
   .step, .badge, .stamp { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* What the papers cover (coverage.cypher): case panel and the printable report */
+.coverage-box { margin-top: 1.2rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.coverage-box > summary { cursor: pointer; font-weight: 600; }
+.cov-count { margin-left: .4rem; color: var(--muted); font-weight: 400; font-size: .85rem; }
+.coverage { display: grid; gap: .1rem; margin: .4rem 0 0; padding: 0; list-style: none; font-size: .86rem; }
+.coverage li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; padding: .45rem 0; border-top: 1px solid var(--line); }
+.cov-status { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.cov-supplied .cov-status { color: var(--ok); }
+.cov-partial .cov-status, .cov-not_supplied .cov-status, .cov-unverified .cov-status { color: var(--amber); }
+.cov-ask { display: block; margin-top: .2rem; color: var(--muted); }
+.d-gaps { padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; font-size: .84rem; color: #c5d1cb; }
+.d-gaps ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+.d-gaps li { margin: .2rem 0; }
+.scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.scope li { display: grid; gap: .35rem; padding: 1rem 1.1rem 1rem 2.6rem; position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.scope li::before { position: absolute; left: 1rem; top: .95rem; font-weight: 700; }
+.scope li.yes::before { content: "✓"; color: var(--mint); }
+.scope li.no::before { content: "✕"; color: var(--amber); }
+.scope li span { color: var(--muted); font-size: .92rem; }

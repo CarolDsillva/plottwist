@@ -56,7 +56,7 @@ def test_packet_index_is_up_to_date():
     from casekit import index_entries
     saved = json.loads((ROOT / "packets" / "index.json").read_text(encoding="utf-8"))
     assert saved == index_entries(ROOT / "packets")
-    assert saved[0]["id"] == "us-impersonated-seller"
+    assert saved[0]["id"] == "in-heir-missing"   # India first, and the guided demo
 
 
 def _sample_values() -> set[str]:

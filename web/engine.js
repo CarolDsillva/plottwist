@@ -348,11 +348,11 @@ export function verdict(flags) {
 }
 
 // Whole pipeline on a fresh in-memory db. Returns {name, fictional, verdict, flags}.
-// chainQuery / graphQuery: the text of plottwist/queries/{chain,graph}.cypher (drawing only).
-export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQuery) {
+// queries: {chain, graph, coverage}, the text of plottwist/queries/*.cypher.
+export function checkPacket(RelateDb, facts, region, rules, queries) {
   const db = new RelateDb();
   try {
-    return checkOpen(db, facts, region, rules, chainQuery, graphQuery);
+    return checkOpen(db, facts, region, rules, queries);
   } finally {
     db.free();
   }
@@ -360,7 +360,7 @@ export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQue
 
 // Same as checkPacket, on a db the caller owns (the worker keeps it open for searching).
 // trace: also return every query that ran, in order, split into load / match / rules.
-export function checkOpen(db, facts, region, rules, chainQuery, graphQuery, trace = false) {
+export function checkOpen(db, facts, region, rules, queries, trace = false) {
   const started = Date.now();
   const log = trace ? { load: [], match: [], rules: [] } : null;
   try {
@@ -372,7 +372,8 @@ export function checkOpen(db, facts, region, rules, chainQuery, graphQuery, trac
     const flags = runRules(db, rules);
     tracer = null;
     const result = { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
-                     chain: run(db, chainQuery), graph: run(db, graphQuery), ms: Date.now() - started };
+                     coverage: run(db, queries.coverage), chain: run(db, queries.chain), graph: run(db, queries.graph),
+                     ms: Date.now() - started };
     if (log) result.trace = log;
     return result;
   } finally {

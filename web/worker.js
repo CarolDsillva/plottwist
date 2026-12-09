@@ -15,7 +15,9 @@ const ready = (async () => {
     return res.text();
   };
   const rules = await Promise.all(RULE_FILES.map(async (f) => [f, await get(`rules/${f}`)]));
-  return { rules, chainQuery: await get("queries/chain.cypher"), graphQuery: await get("queries/graph.cypher") };
+  const queries = {};
+  for (const q of ["chain", "graph", "coverage"]) queries[q] = await get(`queries/${q}.cypher`);
+  return { rules, queries };
 })();
 
 let db = null;   // the graph of the case last checked
@@ -23,10 +25,10 @@ let db = null;   // the graph of the case last checked
 self.onmessage = async ({ data }) => {
   try {
     if (data.type === "check") {
-      const { rules, chainQuery, graphQuery } = await ready;
+      const { rules, queries } = await ready;
       if (db) db.free();
       db = new RelateDb();
-      self.postMessage({ ok: true, result: checkOpen(db, data.facts, data.region, rules, chainQuery, graphQuery, !!data.trace) });
+      self.postMessage({ ok: true, result: checkOpen(db, data.facts, data.region, rules, queries, !!data.trace) });
     } else if (data.type === "search") {
       self.postMessage({ ok: true, hits: db ? searchCase(db, data.text) : [] });
     } else {

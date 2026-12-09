@@ -13,6 +13,10 @@ from .regions import pack
 RULES_DIR = Path(__file__).parent / "rules"
 CHAIN_QUERY = Path(__file__).parent / "queries" / "chain.cypher"
 GRAPH_QUERY = Path(__file__).parent / "queries" / "graph.cypher"
+COVERAGE_QUERY = Path(__file__).parent / "queries" / "coverage.cypher"
+COVERAGE_LABEL = {"supplied": "Supplied", "partial": "Gaps", "not_supplied": "Not supplied",
+                  "unverified": "Not verified", "not_needed": "Not needed"}
+COVERAGE_GAPS = ("partial", "not_supplied", "unverified")   # worth asking about; never a finding
 RULES_VERSION = "0.1.0"
 SEVERITY_ORDER = {"high": 0, "medium": 1, "cant_check": 2}
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
@@ -59,7 +63,13 @@ def check(target: str | Path, store: str | Path | None = None) -> dict:
     """
     target = Path(target)
     packet_dir = target if target.is_dir() else None
-    db = load(target, store) if packet_dir else relate.connect(str(target))
+    if packet_dir:
+        # The graph is rebuilt from facts.json, but the record of earlier runs is kept.
+        earlier = read_history(Path(store or packet_dir / "packet.rl"))
+        db = load(target, store)
+        restore_history(db, earlier)
+    else:
+        db = relate.connect(str(target))
     with db:
         return _check_open(db, packet_dir)
 
@@ -73,7 +83,7 @@ def _check_open(db, packet_dir: Path | None) -> dict:
     packet["deed_types"] = region["deed_types"]   # local names for the document types (display only)
     flags = run_checks(db)
     result = verdict(flags)
-    save_run(db, flags, result)
+    run = save_run(db, flags, result)
 
     pages = {}
     for r in db.execute("MATCH (s:SourcePage) RETURN s.id AS id, s.file AS file, s.excerpt AS excerpt ORDER BY s.id"):
@@ -81,8 +91,13 @@ def _check_open(db, packet_dir: Path | None) -> dict:
         path = packet_dir / page["file"] if packet_dir else None
         page["text"] = path.read_text(encoding="utf-8") if path and path.is_file() else None
         pages[page["id"]] = page
-    return {**packet, "verdict": result, "flags": flags, "pages": pages,
-            "chain": chain(db), "graph": graph(db), "rules_version": RULES_VERSION}
+    return {**packet, "verdict": result, "flags": flags, "pages": pages, "run": run,
+            "coverage": coverage(db), "chain": chain(db), "graph": graph(db), "rules_version": RULES_VERSION}
+
+
+def coverage(db) -> list[dict]:
+    """What the papers cover and what they leave out (decides nothing, never changes the verdict)."""
+    return [dict(r) for r in db.execute(COVERAGE_QUERY.read_text(encoding="utf-8"))]
 
 
 def chain(db) -> list[dict]:
@@ -95,27 +110,69 @@ def graph(db) -> list[dict]:
     return [dict(r) for r in db.execute(GRAPH_QUERY.read_text(encoding="utf-8"))]
 
 
-def save_run(db, flags: list[dict], result: str) -> None:
-    """Record this run inside the .rl file so anyone can inspect it later."""
-    db.execute("MATCH (r:Run) DETACH DELETE r")
-    db.execute("MATCH (f:Flag) DETACH DELETE f")
-    db.execute(
-        "CREATE (:Run {at:$at, rules_version:$v, verdict:$verdict, flag_count:$n})",
-        {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "v": RULES_VERSION,
-         "verdict": result, "n": len(flags)},
-    )
-    for i, f in enumerate(flags):
+HISTORY_QUERY = """
+MATCH (r:Run)
+RETURN r.seq AS seq, r.at AS at, r.rules_version AS rules_version, r.verdict AS verdict,
+       r.flag_count AS flag_count,
+       [(r)-[:RAISED]->(f:Flag) | {n: f.n, rule: f.rule, severity: f.severity, summary: f.summary,
+         steps: f.steps, question: f.question,
+         pages: [(f)-[:EVIDENCED_BY]->(p:SourcePage) | p.id],
+         deeds: [(f)-[:POINTS_AT]->(d:Deed) | d.id]}] AS flags
+ORDER BY seq"""
+
+
+def history(db) -> list[dict]:
+    """Every check run stored in this Relate file, oldest first, with the findings each raised."""
+    runs = [dict(r) for r in db.execute(HISTORY_QUERY)]
+    for i, r in enumerate(runs, 1):
+        r["seq"] = r["seq"] or i                     # files written before runs were numbered
+        r["flags"] = sorted(r["flags"], key=lambda f: f["n"])
+    return runs
+
+
+def read_history(path: Path) -> list[dict]:
+    """The run history of an existing .rl file (empty if there is none or it can't be read)."""
+    if not path.is_file():
+        return []
+    try:
+        with relate.connect(str(path), read_only=True) as db:
+            return history(db)
+    except Exception:  # an unreadable old file must not stop a fresh check
+        return []
+
+
+def restore_history(db, runs: list[dict]) -> None:
+    """Write earlier runs back after the graph is rebuilt from facts.json. A finding's links to
+    pages and documents are re-attached where those still exist."""
+    for r in runs:
+        _write_run(db, r["seq"], r["at"], r["rules_version"], r["verdict"], r["flags"])
+
+
+def save_run(db, flags: list[dict], result: str) -> int:
+    """Append this run to the .rl file (earlier runs are kept). Returns its number."""
+    seq = 1 + (list(db.execute("MATCH (r:Run) RETURN max(r.seq) AS m"))[0]["m"] or 0)
+    stored = [{"n": i, "rule": f["rule"], "severity": f["severity"], "summary": f["summary"],
+               "steps": " -> ".join(f["steps"]), "question": f.get("question", ""),
+               "pages": f["pages"], "deeds": f["deeds"]} for i, f in enumerate(flags)]
+    _write_run(db, seq, datetime.now(timezone.utc).isoformat(timespec="seconds"), RULES_VERSION, result, stored)
+    return seq
+
+
+def _write_run(db, seq, at, rules_version, result, flags) -> None:
+    db.execute("CREATE (:Run {seq:$seq, at:$at, rules_version:$v, verdict:$verdict, flag_count:$n})",
+               {"seq": seq, "at": at, "v": rules_version, "verdict": result, "n": len(flags)})
+    for f in flags:
         db.execute(
-            """MATCH (r:Run)
+            """MATCH (r:Run {seq:$seq})
                CREATE (r)-[:RAISED]->(fl:Flag {n:$n, rule:$rule, severity:$sev, summary:$summary,
                                                steps:$steps, question:$q})
                WITH fl UNWIND $pages AS pid
                MATCH (p:SourcePage {id:pid}) CREATE (fl)-[:EVIDENCED_BY]->(p)""",
-            {"n": i, "rule": f["rule"], "sev": f["severity"], "summary": f["summary"],
-             "steps": " -> ".join(f["steps"]), "q": f.get("question", ""), "pages": f["pages"] or ["__none__"]},
+            {"seq": seq, "n": f["n"], "rule": f["rule"], "sev": f["severity"], "summary": f["summary"],
+             "steps": f["steps"], "q": f["question"] or "", "pages": f["pages"] or ["__none__"]},
         )
         db.execute(
-            """MATCH (:Run)-[:RAISED]->(fl:Flag {n:$n}) UNWIND $deeds AS did
+            """MATCH (:Run {seq:$seq})-[:RAISED]->(fl:Flag {n:$n}) UNWIND $deeds AS did
                MATCH (d:Deed {id:did}) CREATE (fl)-[:POINTS_AT]->(d)""",
-            {"n": i, "deeds": f["deeds"] or ["__none__"]},
+            {"seq": seq, "n": f["n"], "deeds": f["deeds"] or ["__none__"]},
         )

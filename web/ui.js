@@ -122,3 +122,14 @@ export function mark() {
     '<path d="M11 17.8 21 22.4" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="3 2.5"/></svg>';
   return s;
 }
+
+// "What the papers cover": rows from plottwist/queries/coverage.cypher. Decides nothing.
+export const COVERAGE_LABEL = { supplied: "Supplied", partial: "Gaps", not_supplied: "Not supplied",
+                                unverified: "Not verified", not_needed: "Not needed" };
+export const isGap = (c) => ["partial", "not_supplied", "unverified"].includes(c.status);   // worth asking about; never a finding
+export function coverageList(rows) {
+  return el("ul", { class: "coverage" }, ...rows.map((c) => el("li", { class: `cov-${c.status}` },
+    el("span", { class: "cov-status" }, COVERAGE_LABEL[c.status] || c.status),
+    el("span", { class: "cov-text" }, el("b", {}, c.area), " ", c.detail,
+      c.ask && isGap(c) ? el("span", { class: "cov-ask" }, `Ask for: ${c.ask}`) : null))));
+}

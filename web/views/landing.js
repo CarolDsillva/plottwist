@@ -32,11 +32,12 @@ export async function renderLanding(root, app) {
       el("a", { href: "#/demo", class: "pill" }, "Watch the demo")),
 
     el("header", { class: "hero" },
-      el("p", { class: "hero-kicker" }, mark(), "Land paper checks, built on Relate"),
+      el("p", { class: "hero-kicker" }, mark(), "Chain-of-title checks, built on Relate"),
       el("h1", {}, el("span", {}, "Find the broken link"), el("br"), "before you pay for land."),
       el("p", { class: "hero-sub" },
-        "Plot Twist turns a seller's documents into a graph and checks every link in Cypher. " +
-        "It shows exactly which paper breaks the chain, and the page it came from."),
+        "A graph-powered due diligence engine for land. It rebuilds the ownership history from the " +
+        "facts in a seller's papers, checks every link with fixed Cypher rules, and shows which document " +
+        "breaks the chain and the page it came from."),
       el("div", { class: "hero-ctas" },
         el("a", { href: "#/demo", class: "btn primary big" }, "Start the step-by-step demo"),
         el("a", { href: "#/cases", class: "btn ghost big" }, "Check a case yourself")),
@@ -74,6 +75,21 @@ export async function renderLanding(root, app) {
           el("p", {}, "The command line writes the graph and every check it ran into one packet.rl file. " +
             "An AI assistant can read it through a read-only MCP server, but never change it.")))),
 
+    el("section", { class: "l-section", id: "scope" },
+      el("h2", {}, "What it does today, and what it doesn't"),
+      el("p", { class: "l-lede" }, "A clean result is only as good as the papers behind it, so here is exactly where the line is."),
+      el("ul", { class: "scope" },
+        el("li", { class: "yes" }, el("strong", {}, "Type in the facts from the papers"),
+          el("span", {}, "People, parcels, documents, deaths and heirs, each pointing at its source page. Forms check every reference.")),
+        el("li", { class: "yes" }, el("strong", {}, "Import or export a case as JSON"),
+          el("span", {}, "The same file the command line and the MCP server read.")),
+        el("li", { class: "yes" }, el("strong", {}, "Check every link and say what's missing"),
+          el("span", {}, "Nine Cypher checks, plus a list of what the papers leave out: no death records, an heir list nobody can confirm is complete, history before the oldest document.")),
+        el("li", { class: "no" }, el("strong", {}, "Read scans or PDFs"),
+          el("span", {}, "Not yet. A person reads the papers and enters the facts. Plot Twist never guesses a fact it wasn't given.")),
+        el("li", { class: "no" }, el("strong", {}, "Apply each country's property law"),
+          el("span", {}, "Region packs (India, US, Kenya) change the words, parcel formats and name clues. The checks themselves are the same everywhere: chain-of-title consistency, not legal validation.")))),
+
     el("section", { class: "l-section", id: "checks" },
       el("div", { class: "big-figure" },
         el("p", { class: "big-num" }, String(CHECKS.length)),
@@ -84,8 +100,8 @@ export async function renderLanding(root, app) {
         el("li", {}, el("span", { class: "rule" }, id), el("strong", {}, name), el("span", {}, what))))),
 
     el("section", { class: "l-cta" },
-      el("h2", {}, "Watch it catch a seller who died years ago."),
-      el("p", {}, "One example case, step by step, with the live graph at every step."),
+      el("h2", {}, "Watch it find the heir who never signed."),
+      el("p", {}, "One fictional family plot in Karnataka, step by step, with the live graph at every step."),
       el("div", { class: "hero-ctas" },
         el("a", { href: "#/demo", class: "btn primary big" }, "Start the demo"),
         el("a", { href: "#/cases", class: "btn ghost big" }, "Browse every case"))),

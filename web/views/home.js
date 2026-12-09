@@ -41,9 +41,12 @@ export async function renderHome(root, app) {
   root.replaceChildren(el("div", { class: "home" },
     el("section", { class: "home-intro" },
       el("h2", {}, "Check a seller's papers before you pay"),
-      el("p", {}, "Plot Twist loads every document into a graph in your browser (Relate, running as " +
-        "WebAssembly) and walks the chain link by link with fixed Cypher rules. It shows the link " +
+      el("p", {}, "Plot Twist loads the facts from every document into a graph in your browser (Relate, " +
+        "running as WebAssembly) and walks the chain link by link with fixed Cypher rules. It shows the link " +
         "that breaks, and the page it came from."),
+      el("p", { class: "hint" }, "You enter the facts from the papers (or import a case as JSON); Plot Twist " +
+        "does not read scans or PDFs. Region packs change the words and name clues, not the law: the same " +
+        "checks run in every region."),
       el("label", { class: "region-pick" }, "Where is the land?", picker),
       el("p", { class: "hint" }, `Document names, parcel numbers (${region.terms.parcel_id}) and name clues follow ${region.name}.`)),
 
