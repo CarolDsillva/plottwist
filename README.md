@@ -5,7 +5,33 @@ diligence engine for land: it rebuilds the ownership history from the facts in a
 papers, traces every transfer with deterministic Cypher checks running on Relate, and
 explains each broken link with the documents and source pages behind it.
 
-**Live demo:** https://caroldsillva.github.io/plottwist/web/ (runs in your browser, nothing uploaded)
+**Live demo:** https://caroldsillva.github.io/plottwist/ (runs in your browser, nothing to install, nothing uploaded)
+
+### For judges: a 2-minute path
+
+1. **Open the live demo** and press **Watch the product demo**. Nine steps on one fictional Indian
+   case: Relate builds the graph in your browser, the same-person matcher runs, the 9 Cypher checks
+   run, and the broken link lights up (an heir who never signed). Each step shows the exact Cypher.
+2. **Open the full case** from the last step. The tabs are Overview, Ownership history, Findings,
+   Evidence, Graph and Report. Each finding answers *What happened? Why does it matter? What evidence
+   supports this? What should I investigate next?* Switch on **Technical mode** in the header to see
+   the Cypher, the graph nodes and the query timings everywhere.
+3. **See it at scale:** on the landing page, **Open the village graph**. A fictional village with
+   205 documents and 214 people becomes about 790 nodes and 1,000 relationships in Relate; the same
+   checks find the five planted problems among the honest sales.
+4. **Try your own:** **Start a property check** walks through four steps (property, ownership
+   history, evidence, review and run). Change a date or a signature and the verdict changes.
+
+Prefer the command line? `pip install -e .` then `plottwist check packets/in-heir-missing`
+(see [Try it](#try-it)).
+
+### Who uses it, and how long it takes
+
+A buyer about to pay for land, or the lawyer or agent helping them. They type in the facts from the
+copies the seller hands over: who transferred the land to whom, when, deaths, heirs, powers of
+attorney and loans. As a rough guide, a plot with 5 to 10 papers takes 15 to 30 minutes to enter.
+After that, every change is checked again in under a second, and the result is a short list of
+questions to put to the seller before any money moves.
 
 > **All sample data is fictional.** Every place, person and parcel number in this
 > repo is made up. **Plot Twist is not legal advice.** It only checks the papers it is
@@ -87,21 +113,38 @@ python -m http.server 8000
 # open http://localhost:8000/web/
 ```
 
-The landing page shows how Plot Twist uses Relate, with a graph that Relate builds in your
-browser as the page opens. **Start the step-by-step demo** walks through one fictional case
-(a vacant lot "sold" by a man who died in 2021). Each step shows what Relate just added to the
-live graph and the exact Cypher it ran, ending on the broken link and the verdict. You move
-with the Next and Back buttons or the arrow keys. Nothing advances on a timer.
+The landing page explains the product and shows a graph that Relate builds in your browser as the
+page opens. **Watch the product demo** walks through one fictional Indian case (an owner dies and one
+of the two listed heirs never signs, yet the plot is sold). Each step shows what Relate just added to
+the live graph and the exact Cypher it ran, ending on the broken link and the verdict. Move with Next
+and Back or the arrow keys; **Play** advances on its own, and **Skip to findings** jumps ahead.
 
-**Cases** asks where the land is (United States, India or Kenya) and offers that
-region's sample cases, a whole fictional village of 200+ documents, or **Start a new case**
-to type in a seller's papers yourself. In a case you can:
+**Start a property check** is a four-step guided form:
 
-- see every document as a graph, and click a finding to light up its broken link;
-- search for a person or parcel (misspellings too), and open a parcel's history and deed chain;
-- add, edit or delete a document, a death record or an heir: the checks re-run on every change;
-- answer "are these the same person?" questions; your answer is stored in the graph;
-- export the case as JSON, import one, and print a report.
+1. **Property:** the plot number, place and area. Names and number formats follow the region
+   (India, United States or Kenya).
+2. **Ownership history:** people, documents in date order, deaths, heirs, and the sale you are
+   being offered. **Split a plot** records land that was divided, so check R4 can add up the pieces.
+3. **Evidence:** the text each fact comes from, with an edit action on every page.
+4. **Review and run:** what is entered, what is missing, the coverage of the papers, and the verdict.
+
+Every step is checked before it saves, and you can stop and continue later. **Import a case
+(JSON)** is the advanced route.
+
+A case opens in six tabs:
+
+- **Overview:** property, region, verdict, the 9 checks and their state, the number of findings,
+  and the sections of the papers that need confirmation;
+- **Ownership history:** the timeline of documents, with "date unavailable" where a date is missing;
+- **Findings:** each finding with its steps, source pages and next questions. Technical details
+  (rule, Cypher, nodes, missing links) can be expanded, and "same person?" questions are answered here;
+- **Evidence:** cards for people, documents, plots and source pages, each with add, edit and remove;
+- **Graph:** the whole case, with zoom, fit, reset, search, show connected and a details panel;
+- **Report:** a printable one-file report.
+
+**My investigations** lists your saved cases, the region's sample cases and the village. You can
+also export any case as JSON. The **Technical view** lists every query Relate ran for the open case,
+timed, plus how to reach the same graph from the CLI and MCP.
 
 Cases are saved in your browser's own storage (OPFS), so a refresh doesn't lose them.
 Everything runs on Relate's WebAssembly build. Nothing is uploaded.

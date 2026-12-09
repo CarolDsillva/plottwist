@@ -22,6 +22,7 @@ export async function renderLanding(root, app) {
   const heroNote = el("p", { class: "hero-note" }, "Relate is building the example graph in your browser…");
   const loadSnippet = el("pre", { class: "code" }, "…");
   const loadStat = el("p", { class: "tile-stat" }, "");
+  const village = app.samples.find((x) => x.big);
   const example = el("div", { class: "example-finding" }, el("p", { class: "hint" }, "Running the example case…"));
 
   // On small screens the links fold into a Menu button; the main call to action stays visible.
@@ -74,6 +75,9 @@ export async function renderLanding(root, app) {
         "your documents, but you'll need to enter the relevant information manually. Each paper can look fine on its " +
         "own; the problem usually sits between two of them, like a sale signed after the owner died, or an heir who " +
         "never agreed."),
+      el("p", { class: "l-lede" }, el("strong", {}, "Who types it in: "), "the buyer, or their lawyer or agent, from the " +
+        "copies the seller hands over. As a rough guide, a plot with 5 to 10 papers takes 15 to 30 minutes to enter; " +
+        "after that every change is re-checked in under a second."),
       el("ul", { class: "need-list" },
         el("li", {}, el("strong", {}, "To start"), el("span", {}, "Which plot it is, and who is offering to sell it to you")),
         el("li", {}, el("strong", {}, "From the seller"), el("span", {}, "The deeds they show you: sale, gift, partition or inheritance papers")),
@@ -86,6 +90,16 @@ export async function renderLanding(root, app) {
       el("h2", {}, "What a finding looks like"),
       el("p", { class: "l-lede" }, "This is a real result from the checks, run just now on a fictional example case."),
       example),
+
+    village ? el("section", { class: "l-section", id: "village" },
+      el("h2", {}, "Now the same checks on a whole village"),
+      el("p", { class: "l-lede" }, `The example above is small on purpose. This fictional village has ${village.documents} ` +
+        `documents and ${village.people} people, with misspelt names, look-alikes who are different people, and five ` +
+        "problems hidden among the honest sales. Relate loads all of it into one graph in your browser and runs the same " +
+        "9 checks."),
+      el("div", { class: "hero-ctas left" },
+        el("a", { href: `#/case/${village.id}/graph`, class: "btn primary big" }, "Open the village graph"),
+        el("a", { href: `#/case/${village.id}/findings`, class: "btn ghost big" }, "See what it found"))) : null,
 
     el("section", { class: "l-section", id: "how" },
       el("h2", {}, "How Plot Twist uses Relate"),

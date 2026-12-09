@@ -667,11 +667,15 @@ function drawGraph(app, rows, flag, scope) {
   graphFlag = flag;
   cy = cytoscape({ container, elements: buildElements(rows, app.region.deed_types), style: STYLE,
     layout: { name: "preset" }, wheelSensitivity: 0.25, minZoom: 0.15, maxZoom: 2.5 });
-  cy.nodes().forEach((n) => n.data("home", { ...n.position() }));
   const pages = document.getElementById("show-pages");
   showPages(cy, pages.checked);
   pages.onchange = (e) => cy && showPages(cy, e.target.checked);
-  cy.fit(undefined, 40);
+  // A big graph (the village) doesn't fit the timeline rows: lay it out as a network instead,
+  // so each plot's family of documents and people clusters together. Drawing only.
+  if (nodes > BIG) cy.elements(":visible").layout({ name: "cose", animate: false, randomize: true,
+    nodeRepulsion: () => 6000, idealEdgeLength: () => 40, gravity: 40, componentSpacing: 30, numIter: 1500, fit: false }).run();
+  cy.nodes().forEach((n) => n.data("home", { ...n.position() }));
+  cy.fit(cy.elements(":visible"), 40);
   cy.on("tap", "node", (e) => showNode(app, e.target));
   cy.on("tap", (e) => {
     if (e.target !== cy) return;

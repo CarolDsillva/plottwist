@@ -713,3 +713,4 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .cov-key dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .8rem; margin: .5rem 0 0; }
 .cov-key dt { font-weight: 600; white-space: nowrap; }
 .cov-key dd { margin: 0; color: var(--muted); }
+.hero-ctas.left { justify-content: flex-start; margin-top: 1.2rem; }
