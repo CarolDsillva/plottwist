@@ -1,5 +1,7 @@
 // Plot Twist in the browser. Routes:
-//   #/                         home (pick a region, a sample case, the village, or your own case)
+//   #/                         landing page (what Plot Twist does and how it uses Relate)
+//   #/demo/<step>              the guided demo on one example case, with the live graph
+//   #/cases                    pick a region, a sample case, the village, or your own case
 //   #/case/<id>                a case: verdict, findings, graph
 //   #/case/<id>/finding/<n>    ... with finding n lit up
 //   #/case/<id>/plot/<parcel>  ... with one plot's history and deed-chain graph
@@ -11,10 +13,12 @@
 // from scratch and runs the same Cypher rule files as the CLI. Nothing is uploaded anywhere.
 import { RULE_FILES, PARTY_SEARCH, parcelLabel, validateCase } from "./engine.js";
 import { $, el, index, download } from "./ui.js";
-import { saveCase, loadCase, lastCaseId, deleteCase } from "./store.js";
+import { saveCase, loadCase, deleteCase } from "./store.js";
 import { renderHome } from "./views/home.js";
 import { renderCase } from "./views/case.js";
 import { renderReport } from "./views/report.js";
+import { renderLanding } from "./views/landing.js";
+import { renderDemo } from "./views/demo.js";
 
 const root = $("app");
 const status = $("status");
@@ -51,7 +55,26 @@ const app = {
   view: { kind: "case" },
   selected: null,       // index of the selected finding
 
-  labelOf(c) { return c ? parcelLabel(this.region, c.parcel_id, c.place) : "?"; },
+  labelOf(c) { return this.labelOfIn(this.region, c); },
+  labelOfIn(region, c) { return c ? parcelLabel(region, c.parcel_id, c.place) : "?"; },
+  traced: {},           // sample id -> {facts, region, result} with every query recorded
+
+  // Run a sample case with every query recorded (the landing page and the guided demo show
+  // them). The result is kept, so moving between the two doesn't rebuild it.
+  async traceCase(id) {
+    if (!this.traced[id]) {
+      this.traced[id] = (async () => {
+        const facts = await (await fetchText(`../packets/${id}/facts.json`)).json();
+        const region = this.regions[facts.region];
+        const { result } = await ask({ type: "check", facts, region, trace: true });
+        // The worker's open graph is now this sample, not the open case: check it again on return.
+        this.result = null;
+        return { facts, region, result };
+      })();
+      this.traced[id].catch(() => delete this.traced[id]);
+    }
+    return this.traced[id];
+  },
   defaultPlace() { return this.case.facts.parcels[0]?.place || ""; },
   go(hash) { if (location.hash === hash) route(); else location.hash = hash; },
 
@@ -198,9 +221,16 @@ async function openCase(id) {
   await app.check(c);
 }
 
+// The landing page and the demo fill the window without the app's header and status bar.
+function setLayout(kind) { document.body.classList.toggle("full", kind === "full"); }
+
 // ---- Router ----
+let lastTop = null;
 async function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  if (parts[0] !== lastTop) window.scrollTo(0, 0);   // a new screen starts at the top
+  lastTop = parts[0];
+  setLayout("app");
   try {
     if (parts[0] === "case" && parts[1]) {
       await openCase(parts[1]);
@@ -209,19 +239,28 @@ async function route() {
       app.selected = kind === "finding" ? Number(arg) - 1 : null;
       renderCase(root, app);
       document.title = `${app.case.title}: Plot Twist`;
+    } else if (parts[0] === "demo") {
+      setLayout("full");
+      await renderDemo(root, app, Number(parts[1]) || 1);
+      return;
     } else if (parts[0] === "report" && parts[1]) {
       await openCase(parts[1]);
       renderReport(root, app);
       document.title = `Report: ${app.case.title}`;
-    } else {
+    } else if (parts[0] === "cases") {
       await renderHome(root, app);
       document.title = "Plot Twist: check a seller's land papers";
       setStatus("Everything runs in this browser on Relate (WebAssembly). Nothing is uploaded.");
+    } else {
+      setLayout("full");
+      document.title = "Plot Twist: find the broken link before you pay for land";
+      await renderLanding(root, app);
+      return;
     }
   } catch (err) {
     setStatus(err.message, true);
     root.replaceChildren(el("div", { class: "home" }, el("h2", {}, "That didn't work"),
-      el("p", {}, err.message), el("p", {}, el("a", { href: "#/" }, "Back to all cases"))));
+      el("p", {}, err.message), el("p", {}, el("a", { href: "#/cases" }, "Back to all cases"))));
   }
 }
 
@@ -239,11 +278,8 @@ async function start() {
   }));
   app.ruleText.R6 = "// The matcher's candidate search on Relate's full-text index (web/engine.js):\n" +
     PARTY_SEARCH + "\n\n" + app.ruleText.R6;
-  // First visit: home. Later visits: reopen the last case, so a refresh loses nothing.
-  if (!location.hash) {
-    const last = lastCaseId();
-    location.replace(last ? `#/case/${encodeURIComponent(last)}` : "#/");
-  }
+  // No hash: the landing page. (A refresh keeps the hash, so an open case stays open.)
+  if (!location.hash) location.replace("#/");
   window.addEventListener("hashchange", route);
   await route();
 }

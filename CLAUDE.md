@@ -61,9 +61,13 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
 - `regions/{us,in,ke}.json`: region packs. ALL local words, parcel-label formats, area units and
   name clues live here; rules use neutral terms (owner, parcel_id, POA, Lien, heir). Test enforces it.
 - `scripts/casekit.py` (writes cases + pages with the banner), `make_samples.py`, `make_village.py`
-- `web/`: the browser app, no install. Hash routes: `#/` home (region picker, samples, village,
-  new case, saved cases, import), `#/case/<id>[/finding/<n>|/plot/<id>|/person/<id>]`, `#/report/<id>`.
-  `app.js` (state, router, commit = validate -> re-check in worker -> save), `views/{home,case,forms,report}.js`,
+- `web/`: the browser app, no install. Hash routes: `#/` landing page (how Relate is used, live hero graph),
+  `#/demo/<step>` guided demo on `us-impersonated-seller` (replays the recorded queries on the live graph;
+  steps move only on Next/Back/arrow keys, the screen never scrolls), `#/cases` (region picker, samples,
+  village, new case, saved cases, import), `#/case/<id>[/finding/<n>|/plot/<id>|/person/<id>]`, `#/report/<id>`.
+  `app.js` (state, router, commit = validate -> re-check in worker -> save, `traceCase`),
+  `views/{landing,demo,home,case,forms,report}.js`. `checkOpen(..., trace=true)` also returns every query run
+  (`{load, match, rules}`); `parity.mjs --trace` exposes it to the tests. Dark theme; the report stays light for print.
   `store.js` (case JSON in OPFS, localStorage fallback), `ui.js` (DOM helpers, region words),
   `graph.js` (Cytoscape, vendored MIT), `worker.js` (relate-wasm; keeps the last graph open for search),
   `engine.js` = loader + matcher + validateCase + search, ported 1:1 from Python. Same rule files.

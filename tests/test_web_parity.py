@@ -157,3 +157,20 @@ def test_browser_and_python_agree_after_same_person_answers(tmp_path):
     assert js["flags"] == py["flags"] and js["graph"] == py["graph"] and js["verdict"] == py["verdict"]
     rels = {g["rel"] for g in py["graph"] if g["kind"] == "edge"}
     assert {"SAME_AS", "NOT_SAME"} <= rels
+
+
+@needs_node
+def test_tracing_the_demo_case_changes_nothing_and_records_every_query():
+    """The guided demo replays the queries Relate ran. Recording them must not change the
+    answer, and every rule file must show up once, in order."""
+    facts = ROOT / "packets" / "us-impersonated-seller" / "facts.json"
+    run = lambda *extra: json.loads(subprocess.run(["node", str(WEB / "parity.mjs"), str(facts), *extra],
+                                                   capture_output=True, text=True, check=True, cwd=WEB).stdout)
+    plain, traced = run(), run("--trace")
+    assert traced["flags"] == plain["flags"] and traced["verdict"] == plain["verdict"] == "STOP"
+    trace = traced["trace"]
+    rule_texts = [p.read_bytes().decode("utf-8") for p in sorted(RULES_DIR.glob("*.cypher"))]   # as served: CRLF kept
+    assert [q["query"] for q in trace["rules"]] == rule_texts
+    assert any("CREATE (d:Deed" in q["query"] for q in trace["load"])
+    assert any("FULLTEXT INDEX party_name" in q["query"] for q in trace["match"])
+    assert all(q["ms"] >= 0 for part in trace.values() for q in part)

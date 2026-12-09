@@ -1,7 +1,8 @@
 // Runs Relate (WebAssembly) off the main thread.
-//   {type:"check", facts, region}  -> {ok, result}   builds a fresh in-memory graph and runs
-//                                                    every rule; the graph stays open
-//   {type:"search", text}          -> {ok, hits}     searches the graph from the last check
+//   {type:"check", facts, region, trace?} -> {ok, result}  builds a fresh in-memory graph and runs
+//                                           every rule; the graph stays open. trace: also return
+//                                           every query that ran (the guided demo shows them)
+//   {type:"search", text}                 -> {ok, hits}    searches the graph from the last check
 // Each check rebuilds the graph from the case JSON, so an edit can never leave stale data.
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
 import { RULE_FILES, checkOpen, searchCase } from "./engine.js";
@@ -25,7 +26,7 @@ self.onmessage = async ({ data }) => {
       const { rules, chainQuery, graphQuery } = await ready;
       if (db) db.free();
       db = new RelateDb();
-      self.postMessage({ ok: true, result: checkOpen(db, data.facts, data.region, rules, chainQuery, graphQuery) });
+      self.postMessage({ ok: true, result: checkOpen(db, data.facts, data.region, rules, chainQuery, graphQuery, !!data.trace) });
     } else if (data.type === "search") {
       self.postMessage({ ok: true, hits: db ? searchCase(db, data.text) : [] });
     } else {

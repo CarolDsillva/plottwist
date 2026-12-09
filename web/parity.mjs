@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
-import { RULE_FILES, checkPacket, validateCase } from "./engine.js";
+import { RULE_FILES, checkPacket, checkOpen, validateCase } from "./engine.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const wasm = join(here, "vendor", "relate-wasm", "relate_bg.wasm");
@@ -21,4 +21,8 @@ const rules = RULE_FILES.map((f) => [f, readFileSync(join(here, "..", "plottwist
 const query = (f) => readFileSync(join(here, "..", "plottwist", "queries", f), "utf8");
 const chainQuery = query("chain.cypher");
 const graphQuery = query("graph.cypher");
+if (process.argv[3] === "--trace") {             // with every query recorded (the guided demo uses this)
+  process.stdout.write(JSON.stringify(checkOpen(new RelateDb(), facts, region, rules, chainQuery, graphQuery, true)));
+  process.exit(0);
+}
 process.stdout.write(JSON.stringify(checkPacket(RelateDb, facts, region, rules, chainQuery, graphQuery)));

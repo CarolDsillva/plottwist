@@ -29,9 +29,14 @@ export const VERDICT_NOTE = {
 };
 
 // db: a RelateDb from @relate/relate-wasm. Returns rows, or throws on an engine error.
+// When set, every query run is recorded as {query, rows, ms} (the guided demo shows them).
+let tracer = null;
+
 function run(db, query, params) {
+  const t0 = tracer ? performance.now() : 0;
   const env = JSON.parse(db.execute(query, params ? JSON.stringify(params) : null));
   if (env.error) throw new Error(env.error);
+  if (tracer) tracer.push({ query, rows: env.rows.length, ms: performance.now() - t0 });
   return env.rows;
 }
 
@@ -312,6 +317,11 @@ export function writeMatches(db, suggestions) {
 // Port of checks.run_checks(). rules: [[fileName, cypherText], ...] in RULE_FILES order.
 export function runChecks(db, rules, region) {
   writeMatches(db, suggestMatches(db, region));
+  return runRules(db, rules);
+}
+
+// Runs the rule files only (the matcher has already written its MAYBE_SAME edges).
+function runRules(db, rules) {
   const flags = [];
   for (const [name, text] of rules) {
     const stem = name.replace(/\.cypher$/, "");
@@ -349,12 +359,25 @@ export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQue
 }
 
 // Same as checkPacket, on a db the caller owns (the worker keeps it open for searching).
-export function checkOpen(db, facts, region, rules, chainQuery, graphQuery) {
+// trace: also return every query that ran, in order, split into load / match / rules.
+export function checkOpen(db, facts, region, rules, chainQuery, graphQuery, trace = false) {
   const started = Date.now();
-  loadFacts(db, facts, region);
-  const flags = runChecks(db, rules, region);
-  return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
-           chain: run(db, chainQuery), graph: run(db, graphQuery), ms: Date.now() - started };
+  const log = trace ? { load: [], match: [], rules: [] } : null;
+  try {
+    tracer = log && log.load;
+    loadFacts(db, facts, region);
+    tracer = log && log.match;
+    writeMatches(db, suggestMatches(db, region));
+    tracer = log && log.rules;
+    const flags = runRules(db, rules);
+    tracer = null;
+    const result = { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
+                     chain: run(db, chainQuery), graph: run(db, graphQuery), ms: Date.now() - started };
+    if (log) result.trace = log;
+    return result;
+  } finally {
+    tracer = null;
+  }
 }
 
 // Search box: Relate's full-text index for whole (misspelt) words, plus plain substring

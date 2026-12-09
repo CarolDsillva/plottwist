@@ -3,8 +3,8 @@
 // the Cypher rules (flag.nodes, flag.missing). Nothing here decides anything.
 
 export const LABEL_COLOUR = {
-  Party: "#3a6a98", Deed: "#b07d2b", Parcel: "#4c8558",
-  Event: "#6d5a80", Offer: "#1e2b45", SourcePage: "#8a948d",
+  Party: "#7fb2e5", Deed: "#e3b55b", Parcel: "#8fd3a8",
+  Event: "#b9a3e0", Offer: "#f2f5f3", SourcePage: "#6f7a75",
 };
 
 const STEP = 170;   // gap between documents on the time axis
@@ -80,10 +80,10 @@ export const STYLE = [
   { selector: "node", style: {
     "background-color": (n) => LABEL_COLOUR[n.data("label")] || "#888",
     label: "data(caption)", "text-wrap": "wrap", "text-max-width": 110,
-    "font-family": "system-ui, sans-serif", "font-size": 12, color: "#1e2b45",
+    "font-family": "Geist, Segoe UI, system-ui, sans-serif", "font-size": 12, color: "#dfe7e2",
     "text-valign": "bottom", "text-margin-y": 6, width: 34, height: 34,
-    "border-width": 2, "border-color": "#fff",
-    "text-background-color": "#eef1ec", "text-background-opacity": 0.85, "text-background-padding": 2,
+    "border-width": 2, "border-color": "#070a09",
+    "text-background-color": "#070a09", "text-background-opacity": 0.8, "text-background-padding": 2,
   } },
   { selector: "node[label = 'Deed']", style: { shape: "round-rectangle", width: 46, height: 30 } },
   { selector: "node[label = 'Parcel']", style: { shape: "round-hexagon", width: 44, height: 40 } },
@@ -91,35 +91,35 @@ export const STYLE = [
   { selector: "node[label = 'Offer']", style: { shape: "star", width: 44, height: 44 } },
   { selector: "node[label = 'SourcePage']", style: { shape: "rectangle", width: 18, height: 24, "font-size": 10 } },
   { selector: "edge", style: {
-    width: 1.5, "line-color": "#9aa6a0", "target-arrow-color": "#9aa6a0",
+    width: 1.5, "line-color": "#3d4f48", "target-arrow-color": "#3d4f48",
     "target-arrow-shape": "triangle", "arrow-scale": 0.8, "curve-style": "bezier",
-    label: "data(rel)", "font-size": 9, color: "#5d6a64", "text-rotation": "autorotate",
-    "text-background-color": "#eef1ec", "text-background-opacity": 1, "text-background-padding": 1,
+    label: "data(rel)", "font-size": 9, color: "#7d8d86", "text-rotation": "autorotate",
+    "text-background-color": "#070a09", "text-background-opacity": 1, "text-background-padding": 1,
   } },
   { selector: ".page", style: { display: "none" } },
   { selector: ".page.shown", style: { display: "element" } },
-  { selector: "node:selected", style: { "border-color": "#1e2b45", "border-width": 3 } },
+  { selector: "node:selected", style: { "border-color": "#9fe2c0", "border-width": 3 } },
   { selector: ".faded", style: { opacity: 0.14 } },
-  { selector: "node.hit", style: { "border-color": "#c0262d", "border-width": 4 } },
+  { selector: "node.hit", style: { "border-color": "#ff6b5e", "border-width": 4 } },
   { selector: "edge.hit", style: {
-    width: 3.5, "line-color": "#c0262d", "target-arrow-color": "#c0262d", color: "#c0262d" } },
+    width: 3.5, "line-color": "#ff6b5e", "target-arrow-color": "#ff6b5e", color: "#ff6b5e" } },
   { selector: "edge.missing", style: {
-    width: 3, "line-style": "dashed", "line-dash-pattern": [8, 5], "line-color": "#c0262d",
-    "target-arrow-shape": "tee", "target-arrow-color": "#c0262d",
-    label: "data(rel)", color: "#c0262d", "font-size": 12, "font-weight": 700,
+    width: 3, "line-style": "dashed", "line-dash-pattern": [8, 5], "line-color": "#ff6b5e",
+    "target-arrow-shape": "tee", "target-arrow-color": "#ff6b5e",
+    label: "data(rel)", color: "#ff6b5e", "font-size": 12, "font-weight": 700,
     // arc away from the straight line, so it never hides the solid edges or the nodes it joins
     "curve-style": "unbundled-bezier", "control-point-distances": (e) => {
       // bow out in proportion to length, so a long arc clears the documents in between
       const a = e.source().position(), b = e.target().position();
       return [-Math.max(70, 0.4 * Math.hypot(a.x - b.x, a.y - b.y))];
     }, "control-point-weights": [0.5],
-    "text-rotation": "none", "text-background-color": "#fff", "text-background-opacity": 1,
-    "text-background-padding": 3, "text-border-color": "#c0262d", "text-border-width": 1,
+    "text-rotation": "none", "text-background-color": "#1a0c0b", "text-background-opacity": 1,
+    "text-background-padding": 3, "text-border-color": "#ff6b5e", "text-border-width": 1,
     "text-border-opacity": 1,
   } },
   { selector: "node.ghost", style: {
-    "background-opacity": 0, "border-style": "dashed", "border-color": "#c0262d", "border-width": 2,
-    shape: "round-rectangle", width: 46, height: 30, color: "#c0262d",
+    "background-opacity": 0, "border-style": "dashed", "border-color": "#ff6b5e", "border-width": 2,
+    shape: "round-rectangle", width: 46, height: 30, color: "#ff6b5e",
     label: "data(caption)", "font-size": 11, "text-valign": "bottom", "text-margin-y": 4,
     "text-wrap": "wrap",
   } },

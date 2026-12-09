@@ -110,3 +110,15 @@ export function download(name, text) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 }
+
+// The Plot Twist mark: two linked documents and one broken link. Fixed markup, no user text.
+export function mark() {
+  const s = document.createElement("span");
+  s.className = "mark";
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<svg viewBox="0 0 32 32" width="22" height="22"><circle cx="7" cy="16" r="4.5" fill="currentColor"/>' +
+    '<circle cx="25" cy="8" r="4.5" fill="currentColor" opacity=".55"/><circle cx="25" cy="24" r="4.5" fill="#ff6b5e"/>' +
+    '<path d="M11 14.2 21 9.6" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M11 17.8 21 22.4" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="3 2.5"/></svg>';
+  return s;
+}

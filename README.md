@@ -59,7 +59,13 @@ python -m http.server 8000
 # open http://localhost:8000/web/
 ```
 
-The first screen asks where the land is (United States, India or Kenya) and offers that
+The landing page shows how Plot Twist uses Relate, with a graph that Relate builds in your
+browser as the page opens. **Start the step-by-step demo** walks through one fictional case
+(a vacant lot "sold" by a man who died in 2021). Each step shows what Relate just added to the
+live graph and the exact Cypher it ran, ending on the broken link and the verdict. You move
+with the Next and Back buttons or the arrow keys. Nothing advances on a timer.
+
+**Cases** asks where the land is (United States, India or Kenya) and offers that
 region's sample cases, a whole fictional village of 200+ documents, or **Start a new case**
 to type in a seller's papers yourself. In a case you can:
 
