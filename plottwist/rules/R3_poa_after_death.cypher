@@ -21,4 +21,10 @@ RETURN 'R3' AS rule, 'high' AS severity,
    agent.name + ' still used it to sell (' + toString(sale.date) + ')'] AS steps,
   [x IN [gp.id, dp.id, rp.id, sp.id] WHERE x IS NOT NULL] AS pages,
   [x IN [gpa.id, rev.id, sale.id] WHERE x IS NOT NULL] AS deeds,
+  [x IN [pr.id, agent.id, gpa.id, sale.id, rev.id] +
+     CASE WHEN death.date IS NOT NULL AND sale.date >= death.date THEN [death.id] ELSE [] END
+   WHERE x IS NOT NULL] AS nodes,
+  // the power ended (death or cancellation) before it was used for this sale
+  [{from: CASE WHEN death.date IS NOT NULL AND sale.date >= death.date THEN death.id ELSE rev.id END,
+    to: sale.id, label: 'power had already ended'}] AS missing,
   'Ask the seller for a sale deed signed by the owner while alive, or signed by all legal heirs.' AS question

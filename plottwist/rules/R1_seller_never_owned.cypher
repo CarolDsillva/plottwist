@@ -19,4 +19,6 @@ RETURN 'R1' AS rule, 'high' AS severity,
    s.name + ' sold it anyway (' + toString(sale.date) + ')'] AS steps,
   [x IN [cp.id, sp.id] WHERE x IS NOT NULL] AS pages,
   [sale.id] AS deeds,
+  [s.id, sale.id, c.id] AS nodes,
+  [{from: c.id, to: s.id, label: 'no document gives it to them'}] AS missing,
   'Ask for the document that made ' + s.name + ' the owner.' AS question

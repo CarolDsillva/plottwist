@@ -81,7 +81,7 @@ def load(packet_dir: str | Path, store_path: str | Path | None = None):
     deaths = [{**d.model_dump(), "date": _iso(d.date)} for d in packet.deaths]
     x("""UNWIND $rows AS r
          MATCH (p:Party {id:r.party}) MATCH (s:SourcePage {id:r.page})
-         CREATE (p)-[:DIED_ON]->(e:Event {type:'Death', date:date(r.date)})-[:CITED_IN]->(s)""",
+         CREATE (p)-[:DIED_ON]->(e:Event {id:'death:' + r.party, type:'Death', date:date(r.date)})-[:CITED_IN]->(s)""",
       {"rows": deaths})
 
     x("""UNWIND $rows AS r
@@ -90,7 +90,7 @@ def load(packet_dir: str | Path, store_path: str | Path | None = None):
       {"rows": [h.model_dump() for h in packet.heirs]})
 
     x("""MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
-         CREATE (o:Offer {note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)""",
+         CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)""",
       {"seller": packet.proposed_sale.seller, "parcel": packet.proposed_sale.parcel})
     if packet.proposed_sale.page:
         x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",

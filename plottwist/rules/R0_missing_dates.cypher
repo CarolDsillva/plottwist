@@ -6,6 +6,8 @@ RETURN 'R0' AS rule, 'cant_check' AS severity,
   ['Date missing on ' + d.type + ' ' + coalesce(d.doc_no, d.id)] AS steps,
   [x IN [sp.id] WHERE x IS NOT NULL] AS pages,
   [d.id] AS deeds,
+  [d.id] AS nodes,
+  [] AS missing,
   'Ask for a copy that shows the registration date.' AS question
 UNION ALL
 // a death with no date: checks R3 (power of attorney) and R7 (heirs) can't run
@@ -16,4 +18,6 @@ RETURN 'R0' AS rule, 'cant_check' AS severity,
   ['Death of ' + p.name + ': date missing'] AS steps,
   [x IN [sp.id] WHERE x IS NOT NULL] AS pages,
   [] AS deeds,
+  [p.id, e.id] AS nodes,
+  [] AS missing,
   'Ask for the death certificate that shows the date of death.' AS question

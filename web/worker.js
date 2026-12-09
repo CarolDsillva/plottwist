@@ -14,13 +14,13 @@ const ready = (async () => {
     return res.text();
   };
   const rules = await Promise.all(RULE_FILES.map(async (f) => [f, await get(`rules/${f}`)]));
-  return { rules, chainQuery: await get("queries/chain.cypher") };
+  return { rules, chainQuery: await get("queries/chain.cypher"), graphQuery: await get("queries/graph.cypher") };
 })();
 
 self.onmessage = async ({ data }) => {
   try {
-    const { rules, chainQuery } = await ready;
-    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, rules, chainQuery) });
+    const { rules, chainQuery, graphQuery } = await ready;
+    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, rules, chainQuery, graphQuery) });
   } catch (err) {
     self.postMessage({ ok: false, error: String(err && err.message ? err.message : err) });
   }

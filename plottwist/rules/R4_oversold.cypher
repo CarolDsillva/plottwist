@@ -15,10 +15,11 @@ WITH p, s,
      count(x) AS plots,
      collect(x.label + ': ' + coalesce(toString(area), 'area missing') + ' sq ft (first sold ' + toString(first_sold) + ')') AS sold,
      collect(sale_pages) AS page_lists,
-     collect(sale_ids) AS id_lists
+     collect(sale_ids) AS id_lists,
+     collect(x.id) AS plot_ids
 WHERE total > p.extent_sqft OR (unknown > 0 AND plots > 1)
 OPTIONAL MATCH (p)-[:CITED_IN]->(pp:SourcePage)
-WITH p, s, total, unknown, sold, page_lists, pp,
+WITH p, s, total, unknown, sold, page_lists, pp, plot_ids,
      reduce(acc = [], l IN page_lists | acc + l) AS flat,
      reduce(acc = [], l IN id_lists | acc + l) AS deed_ids
 RETURN 'R4' AS rule,
@@ -30,4 +31,6 @@ RETURN 'R4' AS rule,
     ['Total sold by ' + s.name + ': ' + toString(total) + ' sq ft'] AS steps,
   [x IN [pp.id] + flat WHERE x IS NOT NULL] AS pages,
   deed_ids AS deeds,
+  [p.id, s.id] + plot_ids + deed_ids AS nodes,
+  [] AS missing,
   'Ask for a survey sketch showing where each plot sold out of ' + p.label + ' lies.' AS question

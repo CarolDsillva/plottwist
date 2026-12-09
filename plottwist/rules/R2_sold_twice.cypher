@@ -10,4 +10,6 @@ RETURN DISTINCT 'R2' AS rule, 'high' AS severity,
   ['First sale (' + toString(a.date) + ')', 'Second sale of the same land (' + toString(b.date) + ')'] AS steps,
   [x IN [ap.id, bp.id] WHERE x IS NOT NULL] AS pages,
   [a.id, b.id] AS deeds,
+  [s.id, a.id, b.id, c.id] AS nodes,
+  [] AS missing,
   'Ask who holds the first sale deed, and why the land was sold again.' AS question

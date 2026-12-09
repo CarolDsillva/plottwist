@@ -12,4 +12,7 @@ RETURN 'R5' AS rule, 'medium' AS severity,
   ['Mortgaged to ' + lender.name + ' (' + toString(m.date) + ')', 'No discharge document', 'Sold (' + toString(sale.date) + ')'] AS steps,
   [x IN [mp.id, sp.id] WHERE x IS NOT NULL] AS pages,
   [m.id, sale.id] AS deeds,
+  [lender.id, m.id, c.id, sale.id] AS nodes,
+  // to: null = there is no discharge document to point at
+  [{from: m.id, to: null, label: 'no discharge document'}] AS missing,
   "Ask for the bank's loan discharge letter." AS question

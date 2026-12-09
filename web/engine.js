@@ -93,12 +93,12 @@ export function loadFacts(db, facts) {
 
   x(`UNWIND $rows AS r
      MATCH (p:Party {id:r.party}) MATCH (s:SourcePage {id:r.page})
-     CREATE (p)-[:DIED_ON]->(e:Event {type:'Death', date:date(r.date)})-[:CITED_IN]->(s)`, { rows: p.deaths });
+     CREATE (p)-[:DIED_ON]->(e:Event {id:'death:' + r.party, type:'Death', date:date(r.date)})-[:CITED_IN]->(s)`, { rows: p.deaths });
   x(`UNWIND $rows AS r
      MATCH (h:Party {id:r.heir}) MATCH (o:Party {id:r.of}) MATCH (s:SourcePage {id:r.page})
      CREATE (h)-[:HEIR_OF {page:r.page}]->(o)`, { rows: p.heirs });
   x(`MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
-     CREATE (o:Offer {note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
+     CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
     { seller: p.proposed_sale.seller, parcel: p.proposed_sale.parcel });
   if (p.proposed_sale.page) {
     x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
@@ -147,7 +147,8 @@ export function checkSpellingVariants(db) {
          RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
                 toString(s1.date) AS d1, toString(s2.date) AS d2,
                 b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2,
-                s1.id AS s1, s2.id AS s2
+                s1.id AS s1, s2.id AS s2, x.id AS xid, y.id AS yid,
+                c1.id AS c1id, c2.id AS c2id, b1.id AS b1id, b2.id AS b2id
          ORDER BY d1 LIMIT 1`,
         { ps: pk.split("\u0000"), cs: ck.split("\u0000") });
       if (rows.length) {
@@ -162,16 +163,21 @@ export function checkSpellingVariants(db) {
                   `${r.y} side sold ${r.c2} to ${r.b2} (${r.d2})`],
           pages: [r.p1, r.p2].filter(Boolean),
           deeds: [r.s1, r.s2],
+          nodes: [r.xid, r.s1, r.b1id, r.c1id, r.yid, r.s2, r.b2id, r.c2id],
+          missing: [{ from: r.xid, to: r.yid, label: "same person?" },
+                    { from: r.c1id, to: r.c2id, label: "same land?" }],
           question: "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
         });
         return flags;
       }
     }
   }
-  for (const [na, nb] of partyPairs.values()) {
+  for (const [key, [na, nb]] of partyPairs) {
+    const [pa, pb] = key.split(" ");
     flags.push({ rule: "R6", severity: "medium",
                  summary: `'${na}' and '${nb}' are spelled similarly and may be the same person.`,
-                 steps: [na, nb], pages: [], deeds: [],
+                 steps: [na, nb], pages: [], deeds: [], nodes: [pa, pb],
+                 missing: [{ from: pa, to: pb, label: "same person?" }],
                  question: "Ask whether these names refer to the same person." });
   }
   return flags;
@@ -187,11 +193,12 @@ export function runChecks(db, rules) {
     } catch (exc) { // one broken check must not hide the others
       flags.push({ rule: stem.split("_")[0], severity: "cant_check",
                    summary: `Check ${stem} failed to run: ${exc.message}`,
-                   steps: [], pages: [], deeds: [], question: "" });
+                   steps: [], pages: [], deeds: [], nodes: [], missing: [], question: "" });
     }
   }
   flags.push(...checkSpellingVariants(db));
-  for (const f of flags) { f.pages = [...new Set(f.pages)]; f.deeds = [...new Set(f.deeds)]; }
+  for (const f of flags) { f.pages = [...new Set(f.pages)]; f.deeds = [...new Set(f.deeds)];
+    f.nodes = [...new Set(f.nodes)]; }
   const rank = (s) => SEVERITY_ORDER[s] ?? 9;
   flags.sort((a, b) => rank(a.severity) - rank(b.severity) || (a.rule < b.rule ? -1 : a.rule > b.rule ? 1 : 0));
   return flags;
@@ -205,14 +212,14 @@ export function verdict(flags) {
 }
 
 // Whole pipeline on a fresh in-memory db. Returns {name, fictional, verdict, flags}.
-// chainQuery: the text of plottwist/queries/chain.cypher (the documents in date order).
-export function checkPacket(RelateDb, facts, rules, chainQuery) {
+// chainQuery / graphQuery: the text of plottwist/queries/{chain,graph}.cypher (drawing only).
+export function checkPacket(RelateDb, facts, rules, chainQuery, graphQuery) {
   const db = new RelateDb();
   try {
     loadFacts(db, facts);
     const flags = runChecks(db, rules);
     return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
-             chain: run(db, chainQuery) };
+             chain: run(db, chainQuery), graph: run(db, graphQuery) };
   } finally {
     db.free();
   }

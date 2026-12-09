@@ -36,6 +36,7 @@ def test_browser_and_python_agree(packet, tmp_path):
     assert js["verdict"] == py["verdict"]
     assert js["flags"] == py["flags"]
     assert js["chain"] == py["chain"]
+    assert js["graph"] == py["graph"]
 
 
 @needs_node

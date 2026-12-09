@@ -11,6 +11,7 @@ from .loader import load
 
 RULES_DIR = Path(__file__).parent / "rules"
 CHAIN_QUERY = Path(__file__).parent / "queries" / "chain.cypher"
+GRAPH_QUERY = Path(__file__).parent / "queries" / "graph.cypher"
 RULES_VERSION = "0.1.0"
 SEVERITY_ORDER = {"high": 0, "medium": 1, "cant_check": 2}
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
@@ -64,7 +65,8 @@ def check_spelling_variants(db) -> list[dict]:
                    RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
                           toString(s1.date) AS d1, toString(s2.date) AS d2,
                           b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2,
-                          s1.id AS s1, s2.id AS s2
+                          s1.id AS s1, s2.id AS s2, x.id AS xid, y.id AS yid,
+                          c1.id AS c1id, c2.id AS c2id, b1.id AS b1id, b2.id AS b2id
                    ORDER BY d1 LIMIT 1""",
                 {"ps": [pa, pb], "cs": [ca, cb]},
             ))
@@ -80,14 +82,18 @@ def check_spelling_variants(db) -> list[dict]:
                               f"{r['y']} side sold {r['c2']} to {r['b2']} ({r['d2']})"],
                     "pages": [p for p in (r["p1"], r["p2"]) if p],
                     "deeds": [r["s1"], r["s2"]],
+                    "nodes": [r["xid"], r["s1"], r["b1id"], r["c1id"], r["yid"], r["s2"], r["b2id"], r["c2id"]],
+                    "missing": [{"from": r["xid"], "to": r["yid"], "label": "same person?"},
+                                {"from": r["c1id"], "to": r["c2id"], "label": "same land?"}],
                     "question": "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
                 })
                 return flags
 
-    for (_, _), (na, nb) in party_pairs.items():
+    for (pa, pb), (na, nb) in party_pairs.items():
         flags.append({"rule": "R6", "severity": "medium",
                       "summary": f"'{na}' and '{nb}' are spelled similarly and may be the same person.",
-                      "steps": [na, nb], "pages": [], "deeds": [],
+                      "steps": [na, nb], "pages": [], "deeds": [], "nodes": [pa, pb],
+                      "missing": [{"from": pa, "to": pb, "label": "same person?"}],
                       "question": "Ask whether these names refer to the same person."})
     return flags
 
@@ -100,11 +106,13 @@ def run_checks(db) -> list[dict]:
         except Exception as exc:  # one broken check must not hide the others
             flags.append({"rule": path.stem.split("_")[0], "severity": "cant_check",
                           "summary": f"Check {path.stem} failed to run: {exc}",
-                          "steps": [], "pages": [], "deeds": [], "question": ""})
+                          "steps": [], "pages": [], "deeds": [], "nodes": [], "missing": [],
+                          "question": ""})
     flags.extend(check_spelling_variants(db))
     for f in flags:
         f["pages"] = list(dict.fromkeys(f["pages"]))
         f["deeds"] = list(dict.fromkeys(f["deeds"]))
+        f["nodes"] = list(dict.fromkeys(f["nodes"]))
     flags.sort(key=lambda f: (SEVERITY_ORDER.get(f["severity"], 9), f["rule"]))
     return flags
 
@@ -148,12 +156,17 @@ def _check_open(db, packet_dir: Path | None) -> dict:
         page["text"] = path.read_text(encoding="utf-8") if path and path.is_file() else None
         pages[page["id"]] = page
     return {**packet, "verdict": result, "flags": flags, "pages": pages,
-            "chain": chain(db), "rules_version": RULES_VERSION}
+            "chain": chain(db), "graph": graph(db), "rules_version": RULES_VERSION}
 
 
 def chain(db) -> list[dict]:
     """The documents in date order, for drawing the chain (decides nothing)."""
     return [dict(r) for r in db.execute(CHAIN_QUERY.read_text(encoding="utf-8"))]
+
+
+def graph(db) -> list[dict]:
+    """Every node and relationship, for drawing the graph (decides nothing)."""
+    return [dict(r) for r in db.execute(GRAPH_QUERY.read_text(encoding="utf-8"))]
 
 
 def save_run(db, flags: list[dict], result: str) -> None:

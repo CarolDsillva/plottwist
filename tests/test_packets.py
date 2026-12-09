@@ -159,3 +159,39 @@ def test_every_deed_a_finding_points_at_exists(tmp_path):
         for f in r["flags"]:
             assert f["deeds"], f"{f['rule']} points at no document"
             assert set(f["deeds"]) <= ids
+
+
+def _hosakere_without_death_date():
+    facts = _facts("hosakere")
+    facts["deaths"][0]["date"] = None
+    return facts
+
+
+GRAPH_CASES = {
+    "clean": lambda: _facts("clean"),
+    "hosakere": lambda: _facts("hosakere"),
+    "split-plot": lambda: _facts("split-plot"),
+    "hosakere, death date missing": _hosakere_without_death_date,
+}
+
+
+@pytest.mark.parametrize("case", GRAPH_CASES)
+def test_every_finding_points_at_nodes_in_the_graph(case, tmp_path):
+    """The graph view lights up flag['nodes'] and draws flag['missing']: all must exist."""
+    from plottwist.checks import check
+    d = tmp_path / "packet"
+    shutil.copytree(ROOT / ("clean" if case == "clean" else case.split(",")[0]), d)
+    (d / "facts.json").write_text(json.dumps(GRAPH_CASES[case]()))
+    r = check(d)
+    ids = {g["id"] for g in r["graph"] if g["kind"] == "node"}
+    assert None not in ids
+    for g in r["graph"]:
+        if g["kind"] == "edge":
+            assert g["source"] in ids and g["target"] in ids
+    for f in r["flags"]:
+        assert f["nodes"], f"{f['rule']} lights up nothing"
+        assert set(f["nodes"]) <= ids, f["rule"]
+        for m in f["missing"]:
+            assert m["from"] in ids and (m["to"] is None or m["to"] in ids) and m["label"]
+    if r["flags"] and case != "hosakere, death date missing":
+        assert any(f["missing"] for f in r["flags"])

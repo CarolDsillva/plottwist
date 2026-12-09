@@ -20,4 +20,6 @@ RETURN 'R7' AS rule, 'high' AS severity,
   [x IN [dp.id, fp.id] WHERE x IS NOT NULL] AS pages,
   // the later sales of the land that the heir never signed
   [(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later.id] AS deeds,
+  [o.id, death.id, h.id, c.id] + [(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later.id] AS nodes,
+  [{from: h.id, to: c.id, label: 'never signed'}] AS missing,
   'Ask for a release or sale deed signed by ' + h.name + '.' AS question
