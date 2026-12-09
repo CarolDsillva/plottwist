@@ -21,7 +21,7 @@ import json
 import random
 from pathlib import Path
 
-from casekit import ROOT, Case
+from casekit import ROOT, Case, write_index
 
 PLACE = "Kerekodi"
 
@@ -269,6 +269,8 @@ def main() -> None:
     out = Path(args.out)
     v.c.write(out)
     (out / "planted.json").write_text(json.dumps(v.planted, indent=2) + "\n", encoding="utf-8")
+    if out.parent == ROOT / "packets":
+        write_index(out.parent)
     f = v.c.facts
     print(f"wrote {out}: {len(f['parties'])} people, {len(f['parcels'])} plots, "
           f"{len(f['deeds'])} documents, {len(f['pages'])} pages")

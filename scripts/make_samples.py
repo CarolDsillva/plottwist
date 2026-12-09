@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from casekit import ROOT, Case
+from casekit import ROOT, Case, write_index
 
 PACKETS = ROOT / "packets"
 
@@ -142,3 +142,4 @@ if __name__ == "__main__":
     for folder, build in CASES.items():
         build().write(PACKETS / folder)
         print("wrote", Path("packets") / folder)
+    write_index(PACKETS)

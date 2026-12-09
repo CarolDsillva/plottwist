@@ -10,9 +10,9 @@ export const LABEL_COLOUR = {
 const STEP = 170;   // gap between documents on the time axis
 const ROW = 210;    // gap between the people, documents and land rows
 
-function caption(n) {
+function caption(n, words) {
   const year = n.date ? n.date.slice(0, 4) : "no date";
-  if (n.label === "Deed") return `${n.type}\n${year}`;
+  if (n.label === "Deed") return `${words[n.type] ?? n.type}\n${year}`;
   if (n.label === "Event") return `Died\n${year}`;
   if (n.label === "Offer") return "Sale being\nchecked";
   return n.name || n.id;
@@ -28,7 +28,8 @@ function spread(items, gap) {
 
 // rows: the output of plottwist/queries/graph.cypher. Returns Cytoscape elements with
 // positions set: documents on a time axis, people above them, land below, pages at the bottom.
-export function buildElements(rows) {
+// words: the region pack's deed_types, so a Lien shows as "Deed of trust", "Mortgage" or "Charge".
+export function buildElements(rows, words = {}) {
   const nodes = rows.filter((r) => r.kind === "node");
   const edges = rows.filter((r) => r.kind === "edge");
   const pos = new Map();
@@ -63,7 +64,7 @@ export function buildElements(rows) {
   return [
     ...nodes.map((n) => ({
       group: "nodes",
-      data: { id: n.id, label: n.label, caption: caption(n), row: n },
+      data: { id: n.id, label: n.label, caption: caption(n, words), row: n },
       position: pos.get(n.id) || { x: 0, y: 0 },
       classes: n.label === "SourcePage" ? "page" : "",
     })),

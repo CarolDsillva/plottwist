@@ -99,12 +99,13 @@ def build_graph(db, packet: Packet) -> None:
          CREATE (h)-[:HEIR_OF {page:r.page}]->(o)""",
       {"rows": [h.model_dump() for h in packet.heirs]})
 
-    x("""MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
-         CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)""",
-      {"seller": packet.proposed_sale.seller, "parcel": packet.proposed_sale.parcel})
-    if packet.proposed_sale.page:
-        x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
-          {"page": packet.proposed_sale.page})
+    if packet.proposed_sale:
+        x("""MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
+             CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)""",
+          {"seller": packet.proposed_sale.seller, "parcel": packet.proposed_sale.parcel})
+        if packet.proposed_sale.page:
+            x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
+              {"page": packet.proposed_sale.page})
 
     for same, rel in ((True, "SAME_AS"), (False, "NOT_SAME")):
         x(f"""UNWIND $rows AS r

@@ -1,5 +1,6 @@
 """Proof the checks are general: the Cypher never names a region's words or a sample's data."""
 import json
+import sys
 import re
 from pathlib import Path
 
@@ -47,3 +48,12 @@ def test_every_sample_page_carries_the_fictional_banner():
     assert len(pages) > 300
     for page in pages:
         assert "FICTIONAL SAMPLE DOCUMENT" in page.read_text(encoding="utf-8"), page
+
+
+def test_packet_index_is_up_to_date():
+    """The browser's home screen lists packets/index.json; rebuild it with the scripts."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from casekit import index_entries
+    saved = json.loads((ROOT / "packets" / "index.json").read_text(encoding="utf-8"))
+    assert saved == index_entries(ROOT / "packets")
+    assert saved[0]["id"] == "us-impersonated-seller"

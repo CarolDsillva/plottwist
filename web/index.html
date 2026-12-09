@@ -3,78 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plot Twist: check land papers as a graph</title>
+<title>Plot Twist: check a seller's land papers</title>
 <link rel="stylesheet" href="web.css">
 </head>
 <body>
-<p class="banner">Fictional samples only. Every person, place and survey number here is made up.
-  Plot Twist is not legal advice.</p>
+<p class="banner no-print">Sample cases are fictional: every person, place and parcel number in them is made up.</p>
 
-<header class="top">
-  <div class="brand">
+<header class="top no-print">
+  <a class="brand" href="#/">
     <h1>Plot Twist</h1>
-    <p>The seller's documents, loaded into a <a href="https://github.com/relatedb/relate">Relate</a>
-      graph in your browser. Cypher checks walk every link, and the broken one turns red.</p>
-  </div>
-  <div class="controls">
-    <label>Document packet
-      <select id="packet">
-        <option value="us-impersonated-seller">US: seller is dead (impersonation)</option>
-        <option value="us-poa-after-death">US: power of attorney used after death</option>
-        <option value="us-clean">US: nothing wrong</option>
-        <option value="in-heir-missing">India: an heir never signed</option>
-        <option value="in-oversold-split">India: more land sold than exists</option>
-        <option value="ke-double-sale">Kenya: sold twice</option>
-        <option value="ke-unpaid-loan">Kenya: unpaid loan</option>
-        <option value="in-village">India: whole village (200+ documents)</option>
-      </select>
-    </label>
-  </div>
-  <div id="verdict" class="stamp" role="status" aria-live="polite"></div>
+    <p>Before you pay for land, check the seller's papers link by link. The documents become a
+      <a href="https://github.com/relatedb/relate">Relate</a> graph in this browser, and Cypher rules
+      find the broken link.</p>
+  </a>
 </header>
 
-<main class="workspace">
-  <section class="graph-pane" aria-label="The packet as a graph">
-    <div id="graph"></div>
-    <div class="graph-tools">
-      <label><input type="checkbox" id="show-pages"> Show source pages</label>
-      <button type="button" id="fit">Fit to screen</button>
-    </div>
-    <p class="axis">Older documents on the left, newer on the right</p>
-    <ul class="legend" aria-label="Legend">
-      <li><i class="k-party"></i>Person</li>
-      <li><i class="k-deed"></i>Document</li>
-      <li><i class="k-parcel"></i>Land</li>
-      <li><i class="k-event"></i>Death</li>
-      <li><i class="k-offer"></i>Sale you're checking</li>
-      <li><i class="k-missing"></i>Missing link</li>
-    </ul>
-  </section>
+<main id="app" class="app" aria-live="polite"></main>
 
-  <aside class="panel">
-    <div id="node-info" class="node-info" hidden></div>
-    <h2 id="findings-title">Findings</h2>
-    <p id="findings-hint" class="hint"></p>
-    <ol id="findings" class="findings"></ol>
-
-    <form id="whatif" class="whatif" hidden>
-      <h2>Try changing a fact</h2>
-      <div id="death-fields"></div>
-      <button type="submit" id="run">Check again</button>
-    </form>
-  </aside>
-</main>
-
-<footer class="statusbar">
-  <span id="engine">Starting Relate…</span>
-  <span class="legal">Fixed rules, no AI in the verdict. Not legal advice: ask a property lawyer.</span>
+<footer class="statusbar no-print">
+  <span id="status">Starting Relate…</span>
+  <span class="legal">Sample data is fictional. This is not legal advice.</span>
 </footer>
-
-<dialog id="page-dialog">
-  <form method="dialog"><button class="close" aria-label="Close page">Close</button></form>
-  <h2 id="page-title"></h2>
-  <pre id="page-text"></pre>
-</dialog>
 
 <script type="module" src="app.js"></script>
 </body>

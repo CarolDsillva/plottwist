@@ -12,7 +12,8 @@ const WHAT = {
 
 // Pure: chain rows + findings -> plain steps to draw. Tested in Node.
 // A finding points at a deed through its `deeds`, and at a death through its `pages`.
-export function chainSteps(rows, flags) {
+// words (optional): the region pack's deed_types, e.g. {Lien: "Deed of trust"}.
+export function chainSteps(rows, flags, words = {}) {
   return rows.map((r) => {
     const hits = flags
       .map((f, i) => ({ f, n: i + 1 }))
@@ -28,7 +29,7 @@ export function chainSteps(rows, flags) {
       title = "Now: the sale you are checking";
       line = `${who} offers ${r.parcel ?? "the land"} for sale`;
     } else {
-      title = WHAT[r.type] ?? r.type;
+      title = words[r.type] ?? WHAT[r.type] ?? r.type;
       line = `${who} → ${r.takers.join(", ")}`;
       if (r.on_behalf_of) line += ` (signed for ${r.on_behalf_of}, using a power of attorney)`;
     }

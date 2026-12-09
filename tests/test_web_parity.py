@@ -88,3 +88,51 @@ def test_chain_marks_exactly_the_documents_the_findings_point_at(packet, tmp_pat
     if not py["flags"]:
         assert not any(s["badges"] for s in steps)
     assert len(deeds) == len(json.loads((ROOT / "packets" / packet / "facts.json").read_text())["deeds"])
+
+
+def _broken_case():
+    """One of every reference problem check_references() knows about."""
+    f = json.loads((ROOT / "packets" / "us-poa-after-death" / "facts.json").read_text())
+    f["deeds"].append(dict(f["deeds"][0]))                         # deed id used twice
+    f["deeds"][1]["grantees"] = ["nobody"]                          # unknown party
+    f["deeds"][2]["under_poa"] = "no-such-deed"                     # unknown deed
+    f["deeds"][2]["page"] = "p999"                                  # unknown page
+    f["parcels"][0]["parent"] = "no-such-parcel"                    # unknown parent
+    f["deaths"].append({"party": f["deaths"][0]["party"], "date": None, "page": "p001"})  # two deaths
+    f["heirs"] = [{"heir": "ghost", "of": f["deaths"][0]["party"], "page": "p404"}]
+    f["identity"] = [{"a": "ghost", "b": "ghost", "same": True}]
+    f["proposed_sale"] = {"seller": "ghost", "parcel": "nowhere", "page": "p404"}
+    return f
+
+
+@needs_node
+@pytest.mark.parametrize("case", ["broken", "no offer yet", "sample"])
+def test_browser_and_python_report_the_same_reference_problems(case, tmp_path):
+    from plottwist.schema import Packet
+    if case == "broken":
+        facts = _broken_case()
+    else:
+        facts = json.loads((ROOT / "packets" / "us-clean" / "facts.json").read_text())
+        if case == "no offer yet":
+            facts["proposed_sale"] = None
+    path = tmp_path / "facts.json"
+    path.write_text(json.dumps(facts))
+    out = subprocess.run(["node", str(WEB / "parity.mjs"), str(path), "--validate"],
+                         capture_output=True, text=True, check=True, cwd=WEB)
+    py = Packet.model_validate(facts).check_references()
+    assert json.loads(out.stdout) == py
+    assert (len(py) >= 10) if case == "broken" else (py == [])
+
+
+@needs_node
+def test_a_case_with_no_sale_being_checked_still_runs(tmp_path):
+    d = tmp_path / "new"
+    shutil.copytree(ROOT / "packets" / "us-clean", d)
+    facts = json.loads((d / "facts.json").read_text())
+    facts["proposed_sale"] = None
+    (d / "facts.json").write_text(json.dumps(facts))
+    py = check(d)
+    js = json.loads(subprocess.run(["node", str(WEB / "parity.mjs"), str(d / "facts.json")],
+                                   capture_output=True, text=True, check=True, cwd=WEB).stdout)
+    assert py["verdict"] == js["verdict"] == "NO PROBLEMS FOUND"
+    assert js["graph"] == py["graph"]

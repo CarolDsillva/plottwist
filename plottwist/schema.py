@@ -82,7 +82,7 @@ class Packet(BaseModel):
     name: str
     fictional: bool = True
     region: str = "in"
-    proposed_sale: ProposedSale
+    proposed_sale: Optional[ProposedSale] = None   # the sale being checked (a new case has none yet)
     pages: list[Page]
     parcels: list[Parcel]
     parties: list[Party]
@@ -92,8 +92,21 @@ class Packet(BaseModel):
     identity: list[Identity] = []
 
     def check_references(self) -> list[str]:
-        """Return a list of broken ids so bad packets fail loudly."""
+        """Return a list of broken ids so bad packets fail loudly.
+        web/engine.js validateCase() is a line-by-line port (a test compares them)."""
         problems: list[str] = []
+        for kind, items in (("page", self.pages), ("parcel", self.parcels),
+                            ("party", self.parties), ("deed", self.deeds)):
+            seen: set[str] = set()
+            for it in items:
+                if it.id in seen:
+                    problems.append(f"{kind} {it.id}: id used twice")
+                seen.add(it.id)
+        dead: set[str] = set()
+        for x in self.deaths:
+            if x.party in dead:
+                problems.append(f"death: {x.party} has two death records")
+            dead.add(x.party)
         page_ids = {p.id for p in self.pages}
         party_ids = {p.id for p in self.parties}
         parcel_ids = {p.id for p in self.parcels}
@@ -109,19 +122,30 @@ class Packet(BaseModel):
             for ref in (d.under_poa, d.revokes, d.releases):
                 if ref and ref not in deed_ids:
                     problems.append(f"deed {d.id}: unknown deed {ref}")
+        for c in self.parcels:
+            if c.parent and c.parent not in parcel_ids:
+                problems.append(f"parcel {c.id}: unknown parent {c.parent}")
+            if c.page and c.page not in page_ids:
+                problems.append(f"parcel {c.id}: unknown page {c.page}")
         for x in self.deaths:
             if x.party not in party_ids:
                 problems.append(f"death: unknown party {x.party}")
+            if x.page not in page_ids:
+                problems.append(f"death of {x.party}: unknown page {x.page}")
         for h in self.heirs:
             if h.heir not in party_ids or h.of not in party_ids:
                 problems.append(f"heir {h.heir} of {h.of}: unknown party")
+            if h.page not in page_ids:
+                problems.append(f"heir {h.heir} of {h.of}: unknown page {h.page}")
         for i in self.identity:
             if i.a not in party_ids or i.b not in party_ids or i.a == i.b:
                 problems.append(f"identity {i.a} / {i.b}: unknown or same party")
-        if self.proposed_sale.seller not in party_ids:
-            problems.append("proposed_sale: unknown seller")
-        if self.proposed_sale.parcel not in parcel_ids:
-            problems.append("proposed_sale: unknown parcel")
-        if self.proposed_sale.page and self.proposed_sale.page not in page_ids:
-            problems.append(f"proposed_sale: unknown page {self.proposed_sale.page}")
+        s = self.proposed_sale
+        if s:
+            if s.seller not in party_ids:
+                problems.append("proposed_sale: unknown seller")
+            if s.parcel not in parcel_ids:
+                problems.append("proposed_sale: unknown parcel")
+            if s.page and s.page not in page_ids:
+                problems.append(f"proposed_sale: unknown page {s.page}")
         return problems

@@ -1,13 +1,13 @@
-// Runs Relate (WebAssembly) off the main thread. Each message is one packet to check:
-//   in:  {facts, region}    out: {ok:true, result} or {ok:false, error}
-// Every check is a fresh in-memory graph, so edits on the page never leak between runs.
+// Runs Relate (WebAssembly) off the main thread.
+//   {type:"check", facts, region}  -> {ok, result}   builds a fresh in-memory graph and runs
+//                                                    every rule; the graph stays open
+//   {type:"search", text}          -> {ok, hits}     searches the graph from the last check
+// Each check rebuilds the graph from the case JSON, so an edit can never leave stale data.
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
-import { RULE_FILES, checkPacket } from "./engine.js";
+import { RULE_FILES, checkOpen, searchCase } from "./engine.js";
 
 const ready = (async () => {
   await init();
-  // Same .cypher files the Python CLI runs (the site is served from the repo root).
-  // "no-cache" = always ask the server, so a rule update is never hidden by an old copy.
   const get = async (path) => {
     const res = await fetch(new URL(`../plottwist/${path}`, import.meta.url), { cache: "no-cache" });
     if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
@@ -17,10 +17,20 @@ const ready = (async () => {
   return { rules, chainQuery: await get("queries/chain.cypher"), graphQuery: await get("queries/graph.cypher") };
 })();
 
+let db = null;   // the graph of the case last checked
+
 self.onmessage = async ({ data }) => {
   try {
-    const { rules, chainQuery, graphQuery } = await ready;
-    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, data.region, rules, chainQuery, graphQuery) });
+    if (data.type === "check") {
+      const { rules, chainQuery, graphQuery } = await ready;
+      if (db) db.free();
+      db = new RelateDb();
+      self.postMessage({ ok: true, result: checkOpen(db, data.facts, data.region, rules, chainQuery, graphQuery) });
+    } else if (data.type === "search") {
+      self.postMessage({ ok: true, hits: db ? searchCase(db, data.text) : [] });
+    } else {
+      throw new Error(`Unknown request: ${data.type}`);
+    }
   } catch (err) {
     self.postMessage({ ok: false, error: String(err && err.message ? err.message : err) });
   }

@@ -143,3 +143,24 @@ class Case:
         for file, title, lines in self.texts.values():
             text = f"{BANNER}\n\n# {title}\n\n" + "\n\n".join(lines) + "\n"
             (out / file).write_text(text, encoding="utf-8")
+
+
+# The browser can't list folders, so the home screen reads this index. Order: the default
+# case first, then by region and name. tests/test_no_hardcoding.py checks it is up to date.
+FIRST = "us-impersonated-seller"
+
+
+def index_entries(packets: Path) -> list[dict]:
+    out = []
+    for f in sorted(packets.glob("*/facts.json")):
+        facts = json.loads(f.read_text(encoding="utf-8"))
+        out.append({"id": f.parent.name, "region": facts.get("region", "in"), "name": facts["name"],
+                    "documents": len(facts["deeds"]), "people": len(facts["parties"]),
+                    "big": len(facts["deeds"]) > 50})
+    return sorted(out, key=lambda e: (e["id"] != FIRST, e["region"], e["big"], e["id"]))
+
+
+def write_index(packets: Path) -> None:
+    (packets / "index.json").write_text(json.dumps(index_entries(packets), indent=2) + "\n",
+                                        encoding="utf-8")
+

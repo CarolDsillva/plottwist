@@ -1,0 +1,112 @@
+// Small shared helpers for the views. No checking logic lives here.
+
+export const $ = (id) => document.getElementById(id);
+
+// Build DOM. Text always goes in through text nodes, so document text can't inject HTML.
+// attrs: plain attributes; `onclick: fn` or `on: {click: fn}` attach listeners.
+export function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) n.addEventListener(ev, fn);
+    else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2), v);
+    else if (v === true) n.setAttribute(k, "");
+    else if (v !== false && v !== null && v !== undefined) n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) n.append(k);
+  return n;
+}
+
+export const button = (text, onClick, attrs = {}) =>
+  el("button", { type: "button", ...attrs, on: { click: onClick } }, text);
+
+// ---- Region pack words (every local term on screen comes from regions/<id>.json) ----
+export const term = (region, key) => region.terms[key] || key;
+export const deedType = (region, type) => region.deed_types[type] || type;
+
+// Party label with the clues that tell namesakes apart, e.g. "Ramesh (s/o Ramaiah)",
+// "John Mercer (middle name: R, suffix: Jr)". Which clues exist comes from the region pack.
+export function personLabel(region, p) {
+  if (!p) return "?";
+  const c = p.clues || {};
+  if (c.relation && c.relative) return `${p.name} (${c.relation} ${c.relative})`;
+  const parts = region.name_clues
+    .filter((k) => c[k.key] && !p.name.toLowerCase().includes(String(c[k.key]).toLowerCase()))
+    .map((k) => `${k.label.split(" (")[0].toLowerCase()}: ${c[k.key]}`);
+  return parts.length ? `${p.name} (${parts.join(", ")})` : p.name;
+}
+
+// ---- Facts lookups ----
+export function index(facts) {
+  return {
+    party: new Map(facts.parties.map((p) => [p.id, p])),
+    parcel: new Map(facts.parcels.map((c) => [c.id, c])),
+    deed: new Map(facts.deeds.map((d) => [d.id, d])),
+    page: new Map(facts.pages.map((p) => [p.id, p])),
+  };
+}
+
+// A plot, the plots carved out of it, and the plot it was carved from (all levels).
+export function plotFamily(facts, id) {
+  const family = new Set([id]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const c of facts.parcels) {
+      const down = c.parent && family.has(c.parent) && !family.has(c.id);
+      const up = family.has(c.id) && c.parent && !family.has(c.parent);
+      if (down) { family.add(c.id); grew = true; }
+      if (up) { family.add(c.parent); grew = true; }
+    }
+  }
+  return family;
+}
+
+// ---- Graph neighbourhoods (for the plot view and for findings in a big case) ----
+// rows: output of plottwist/queries/graph.cypher. Returns the rows for the part of the
+// graph around `seeds`: the plots (and their family), every document on them, documents those
+// point at, the people on them, their deaths, heirs and the sale being checked.
+export function neighbourhood(rows, seeds) {
+  const nodes = new Map(rows.filter((r) => r.kind === "node").map((r) => [r.id, r]));
+  const edges = rows.filter((r) => r.kind === "edge" && r.rel !== "CITED_IN");
+  const keep = new Set([...seeds].filter((id) => nodes.has(id)));
+  const label = (id) => nodes.get(id)?.label;
+  const grow = (from, to, rels) => {
+    for (const e of edges) {
+      if (rels && !rels.includes(e.rel)) continue;
+      for (const [a, b] of [[e.source, e.target], [e.target, e.source]]) {
+        if (keep.has(a) && from.includes(label(a)) && to.includes(label(b))) keep.add(b);
+      }
+    }
+  };
+  grow(["Parcel"], ["Parcel"], ["SUBDIVIDED_INTO"]);
+  grow(["Parcel"], ["Parcel"], ["SUBDIVIDED_INTO"]);
+  grow(["Parcel"], ["Deed", "Offer"]);
+  grow(["Deed"], ["Deed"], ["EXECUTED_UNDER", "REVOKES", "RELEASES"]);
+  grow(["Deed", "Offer"], ["Party"]);
+  grow(["Party"], ["Event"], ["DIED_ON"]);
+  return rows.filter((r) => (r.kind === "node" ? keep.has(r.id)
+    : r.rel !== "CITED_IN" && keep.has(r.source) && keep.has(r.target)));
+}
+
+export function nodeCount(rows) {
+  return rows.filter((r) => r.kind === "node").length;
+}
+
+export const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+export const today = () => new Date().toISOString().slice(0, 10);
+
+// A fresh id not used by anything in the case, e.g. "u-deed-3".
+export function freshId(facts, kind) {
+  const used = new Set([...facts.pages, ...facts.parcels, ...facts.parties, ...facts.deeds].map((x) => x.id));
+  let n = 1;
+  while (used.has(`u-${kind}-${n}`)) n += 1;
+  return `u-${kind}-${n}`;
+}
+
+export function download(name, text) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}

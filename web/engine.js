@@ -40,6 +40,7 @@ function withDefaults(f) {
   return {
     fictional: true,
     region: "in",
+    proposed_sale: null,
     ...f,
     parties: f.parties.map((p) => ({ clues: {}, ...p })),
     parcels: f.parcels.map((p) => ({ area: null, parent: null, page: null, ...p })),
@@ -51,6 +52,63 @@ function withDefaults(f) {
     heirs: f.heirs || [],
     identity: (f.identity || []).map((i) => ({ note: null, ...i })),
   };
+}
+
+// Port of schema.Packet.check_references(): the same problems, in the same order and words.
+// The forms refuse a change while this returns anything.
+export function validateCase(facts) {
+  const f = withDefaults(facts);
+  const problems = [];
+  for (const [kind, items] of [["page", f.pages], ["parcel", f.parcels], ["party", f.parties], ["deed", f.deeds]]) {
+    const seen = new Set();
+    for (const it of items) {
+      if (seen.has(it.id)) problems.push(`${kind} ${it.id}: id used twice`);
+      seen.add(it.id);
+    }
+  }
+  const dead = new Set();
+  for (const x of f.deaths) {
+    if (dead.has(x.party)) problems.push(`death: ${x.party} has two death records`);
+    dead.add(x.party);
+  }
+  const pageIds = new Set(f.pages.map((p) => p.id));
+  const partyIds = new Set(f.parties.map((p) => p.id));
+  const parcelIds = new Set(f.parcels.map((p) => p.id));
+  const deedIds = new Set(f.deeds.map((d) => d.id));
+  for (const d of f.deeds) {
+    if (!pageIds.has(d.page)) problems.push(`deed ${d.id}: unknown page ${d.page}`);
+    for (const pid of [...d.grantors, ...d.grantees]) {
+      if (!partyIds.has(pid)) problems.push(`deed ${d.id}: unknown party ${pid}`);
+    }
+    if (d.parcel && !parcelIds.has(d.parcel)) problems.push(`deed ${d.id}: unknown parcel ${d.parcel}`);
+    for (const ref of [d.under_poa, d.revokes, d.releases]) {
+      if (ref && !deedIds.has(ref)) problems.push(`deed ${d.id}: unknown deed ${ref}`);
+    }
+  }
+  for (const c of f.parcels) {
+    if (c.parent && !parcelIds.has(c.parent)) problems.push(`parcel ${c.id}: unknown parent ${c.parent}`);
+    if (c.page && !pageIds.has(c.page)) problems.push(`parcel ${c.id}: unknown page ${c.page}`);
+  }
+  for (const x of f.deaths) {
+    if (!partyIds.has(x.party)) problems.push(`death: unknown party ${x.party}`);
+    if (!pageIds.has(x.page)) problems.push(`death of ${x.party}: unknown page ${x.page}`);
+  }
+  for (const h of f.heirs) {
+    if (!partyIds.has(h.heir) || !partyIds.has(h.of)) problems.push(`heir ${h.heir} of ${h.of}: unknown party`);
+    if (!pageIds.has(h.page)) problems.push(`heir ${h.heir} of ${h.of}: unknown page ${h.page}`);
+  }
+  for (const i of f.identity) {
+    if (!partyIds.has(i.a) || !partyIds.has(i.b) || i.a === i.b) {
+      problems.push(`identity ${i.a} / ${i.b}: unknown or same party`);
+    }
+  }
+  const s = f.proposed_sale;
+  if (s) {
+    if (!partyIds.has(s.seller)) problems.push("proposed_sale: unknown seller");
+    if (!parcelIds.has(s.parcel)) problems.push("proposed_sale: unknown parcel");
+    if (s.page && !pageIds.has(s.page)) problems.push(`proposed_sale: unknown page ${s.page}`);
+  }
+  return problems;
 }
 
 // Same as regions.parcel_label() in Python.
@@ -109,12 +167,14 @@ export function loadFacts(db, facts, region) {
   x(`UNWIND $rows AS r
      MATCH (h:Party {id:r.heir}) MATCH (o:Party {id:r.of}) MATCH (s:SourcePage {id:r.page})
      CREATE (h)-[:HEIR_OF {page:r.page}]->(o)`, { rows: p.heirs });
-  x(`MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
-     CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
-    { seller: p.proposed_sale.seller, parcel: p.proposed_sale.parcel });
-  if (p.proposed_sale.page) {
-    x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
-      { page: p.proposed_sale.page });
+  if (p.proposed_sale) {
+    x(`MATCH (p:Party {id:$seller}) MATCH (c:Parcel {id:$parcel})
+       CREATE (o:Offer {id:'offer', note:'sale being checked'}), (o)-[:SELLER]->(p), (o)-[:OF]->(c)`,
+      { seller: p.proposed_sale.seller, parcel: p.proposed_sale.parcel });
+    if (p.proposed_sale.page) {
+      x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
+        { page: p.proposed_sale.page });
+    }
   }
 
   for (const [same, rel] of [[true, "SAME_AS"], [false, "NOT_SAME"]]) {
@@ -282,11 +342,51 @@ export function verdict(flags) {
 export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQuery) {
   const db = new RelateDb();
   try {
-    loadFacts(db, facts, region);
-    const flags = runChecks(db, rules, region);
-    return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
-             chain: run(db, chainQuery), graph: run(db, graphQuery) };
+    return checkOpen(db, facts, region, rules, chainQuery, graphQuery);
   } finally {
     db.free();
   }
+}
+
+// Same as checkPacket, on a db the caller owns (the worker keeps it open for searching).
+export function checkOpen(db, facts, region, rules, chainQuery, graphQuery) {
+  const started = Date.now();
+  loadFacts(db, facts, region);
+  const flags = runChecks(db, rules, region);
+  return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
+           chain: run(db, chainQuery), graph: run(db, graphQuery), ms: Date.now() - started };
+}
+
+// Search box: Relate's full-text index for whole (misspelt) words, plus plain substring
+// matching for partly typed names, parcel numbers and father's/husband's names.
+// Not part of any check; it only finds things to open.
+export const SEARCH_QUERIES = {
+  peopleFuzzy: "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $fuzzy LIMIT 12) SCORE AS score " +
+               "RETURN n.id AS id, n.name AS name, score",
+  plotsFuzzy: "MATCH (n:Parcel) SEARCH n IN (FULLTEXT INDEX parcel_label FOR $fuzzy LIMIT 12) SCORE AS score " +
+              "RETURN n.id AS id, n.label AS name, score",
+  people: "MATCH (n:Party) WHERE toLower(n.name) CONTAINS $s OR toLower(coalesce(n.relative, '')) CONTAINS $s " +
+          "OR toLower(coalesce(n.surnames, '')) CONTAINS $s RETURN n.id AS id, n.name AS name, 2.0 AS score LIMIT 30",
+  plots: "MATCH (n:Parcel) WHERE toLower(n.label) CONTAINS $s OR toLower(n.parcel_id) STARTS WITH $s " +
+         "RETURN n.id AS id, n.label AS name, 2.0 AS score LIMIT 30",
+};
+
+export function searchCase(db, text) {
+  const s = text.trim().toLowerCase();
+  if (!s) return [];
+  const fuzzy = fuzzyQuery(s);
+  const hits = new Map();
+  const add = (kind, rows) => {
+    for (const r of rows) {
+      const key = `${kind}:${r.id}`;
+      if (!hits.has(key) || hits.get(key).score < r.score) hits.set(key, { kind, ...r });
+    }
+  };
+  add("person", run(db, SEARCH_QUERIES.people, { s }));
+  add("plot", run(db, SEARCH_QUERIES.plots, { s }));
+  if (fuzzy !== s) {          // fuzzy only for words of 3+ letters
+    add("person", run(db, SEARCH_QUERIES.peopleFuzzy, { fuzzy }));
+    add("plot", run(db, SEARCH_QUERIES.plotsFuzzy, { fuzzy }));
+  }
+  return [...hits.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, 20);
 }

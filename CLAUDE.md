@@ -61,11 +61,14 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
 - `regions/{us,in,ke}.json`: region packs. ALL local words, parcel-label formats, area units and
   name clues live here; rules use neutral terms (owner, parcel_id, POA, Lien, heir). Test enforces it.
 - `scripts/casekit.py` (writes cases + pages with the banner), `make_samples.py`, `make_village.py`
-- `web/`: browser demo, no install. `graph.js` draws the Relate graph with Cytoscape
-  (vendored in `web/vendor/cytoscape/`, MIT) and lights up the clicked finding. `engine.js` ports the loader + R6 + verdict to JS and runs
-  the same `plottwist/rules/*.cypher` on relate-wasm (vendored in `web/vendor/`, Apache-2.0).
-  Serve the repo root (`python -m http.server`) and open `/web/`. `tests/test_web_parity.py`
-  checks the browser and Python give identical findings (needs Node).
+- `web/`: the browser app, no install. Hash routes: `#/` home (region picker, samples, village,
+  new case, saved cases, import), `#/case/<id>[/finding/<n>|/plot/<id>|/person/<id>]`, `#/report/<id>`.
+  `app.js` (state, router, commit = validate -> re-check in worker -> save), `views/{home,case,forms,report}.js`,
+  `store.js` (case JSON in OPFS, localStorage fallback), `ui.js` (DOM helpers, region words),
+  `graph.js` (Cytoscape, vendored MIT), `worker.js` (relate-wasm; keeps the last graph open for search),
+  `engine.js` = loader + matcher + validateCase + search, ported 1:1 from Python. Same rule files.
+  Serve the repo root (`python -m http.server`) and open `/web/`. `tests/test_web_parity.py` needs Node.
+- `packets/index.json`: the home screen's list, written by the case scripts (a test checks it).
 - `packets/<name>/facts.json` + `pages/*.md`
 - `tests/test_packets.py`
 
