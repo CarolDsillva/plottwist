@@ -7,7 +7,7 @@ const BLURB = {
   "us-impersonated-seller": "Vacant lot. Someone offers it for sale in the owner's name, but the owner died years ago.",
   "us-poa-after-death": "A son sells his mother's lot with her power of attorney, after she died.",
   "us-clean": "A simple chain with a loan taken and repaid. Nothing wrong.",
-  "in-heir-missing": "An owner dies; one of three heirs never signs, yet the plot is sold.",
+  "in-heir-missing": "An owner dies; one of the two listed heirs never signs, yet the plot is sold. (Whether the heir list itself is complete is not checked.)",
   "in-oversold-split": "A parcel is split into plots that add up to more land than it has.",
   "in-village": "A whole fictional village: 200+ documents, spelling variants, look-alike names and five hidden problems.",
   "ke-double-sale": "The same title is transferred to two different buyers.",

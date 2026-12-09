@@ -4,7 +4,7 @@
 import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { PARTY_SEARCH } from "../engine.js";
 import { buildElements, STYLE, highlight } from "../graph.js";
-import { el, button, count, mark, WHY, SEVERITY_ICON } from "../ui.js";
+import { el, button, count, mark, WHY, SEVERITY_ICON, techMode } from "../ui.js";
 import { SEVERITY_LABEL } from "../engine.js";
 import { DEMO_CASE, CHECKS } from "./demo.js";
 
@@ -24,15 +24,26 @@ export async function renderLanding(root, app) {
   const loadStat = el("p", { class: "tile-stat" }, "");
   const example = el("div", { class: "example-finding" }, el("p", { class: "hint" }, "Running the example case…"));
 
+  // On small screens the links fold into a Menu button; the main call to action stays visible.
+  const links = el("div", { class: "l-links", id: "l-links" },
+    button("How it works", () => { closeMenu(); jump("steps"); }, { class: "l-jump" }),
+    button("The checks", () => { closeMenu(); jump("checks"); }, { class: "l-jump" }),
+    el("a", { href: "#/demo" }, "Product demo"),
+    el("a", { href: "#/cases" }, "My investigations"),
+    el("a", { href: "#/help" }, "Help"));
+  const menu = button("Menu", () => {
+    const open = links.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+  }, { class: "l-menu", "aria-expanded": "false", "aria-controls": "l-links" });
+  const closeMenu = () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); };
   root.replaceChildren(el("div", { class: "landing" },
-    el("nav", { class: "l-nav" },
+    el("nav", { class: "l-nav", "aria-label": "Main" },
       el("a", { href: "#/", class: "l-logo" }, mark(), "Plot Twist"),
-      el("div", { class: "l-links" },
-        button("How it works", () => jump("steps"), { class: "l-jump" }),
-        button("The checks", () => jump("checks"), { class: "l-jump" }),
-        el("a", { href: "#/cases" }, "My investigations"),
-        el("a", { href: "#/help" }, "Help")),
-      el("a", { href: "#/new", class: "pill" }, "Start my property check")),
+      links,
+      el("div", { class: "l-nav-end" },
+        el("a", { href: "#/new", class: "pill", "aria-label": "Start my property check" },
+          el("span", { class: "long" }, "Start my property check"), el("span", { class: "short" }, "Start a check")),
+        menu)),
 
     el("header", { class: "hero" },
       el("p", { class: "hero-kicker" }, mark(), "Chain-of-title checks, built on Relate"),
@@ -59,16 +70,17 @@ export async function renderLanding(root, app) {
 
     el("section", { class: "l-section", id: "need" },
       el("h2", {}, "What you'll need: just the seller's papers"),
-      el("p", { class: "l-lede" }, "You don't need to understand them, and you don't need all of them. Each paper " +
-        "can look fine on its own; the problem usually sits between two of them, like a sale signed after the " +
-        "owner died, or an heir who never agreed. Plot Twist lines them up and finds that gap."),
+      el("p", { class: "l-lede" }, "You don't need to understand property law. Plot Twist helps connect the facts in " +
+        "your documents, but you'll need to enter the relevant information manually. Each paper can look fine on its " +
+        "own; the problem usually sits between two of them, like a sale signed after the owner died, or an heir who " +
+        "never agreed."),
       el("ul", { class: "need-list" },
         el("li", {}, el("strong", {}, "To start"), el("span", {}, "Which plot it is, and who is offering to sell it to you")),
         el("li", {}, el("strong", {}, "From the seller"), el("span", {}, "The deeds they show you: sale, gift, partition or inheritance papers")),
         el("li", {}, el("strong", {}, "If someone died"), el("span", {}, "Death certificates or the list of legal heirs, if you were given them")),
         el("li", {}, el("strong", {}, "If any"), el("span", {}, "Powers of attorney, loan papers and their releases")),
         el("li", {}, el("strong", {}, "Missing something?"), el("span", {}, "Leave it out. Plot Twist says what it couldn't check, and which papers to ask the seller for.")),
-        el("li", {}, el("strong", {}, "How it goes in"), el("span", {}, "You type in what each paper says, or import a case file (JSON). It doesn't read scans or PDFs.")))),
+        el("li", {}, el("strong", {}, "How it goes in"), el("span", {}, "For each paper you type: what kind it is, who signed, to whom, the date, which plot, and the key lines it says. Or import a case file (JSON). It doesn't read scans or PDFs.")))),
 
     el("section", { class: "l-section", id: "example" },
       el("h2", {}, "What a finding looks like"),
@@ -80,6 +92,8 @@ export async function renderLanding(root, app) {
       el("p", { class: "l-lede" },
         "Relate is an embedded graph database. There is no server: the same engine runs in Python " +
         "for the command line and as WebAssembly in this page."),
+      el("details", { class: "how-more", open: techMode() ? "" : null },
+        el("summary", {}, "Show the real queries, the graph model and the stored file"),
       el("ol", { class: "how" },
         el("li", { class: "how-tile wide" },
           el("h3", {}, "Papers become a graph"),
@@ -104,7 +118,7 @@ export async function renderLanding(root, app) {
         el("li", { class: "how-tile" },
           el("h3", {}, "One file per case"),
           el("p", {}, "The command line writes the graph and every check it ran into one packet.rl file. " +
-            "An AI assistant can read it through a read-only MCP server, but never change it.")))),
+            "An AI assistant can read it through a read-only MCP server, but never change it."))))),
 
     el("section", { class: "l-section", id: "scope" },
       el("h2", {}, "What you can trust, and what you can't"),

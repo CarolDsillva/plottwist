@@ -127,9 +127,22 @@ export function mark() {
 export const COVERAGE_LABEL = { supplied: "Supplied", partial: "Gaps", not_supplied: "Not supplied",
                                 unverified: "Not verified", not_needed: "Not needed" };
 export const isGap = (c) => ["partial", "not_supplied", "unverified"].includes(c.status);   // worth asking about; never a finding
+const COVERAGE_ICON = { supplied: "✓", partial: "◐", not_supplied: "○", unverified: "?", not_needed: "–" };
+// What each coverage status means; shown next to the list. Gaps never change the verdict.
+export function coverageKey() {
+  return el("details", { class: "cov-key" }, el("summary", {}, "What these mean"),
+    el("dl", {},
+      el("dt", {}, "✓ Supplied"), el("dd", {}, "The papers for this were entered."),
+      el("dt", {}, "◐ Gaps"), el("dd", {}, "Some were entered, but something expected is missing (for example, an owner died and no heirs are listed)."),
+      el("dt", {}, "○ Not supplied"), el("dd", {}, "Nothing was entered for this, so the checks that need it could not look."),
+      el("dt", {}, "? Not verified"), el("dd", {}, "Entered, but nobody has confirmed it is complete or genuine (for example, whether older deeds exist)."),
+      el("dt", {}, "– Not needed"), el("dd", {}, "Nothing in these papers calls for it.")));
+}
+
 export function coverageList(rows) {
   return el("ul", { class: "coverage" }, ...rows.map((c) => el("li", { class: `cov-${c.status}` },
-    el("span", { class: "cov-status" }, COVERAGE_LABEL[c.status] || c.status),
+    el("span", { class: "cov-status" }, el("span", { "aria-hidden": "true" }, `${COVERAGE_ICON[c.status] || ""} `),
+      COVERAGE_LABEL[c.status] || c.status),
     el("span", { class: "cov-text" }, el("b", {}, c.area), " ", c.detail,
       c.ask && isGap(c) ? el("span", { class: "cov-ask" }, `Ask for: ${c.ask}`) : null))));
 }
@@ -145,6 +158,13 @@ export function setTechMode(on) {
 export const VERDICT_ICON = { STOP: "✕", "ASK YOUR LAWYER": "!", INCOMPLETE: "?", "NO PROBLEMS FOUND": "✓" };
 export const verdictClass = (v) => `v-${v.split(" ")[0].toLowerCase()}`;
 export const SEVERITY_ICON = { high: "✕", medium: "!", cant_check: "?" };
+export function severityKey() {
+  return el("details", { class: "cov-key" }, el("summary", {}, "What the labels mean"),
+    el("dl", {},
+      el("dt", {}, "✕ HIGH"), el("dd", {}, "A broken link in the chain. Don't pay until it is explained and fixed."),
+      el("dt", {}, "! MEDIUM"), el("dd", {}, "Something to confirm, such as an unpaid loan or whether two names are one person."),
+      el("dt", {}, "? CAN'T CHECK"), el("dd", {}, "A fact a check needs (like a date) is missing, so that check could not run.")));
+}
 
 // Why each kind of finding matters to a buyer, in plain words. Keyed by rule id; the finding
 // itself (what happened, its steps, pages and question) always comes from the Cypher rule.

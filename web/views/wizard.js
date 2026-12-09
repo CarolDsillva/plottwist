@@ -5,9 +5,9 @@
 //   #/new/<case>/<step>   steps 1-4 for a saved case
 import { validateCase, RULE_FILES } from "../engine.js";
 import { saveCase } from "../store.js";
-import { el, button, count, term, personLabel, coverageList, isGap, VERDICT_ICON, verdictClass } from "../ui.js";
-import { deedForm, deathForm, heirForm, personForm, offerForm } from "./forms.js";
-import { docCard, personCard, plotCard, cardSection, emptyState, citations } from "./case.js";
+import { el, button, count, term, personLabel, coverageList, coverageKey, isGap, VERDICT_ICON, verdictClass } from "../ui.js";
+import { deedForm, deathForm, heirForm, personForm, offerForm, plotForm } from "./forms.js";
+import { docCard, personCard, plotCard, pageCard, cardSection, emptyState, citations } from "./case.js";
 
 const STEPS = [
   ["Property", "Which land are you checking?"],
@@ -157,12 +157,19 @@ function stepTwo(app) {
       button("Add a document", () => deedForm(app), { class: f.parties.length ? "primary" : "" }),
       button("Add a death record", () => deathForm(app)),
       button(`Add ${term(r, "heir").toLowerCase()}`, () => heirForm(app)),
+      button(`Add a ${term(r, "parcel_id").toLowerCase()}`, () => plotForm(app)),
+      f.parcels.length ? button("Split a plot", () => plotForm(app, null,
+        { parent: f.proposed_sale?.parcel || f.parcels.find((c) => !c.parent)?.id || f.parcels[0].id })) : null,
       button(f.proposed_sale ? "Edit the sale you are checking" : "Add the sale you are checking", () => offerForm(app))),
     f.parties.length ? cardSection("People and organisations", f.parties.length, null, f.parties.map((p) => personCard(app, p)))
       : emptyState("No people yet.", "Add the owners, buyers, lenders and heirs named on the papers. Then add the documents between them.",
           button("Add the first person", () => personForm(app), { class: "primary" })),
     cardSection("Documents, oldest first", f.deeds.length, null, deeds.map((d) => docCard(app, d))),
-    cardSection(`Land (${term(r, "parcel_id")})`, f.parcels.length, null, f.parcels.map((c) => plotCard(app, c))),
+    cardSection(`Land (${term(r, "parcel_id")})`, f.parcels.length,
+      button(`Add a ${term(r, "parcel_id").toLowerCase()}`, () => plotForm(app), { class: "link" }),
+      f.parcels.map((c) => plotCard(app, c))),
+    f.parcels.length ? el("p", { class: "hint" }, "Was the land divided? Use \"Split off a plot\" on the bigger plot and " +
+      "give each piece its area, so Plot Twist can check that the pieces sold don't add up to more land than exists.") : null,
     deathsAndHeirs(app));
 }
 
@@ -189,14 +196,7 @@ function stepThree(app) {
       "When you add a document, what you type under \"What the document says\" becomes its page."),
     el("p", { class: "hint" }, "Plot Twist cannot tell whether a page is genuine: entered is not verified. Check originals " +
       "at the registry or with a lawyer. There is no PDF or scan upload; type in the key lines."),
-    f.pages.length ? el("ul", { class: "page-cards" }, ...f.pages.map((p) => {
-      const facts = cites.get(p.id) || [];
-      return el("li", { class: `page-card${facts.length ? "" : " unused"}` },
-        el("p", { class: "ec-kind" }, el("span", { class: "k k-page", "aria-hidden": "true" }), p.id),
-        el("p", { class: "pc-excerpt" }, p.excerpt),
-        el("p", { class: "ec-line" }, facts.length ? `Cited by: ${facts.join("; ")}` : "Not cited by any fact."),
-        el("div", { class: "ec-actions" }, button("Read", () => app.openPage(p.id), { class: "link" })));
-    })) : emptyState("No pages yet.", "Pages appear here as you add documents in step 2.",
+    f.pages.length ? el("ul", { class: "page-cards" }, ...f.pages.map((p) => pageCard(app, p, cites))) : emptyState("No pages yet.", "Pages appear here as you add documents in step 2.",
       el("a", { class: "btn", href: `#/new/${encodeURIComponent(app.case.id)}/2` }, "Go to ownership history")),
     el("details", { class: "advanced" }, el("summary", {}, "Advanced: work with a JSON file"),
       el("p", { class: "hint" }, "Export this case to keep a copy, move it to another browser, or run it with the " +
@@ -230,7 +230,7 @@ function stepFour(app) {
       f.proposed_sale ? null : button("Add the sale you are checking", () => offerForm(app))) : null,
     el("section", {}, el("h3", {}, "What the papers cover"),
       el("p", { class: "hint" }, gaps.length ? `${count(gaps.length, "area")} to confirm. Gaps don't change the result.` : "Nothing flagged."),
-      coverageList(r.coverage)),
+      coverageKey(), coverageList(r.coverage)),
     el("section", { class: "wiz-result" }, el("h3", {}, "Result"),
       el("p", { class: "hint" }, `The ${RULE_FILES.length} checks ran on Relate when you last saved.`),
       el("div", { class: `stamp ${verdictClass(r.verdict)}` },

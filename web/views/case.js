@@ -12,7 +12,7 @@ import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { SEVERITY_LABEL, VERDICT_NOTE, RULE_FILES, validateCase } from "../engine.js";
 import { buildElements, STYLE, highlight, clearHighlight, showPages } from "../graph.js";
 import { chainSteps, drawChain } from "../../plottwist/templates/chain.js";
-import { el, button, count, term, deedType, personLabel, plotFamily, neighbourhood, nodeCount, coverageList, isGap,
+import { el, button, count, term, deedType, personLabel, plotFamily, neighbourhood, nodeCount, coverageList, coverageKey, severityKey, isGap,
          techMode, VERDICT_ICON, verdictClass, SEVERITY_ICON, WHY, COVERAGE_LABEL } from "../ui.js";
 import { deedForm, deathForm, heirForm, personForm, plotForm, offerForm, pageForm } from "./forms.js";
 import { CHECKS } from "./demo.js";
@@ -155,7 +155,7 @@ function overviewTab(app) {
           el("span", { "aria-hidden": "true" }, `${VERDICT_ICON[r.verdict]} `), r.verdict)),
         el("div", {}, el("dt", {}, "Checks run"), el("dd", {}, String(RULE_FILES.length))),
         el("div", {}, el("dt", {}, "Findings"), el("dd", {}, String(r.flags.length))),
-        el("div", {}, el("dt", {}, "Missing or unconfirmed"), el("dd", {}, gaps.length ? count(gaps.length, "area") : "None noted"))),
+        el("div", {}, el("dt", {}, "Missing or unconfirmed"), el("dd", {}, gaps.length ? `${gaps.length} section${gaps.length === 1 ? " needs" : "s need"} confirmation` : "None noted"))),
       el("p", { class: "ov-note" }, VERDICT_NOTE[r.verdict]),
       saleBox(app),
       el("div", { class: "ov-next" },
@@ -179,7 +179,7 @@ function overviewTab(app) {
       el("p", { class: "hint" }, "A separate layer from the findings: gaps never change the verdict, but a clean " +
         "result means less where the papers are thin. Everything here was entered by a person; nothing was verified " +
         "against a registry."),
-      coverageList(r.coverage)));
+      coverageKey(), coverageList(r.coverage)));
 }
 
 function saleBox(app) {
@@ -299,6 +299,7 @@ export function plotCard(app, c) {
       el("a", { href: caseHref(app, `/plot/${encodeURIComponent(c.id)}`), class: "link-a" }, "View history"),
       button("Edit", () => plotForm(app, c), { class: "link" }),
       button("Add a document", () => deedForm(app, null, { parcel: c.id }), { class: "link" }),
+      button("Split off a plot", () => plotForm(app, null, { parent: c.id }), { class: "link" }),
       button("Remove", () => removeWith(app, app.labelOf(c), (next) => {
         next.facts.parcels = next.facts.parcels.filter((x) => x.id !== c.id);
       }), { class: "link danger" })));
@@ -328,24 +329,39 @@ function evidenceTab(app) {
       el("h3", { id: "ev-cover-h" }, "What the papers cover"),
       el("p", { class: "hint" }, "Entered is not the same as verified. Plot Twist checks that the facts you entered " +
         "agree with each other; it cannot tell whether a page is genuine."),
-      coverageList(app.result.coverage)),
+      coverageKey(), coverageList(app.result.coverage)),
     el("section", { "aria-labelledby": "ev-pages-h" },
       el("div", { class: "card-section-head" }, el("h3", { id: "ev-pages-h" }, `Source pages (${f.pages.length})`)),
       el("p", { class: "hint" }, fromSample
         ? "These pages come with the fictional sample case. Every finding links back to them."
         : "Each page holds what you typed as \"what the document says\". Plot Twist does not read scans or PDFs."),
-      f.pages.length ? el("ul", { class: "page-cards" }, ...f.pages.map((p) => {
-        const facts = cites.get(p.id) || [];
-        return el("li", { class: `page-card${facts.length ? "" : " unused"}` },
-          el("p", { class: "ec-kind" }, el("span", { class: "k k-page", "aria-hidden": "true" }), p.id,
-            el("span", { class: "pc-origin" }, p.id.startsWith("u-page-") || app.case.pageText[p.id] != null ? "Entered by hand" : "From the sample packet")),
-          el("p", { class: "pc-excerpt" }, p.excerpt),
-          el("p", { class: "ec-line" }, facts.length ? `Cited by: ${facts.join("; ")}` : "Not cited by any fact."),
-          el("div", { class: "ec-actions" },
-            button("Read", () => app.openPage(p.id), { class: "link" }),
-            p.id.startsWith("u-page-") ? button("Edit text", () => pageForm(app, p), { class: "link" }) : null));
-      })) : emptyState("No source pages yet.", "Pages are created when you add a document, death record or heir and fill in what it says.",
+      f.pages.length ? el("ul", { class: "page-cards" }, ...f.pages.map((p) => pageCard(app, p, cites))) : emptyState("No source pages yet.", "Pages are created when you add a document, death record or heir and fill in what it says.",
                        button("Add a document", () => deedForm(app), { class: "primary" }))));
+}
+
+// One source page: what it says, which facts cite it, and how to change them. Pages typed in
+// here can be edited directly; a sample page stays as it is, and editing the fact that cites it
+// gives the user their own page (see setPageText in forms.js).
+export function pageCard(app, p, cites) {
+  const f = app.case.facts;
+  const r = app.region;
+  const facts = cites.get(p.id) || [];
+  const own = p.id.startsWith("u-page-");
+  const edits = [
+    ...f.deeds.filter((d) => d.page === p.id).map((d) => [`Edit ${deedType(r, d.type).toLowerCase()}`, () => deedForm(app, d)]),
+    ...f.deaths.filter((d) => d.page === p.id).map((d) => ["Edit death record", () => deathForm(app, d)]),
+    ...f.heirs.filter((h) => h.page === p.id).map((h) => [`Edit ${term(r, "heir").toLowerCase()} record`, () => heirForm(app, h)]),
+    ...(f.proposed_sale?.page === p.id ? [["Edit the sale being checked", () => offerForm(app)]] : []),
+  ];
+  return el("li", { class: `page-card${facts.length ? "" : " unused"}` },
+    el("p", { class: "ec-kind" }, el("span", { class: "k k-page", "aria-hidden": "true" }), p.id,
+      el("span", { class: "pc-origin" }, own || app.case.pageText[p.id] != null ? " Entered by hand" : " From the sample packet")),
+    el("p", { class: "pc-excerpt" }, p.excerpt),
+    el("p", { class: "ec-line" }, facts.length ? `Cited by: ${facts.join("; ")}` : "Not cited by any fact."),
+    el("div", { class: "ec-actions" },
+      button("Read", () => app.openPage(p.id), { class: "link" }),
+      own ? button("Edit text", () => pageForm(app, p), { class: "link" }) : null,
+      ...edits.map(([label, fn]) => button(label, fn, { class: "link" }))));
 }
 
 // ---- Findings ----
@@ -366,6 +382,7 @@ function drawFindings(app) {
       "title is good: the checks only see the documents in this case. See what the papers leave out below."));
   } else {
     kids.push(el("p", { class: "hint" }, "Pick one to light up its path in the graph."));
+    kids.push(severityKey());
     const list = el("ol", { class: "findings" });
     flags.forEach((f, i) => list.append(findingCard(app, f, i)));
     kids.push(list);

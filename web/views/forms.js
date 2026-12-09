@@ -280,18 +280,24 @@ export function personForm(app, person = null) {
   });
 }
 
-export function plotForm(app, plot = null) {
+// preset.parent: open as "split a plot out of this one".
+export function plotForm(app, plot = null, preset = {}) {
   const r = app.region;
-  const values = plot ? { ...plot, area: plot.area ?? "" } : { parcel_id: "", place: app.defaultPlace(), area: "" };
+  const parent = preset.parent ? app.case.facts.parcels.find((c) => c.id === preset.parent) : null;
+  const values = plot ? { ...plot, area: plot.area ?? "" }
+    : { parcel_id: "", place: parent?.place || app.defaultPlace(), area: "", parent: "", ...preset };
   openForm({
-    title: plot ? `Edit ${app.labelOf(plot)}` : `Add a ${term(r, "parcel_id").toLowerCase()}`,
+    title: plot ? `Edit ${app.labelOf(plot)}` : parent ? `Split a plot out of ${app.labelOf(parent)}`
+      : `Add a ${term(r, "parcel_id").toLowerCase()}`,
+    intro: plot ? null : "If land was divided, add each piece with \"Carved out of\" set to the bigger plot. With areas " +
+      "filled in, the check for overselling (R4) adds the pieces up against the plot they came from.",
     values,
     fields: [
       { key: "parcel_id", label: term(r, "parcel_id"), required: true, placeholder: r.parcel_id_example,
         hint: `For example ${r.parcel_id_example}.` },
       { key: "place", label: term(r, "place"), required: true },
       { key: "area", label: `Area (${r.area_unit})`, type: "number" },
-      { key: "parent", label: "Carved out of", type: "select",
+      { key: "parent", label: "Carved out of", type: "select", hint: "Leave empty for a plot that wasn't split off another one.",
         options: plotOptions(app).filter(([id]) => !plot || id !== plot.id), empty: "Not carved out of another plot" },
     ],
     onSave: (s) => app.commit((next) => {

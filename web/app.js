@@ -34,7 +34,7 @@ const fetchText = async (path) => {
 // ---- The worker (Relate WebAssembly) ----
 // Bump BUILD whenever worker.js or what it imports changes: browsers cache files on GitHub
 // Pages, and an old cached worker answering the new app broke the landing graph once.
-const BUILD = "2026-12-09b";
+const BUILD = "2026-12-10";
 const worker = new Worker(new URL(`./worker.js?v=${BUILD}`, import.meta.url), { type: "module" });
 let pending = Promise.resolve();
 function ask(message) {
@@ -123,8 +123,12 @@ const app = {
     this.idx = index(c.facts);
     const nodes = result.graph.filter((r) => r.kind === "node").length;
     const rels = result.graph.length - nodes;
-    setStatus(`Relate (WebAssembly, in memory): ${nodes} nodes and ${rels} relationships. ` +
-      `${RULE_FILES.length} Cypher rule files and the same-person matcher ran in ${result.ms} ms.`);
+    const n = result.flags.length;
+    setStatus(techMode()
+      ? `Relate (WebAssembly, in memory): ${nodes} nodes and ${rels} relationships. ` +
+        `${RULE_FILES.length} Cypher rule files and the same-person matcher ran in ${result.ms} ms.`
+      : `Check complete: ${n ? `${n} finding${n === 1 ? "" : "s"} to review` : "no problems found in these papers"}. ` +
+        "Saved in this browser.");
   },
 
   answer(a, b, same) {
