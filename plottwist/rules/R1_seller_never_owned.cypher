@@ -3,7 +3,7 @@ MATCH (s:Party)-[:GRANTOR]->(sale:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
 WHERE NOT (sale)-[:EXECUTED_UNDER]->(:Deed)
 // getting the whole parcel counts as getting each plot later carved from it
 OPTIONAL MATCH (s)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
-  WHERE acq.type IN ['Sale','Gift','Partition','Release'] AND acq.date < sale.date
+  WHERE acq.type IN ['Sale','Gift','Partition','Release','Inheritance'] AND acq.date < sale.date
 OPTIONAL MATCH (s)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
 WITH s, sale, c, count(acq) + count(pacq) AS sources
 WHERE sources = 0

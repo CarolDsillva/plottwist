@@ -1,53 +1,220 @@
 {
   "name": "Survey 47/2, Hosakere (fictional)",
   "fictional": true,
-  "proposed_sale": {"seller": "prakash", "parcel": "s47_2", "page": "p09"},
+  "proposed_sale": {
+    "seller": "prakash",
+    "parcel": "s47_2",
+    "page": "p09"
+  },
   "pages": [
-    {"id": "p01", "file": "pages/01-sale-deed-1994.md", "excerpt": "Ramaiah sells Survey No. 47/2, Hosakere, measuring 10,000 sq ft, to Lakshmamma"},
-    {"id": "p02", "file": "pages/02-gpa-2010.md", "excerpt": "Lakshmamma appoints Suresh as General Power of Attorney to sell Survey No. 47/2"},
-    {"id": "p03", "file": "pages/03-mortgage-2012.md", "excerpt": "Lakshmamma mortgages Survey No. 47/2 to Hosakere Co-operative Bank (fictional)"},
-    {"id": "p04", "file": "pages/04-sale-deed-2014.md", "excerpt": "Lakshmama sells Sy No 47-2, Hosakeri, measuring 10,000 sq ft, to Venkatesh"},
-    {"id": "p05", "file": "pages/05-death-certificate-2016.md", "excerpt": "Death of Lakshmamma recorded on 02-02-2016"},
-    {"id": "p06", "file": "pages/06-sale-deed-2018.md", "excerpt": "Suresh, as GPA holder for Lakshmamma, sells Survey No. 47/2 to Prakash"},
-    {"id": "p07", "file": "pages/07-family-tree.md", "excerpt": "Legal heirs of Lakshmamma: Kavya (daughter), Mohan (son)"},
-    {"id": "p08", "file": "pages/08-release-deed-2019.md", "excerpt": "Mohan releases all his rights in Survey No. 47/2 to Prakash"},
-    {"id": "p09", "file": "pages/09-sale-offer-2026.md", "excerpt": "Prakash offers Survey No. 47/2 for sale"}
+    {
+      "id": "p01",
+      "file": "pages/01-sale-deed-1994.md",
+      "excerpt": "Ramaiah sells Survey No. 47/2, Hosakere, measuring 10,000 sq ft, to Lakshmamma"
+    },
+    {
+      "id": "p02",
+      "file": "pages/02-gpa-2010.md",
+      "excerpt": "Lakshmamma appoints Suresh as General Power of Attorney to sell Survey No. 47/2"
+    },
+    {
+      "id": "p03",
+      "file": "pages/03-mortgage-2012.md",
+      "excerpt": "Lakshmamma mortgages Survey No. 47/2 to Hosakere Co-operative Bank (fictional)"
+    },
+    {
+      "id": "p04",
+      "file": "pages/04-sale-deed-2014.md",
+      "excerpt": "Lakshmama sells Sy No 47-2, Hosakeri, measuring 10,000 sq ft, to Venkatesh"
+    },
+    {
+      "id": "p05",
+      "file": "pages/05-death-certificate-2016.md",
+      "excerpt": "Death of Lakshmamma recorded on 02-02-2016"
+    },
+    {
+      "id": "p06",
+      "file": "pages/06-sale-deed-2018.md",
+      "excerpt": "Suresh, as GPA holder for Lakshmamma, sells Survey No. 47/2 to Prakash"
+    },
+    {
+      "id": "p07",
+      "file": "pages/07-family-tree.md",
+      "excerpt": "Legal heirs of Lakshmamma: Kavya (daughter), Mohan (son)"
+    },
+    {
+      "id": "p08",
+      "file": "pages/08-release-deed-2019.md",
+      "excerpt": "Mohan releases all his rights in Survey No. 47/2 to Prakash"
+    },
+    {
+      "id": "p09",
+      "file": "pages/09-sale-offer-2026.md",
+      "excerpt": "Prakash offers Survey No. 47/2 for sale"
+    }
   ],
   "parcels": [
-    {"id": "s47_2", "survey_no": "Survey No. 47/2", "village": "Hosakere", "extent_sqft": 10000, "page": "p01"},
-    {"id": "s47_2v", "survey_no": "Sy No 47-2", "village": "Hosakeri", "extent_sqft": 10000, "page": "p04"}
+    {
+      "id": "s47_2",
+      "page": "p01",
+      "parcel_id": "47/2",
+      "place": "Hosakere",
+      "area": 10000
+    },
+    {
+      "id": "s47_2v",
+      "page": "p04",
+      "parcel_id": "47-2",
+      "place": "Hosakeri",
+      "area": 10000
+    }
   ],
   "parties": [
-    {"id": "ramaiah", "name": "Ramaiah"},
-    {"id": "lakshmamma", "name": "Lakshmamma"},
-    {"id": "lakshmama", "name": "Lakshmama"},
-    {"id": "suresh", "name": "Suresh"},
-    {"id": "bank", "name": "Hosakere Co-operative Bank (fictional)"},
-    {"id": "venkatesh", "name": "Venkatesh"},
-    {"id": "prakash", "name": "Prakash"},
-    {"id": "kavya", "name": "Kavya"},
-    {"id": "mohan", "name": "Mohan"}
+    {
+      "id": "ramaiah",
+      "name": "Ramaiah"
+    },
+    {
+      "id": "lakshmamma",
+      "name": "Lakshmamma"
+    },
+    {
+      "id": "lakshmama",
+      "name": "Lakshmama"
+    },
+    {
+      "id": "suresh",
+      "name": "Suresh"
+    },
+    {
+      "id": "bank",
+      "name": "Hosakere Co-operative Bank (fictional)"
+    },
+    {
+      "id": "venkatesh",
+      "name": "Venkatesh"
+    },
+    {
+      "id": "prakash",
+      "name": "Prakash"
+    },
+    {
+      "id": "kavya",
+      "name": "Kavya"
+    },
+    {
+      "id": "mohan",
+      "name": "Mohan"
+    }
   ],
   "deeds": [
-    {"id": "d1994_sale", "type": "Sale", "doc_no": "HSK-1994-118", "date": "1994-05-01",
-     "grantors": ["ramaiah"], "grantees": ["lakshmamma"], "parcel": "s47_2", "extent_sqft": 10000, "page": "p01"},
-    {"id": "d2010_gpa", "type": "GPA", "doc_no": "HSK-2010-044", "date": "2010-03-01",
-     "grantors": ["lakshmamma"], "grantees": ["suresh"], "parcel": "s47_2", "page": "p02"},
-    {"id": "d2012_mortgage", "type": "Mortgage", "doc_no": "HSK-2012-207", "date": "2012-09-15",
-     "grantors": ["lakshmamma"], "grantees": ["bank"], "parcel": "s47_2", "page": "p03"},
-    {"id": "d2014_sale", "type": "Sale", "doc_no": "HSK-2014-091", "date": "2014-11-20",
-     "grantors": ["lakshmama"], "grantees": ["venkatesh"], "parcel": "s47_2v", "extent_sqft": 10000, "page": "p04"},
-    {"id": "d2018_sale", "type": "Sale", "doc_no": "HSK-2018-330", "date": "2018-07-10",
-     "grantors": ["suresh"], "grantees": ["prakash"], "parcel": "s47_2", "extent_sqft": 10000,
-     "under_poa": "d2010_gpa", "page": "p06"},
-    {"id": "d2019_release", "type": "Release", "doc_no": "HSK-2019-012", "date": "2019-01-25",
-     "grantors": ["mohan"], "grantees": ["prakash"], "parcel": "s47_2", "page": "p08"}
+    {
+      "id": "d1994_sale",
+      "type": "Sale",
+      "doc_no": "HSK-1994-118",
+      "date": "1994-05-01",
+      "grantors": [
+        "ramaiah"
+      ],
+      "grantees": [
+        "lakshmamma"
+      ],
+      "parcel": "s47_2",
+      "page": "p01",
+      "area": 10000
+    },
+    {
+      "id": "d2010_gpa",
+      "type": "POA",
+      "doc_no": "HSK-2010-044",
+      "date": "2010-03-01",
+      "grantors": [
+        "lakshmamma"
+      ],
+      "grantees": [
+        "suresh"
+      ],
+      "parcel": "s47_2",
+      "page": "p02"
+    },
+    {
+      "id": "d2012_mortgage",
+      "type": "Lien",
+      "doc_no": "HSK-2012-207",
+      "date": "2012-09-15",
+      "grantors": [
+        "lakshmamma"
+      ],
+      "grantees": [
+        "bank"
+      ],
+      "parcel": "s47_2",
+      "page": "p03"
+    },
+    {
+      "id": "d2014_sale",
+      "type": "Sale",
+      "doc_no": "HSK-2014-091",
+      "date": "2014-11-20",
+      "grantors": [
+        "lakshmama"
+      ],
+      "grantees": [
+        "venkatesh"
+      ],
+      "parcel": "s47_2v",
+      "page": "p04",
+      "area": 10000
+    },
+    {
+      "id": "d2018_sale",
+      "type": "Sale",
+      "doc_no": "HSK-2018-330",
+      "date": "2018-07-10",
+      "grantors": [
+        "suresh"
+      ],
+      "grantees": [
+        "prakash"
+      ],
+      "parcel": "s47_2",
+      "under_poa": "d2010_gpa",
+      "page": "p06",
+      "area": 10000
+    },
+    {
+      "id": "d2019_release",
+      "type": "Release",
+      "doc_no": "HSK-2019-012",
+      "date": "2019-01-25",
+      "grantors": [
+        "mohan"
+      ],
+      "grantees": [
+        "prakash"
+      ],
+      "parcel": "s47_2",
+      "page": "p08"
+    }
   ],
   "deaths": [
-    {"party": "lakshmamma", "date": "2016-02-02", "page": "p05"}
+    {
+      "party": "lakshmamma",
+      "date": "2016-02-02",
+      "page": "p05"
+    }
   ],
   "heirs": [
-    {"heir": "kavya", "of": "lakshmamma", "page": "p07"},
-    {"heir": "mohan", "of": "lakshmamma", "page": "p07"}
-  ]
+    {
+      "heir": "kavya",
+      "of": "lakshmamma",
+      "page": "p07"
+    },
+    {
+      "heir": "mohan",
+      "of": "lakshmamma",
+      "page": "p07"
+    }
+  ],
+  "region": "in"
 }

@@ -1,0 +1,58 @@
+{
+  "id": "us",
+  "name": "United States (example county)",
+  "rule_pack": "example rules modelled on US county recording practice, not legal advice",
+  "area_unit": "sq ft",
+  "parcel_label": "APN {parcel_id}, {place}",
+  "terms": {
+    "parcel_id": "Assessor's parcel number (APN)",
+    "place": "County",
+    "owner": "Owner of record",
+    "agent": "Attorney-in-fact",
+    "lender": "Lender",
+    "heir": "Heir",
+    "registry": "County recorder"
+  },
+  "deed_types": {
+    "Sale": "Warranty deed",
+    "Gift": "Gift deed",
+    "Partition": "Partition deed",
+    "Release": "Quitclaim deed",
+    "Inheritance": "Affidavit of heirship",
+    "POA": "Power of attorney",
+    "Revocation": "Power of attorney revoked",
+    "Lien": "Deed of trust",
+    "LienRelease": "Deed of reconveyance"
+  },
+  "name_clues": [
+    {
+      "key": "middle",
+      "label": "Middle name or initial",
+      "conflict": true
+    },
+    {
+      "key": "suffix",
+      "label": "Suffix (Jr., Sr., III)",
+      "conflict": true
+    }
+  ],
+  "local_words": [
+    "apn",
+    "county",
+    "recorder",
+    "warranty",
+    "quitclaim",
+    "deed of trust",
+    "reconveyance",
+    "escrow",
+    "title insurance",
+    "attorney-in-fact"
+  ],
+  "parcel_id_pattern": "^\\d{3}-\\d{3}-\\d{3}$",
+  "parcel_id_example": "104-221-017",
+  "glossary": {
+    "APN": "Assessor's parcel number: the county's ID for a piece of land.",
+    "Deed of trust": "A loan secured on the land; a reconveyance ends it.",
+    "Seller impersonation": "Someone pretends to be the owner of vacant or inherited land and sells it."
+  }
+}

@@ -66,7 +66,8 @@ function runChecks(facts) {
   return new Promise((resolve, reject) => {
     worker.onmessage = ({ data }) => (data.ok ? resolve(data.result) : reject(new Error(data.error)));
     worker.onerror = (e) => reject(new Error(e.message || "The checker could not start."));
-    worker.postMessage({ facts });
+    fetch(new URL(`../regions/${facts.region ?? "in"}.json`, import.meta.url), { cache: "no-cache" })
+      .then((r) => r.json()).then((region) => worker.postMessage({ facts, region }), reject);
   });
 }
 

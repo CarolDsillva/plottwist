@@ -1,5 +1,5 @@
 // Runs Relate (WebAssembly) off the main thread. Each message is one packet to check:
-//   in:  {facts}            out: {ok:true, result} or {ok:false, error}
+//   in:  {facts, region}    out: {ok:true, result} or {ok:false, error}
 // Every check is a fresh in-memory graph, so edits on the page never leak between runs.
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
 import { RULE_FILES, checkPacket } from "./engine.js";
@@ -20,7 +20,7 @@ const ready = (async () => {
 self.onmessage = async ({ data }) => {
   try {
     const { rules, chainQuery, graphQuery } = await ready;
-    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, rules, chainQuery, graphQuery) });
+    self.postMessage({ ok: true, result: checkPacket(RelateDb, data.facts, data.region, rules, chainQuery, graphQuery) });
   } catch (err) {
     self.postMessage({ ok: false, error: String(err && err.message ? err.message : err) });
   }

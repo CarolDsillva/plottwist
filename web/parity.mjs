@@ -12,8 +12,9 @@ const wasm = join(here, "vendor", "relate-wasm", "relate_bg.wasm");
 await init({ module_or_path: readFileSync(wasm) });
 
 const facts = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const region = JSON.parse(readFileSync(join(here, "..", "regions", `${facts.region ?? "in"}.json`), "utf8"));
 const rules = RULE_FILES.map((f) => [f, readFileSync(join(here, "..", "plottwist", "rules", f), "utf8")]);
 const query = (f) => readFileSync(join(here, "..", "plottwist", "queries", f), "utf8");
 const chainQuery = query("chain.cypher");
 const graphQuery = query("graph.cypher");
-process.stdout.write(JSON.stringify(checkPacket(RelateDb, facts, rules, chainQuery, graphQuery)));
+process.stdout.write(JSON.stringify(checkPacket(RelateDb, facts, region, rules, chainQuery, graphQuery)));

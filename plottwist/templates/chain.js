@@ -6,8 +6,8 @@ const RANK = { high: 0, medium: 1, cant_check: 2 };
 
 const WHAT = {
   Sale: "Sale", Gift: "Gift", Partition: "Partition", Release: "Release of share",
-  GPA: "Power of attorney", Revocation: "Power of attorney cancelled",
-  Mortgage: "Mortgage", Discharge: "Loan repaid (discharge)",
+  POA: "Power of attorney", Revocation: "Power of attorney cancelled",
+  Lien: "Loan secured on the land", LienRelease: "Loan repaid", Inheritance: "Inheritance",
 };
 
 // Pure: chain rows + findings -> plain steps to draw. Tested in Node.

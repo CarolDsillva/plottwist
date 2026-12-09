@@ -35,7 +35,7 @@ def _split_plot_without_an_area():
     facts = _facts("split-plot")
     for item in facts["parcels"] + facts["deeds"]:
         if item.get("parcel", item["id"]) == "s88_1":
-            item["extent_sqft"] = None
+            item["area"] = None
     return facts
 
 

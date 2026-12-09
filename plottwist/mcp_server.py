@@ -89,13 +89,14 @@ def query_graph(packet: str, cypher: str) -> dict:
     """Run a READ-ONLY Cypher query on a packet's Relate graph (writes are refused).
 
     Graph model:
-      (:Party {id,name})-[:GRANTOR]->(:Deed {id,type,date,doc_no,extent_sqft})-[:GRANTEE]->(:Party)
-      (:Deed)-[:CONVEYS]->(:Parcel {id,label,survey_no,village,extent_sqft})
-      (:Deed)-[:EXECUTED_UNDER]->(:Deed {type:'GPA'})   (:Deed)-[:REVOKES|DISCHARGES]->(:Deed)
+      (:Party {id,name,...name clues})-[:GRANTOR]->(:Deed {id,type,date,doc_no,area})-[:GRANTEE]->(:Party)
+      (:Deed)-[:CONVEYS]->(:Parcel {id,label,parcel_id,place,area,unit})
+      (:Deed)-[:EXECUTED_UNDER]->(:Deed {type:'POA'})   (:Deed)-[:REVOKES|RELEASES]->(:Deed)
+      (:Party)-[:SAME_AS|NOT_SAME]->(:Party)   (the user's answers about who is who)
       (:Party)-[:DIED_ON]->(:Event {type:'Death',date})  (:Party)-[:HEIR_OF]->(:Party)
       (:Parcel)-[:SUBDIVIDED_INTO]->(:Parcel)  (:Offer {note})-[:SELLER]->(:Party), (:Offer)-[:OF]->(:Parcel)
       every fact -[:CITED_IN]->(:SourcePage {id,file,excerpt})
-    Deed types: Sale, Gift, Partition, Release, GPA, Revocation, Mortgage, Discharge.
+    Deed types: Sale, Gift, Partition, Release, Inheritance, POA, Revocation, Lien, LienRelease.
     At most 200 rows; 10 second limit.
     """
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:

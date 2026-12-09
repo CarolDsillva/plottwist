@@ -37,31 +37,41 @@ function run(db, query, params) {
 function withDefaults(f) {
   return {
     fictional: true,
-    rule_pack: "example rules (Indian registration practice), not legal advice",
+    region: "in",
     ...f,
-    parcels: f.parcels.map((p) => ({ extent_sqft: null, parent: null, page: null, ...p })),
+    parties: f.parties.map((p) => ({ clues: {}, ...p })),
+    parcels: f.parcels.map((p) => ({ area: null, parent: null, page: null, ...p })),
     deeds: f.deeds.map((d) => ({
-      doc_no: null, date: null, grantors: [], grantees: [], parcel: null, extent_sqft: null,
-      under_poa: null, revokes: null, discharges: null, ...d,
+      doc_no: null, date: null, grantors: [], grantees: [], parcel: null, area: null,
+      under_poa: null, revokes: null, releases: null, ...d,
     })),
     deaths: (f.deaths || []).map((d) => ({ date: null, ...d })),
     heirs: f.heirs || [],
+    identity: (f.identity || []).map((i) => ({ note: null, ...i })),
   };
 }
 
-// Port of loader.load(): build the graph from facts.json into an empty db.
-export function loadFacts(db, facts) {
+// Same as regions.parcel_label() in Python.
+export function parcelLabel(region, parcelId, place) {
+  return region.parcel_label.replaceAll("{parcel_id}", parcelId).replaceAll("{place}", place);
+}
+
+// Port of loader.build_graph(): build the graph from facts.json into an empty db.
+// region: the parsed regions/<facts.region>.json pack.
+export function loadFacts(db, facts, region) {
   const p = withDefaults(facts);
+  if (region.id !== p.region) throw new Error(`Region pack ${region.id} does not match the case (${p.region}).`);
   const x = (q, params) => run(db, q, params);
 
-  x("CREATE (:Packet {name:$name, fictional:$fictional, rule_pack:$rule_pack})",
-    { name: p.name, fictional: p.fictional, rule_pack: p.rule_pack });
+  x("CREATE (:Packet {name:$name, fictional:$fictional, region:$region, rule_pack:$rule_pack, area_unit:$unit})",
+    { name: p.name, fictional: p.fictional, region: p.region, rule_pack: region.rule_pack, unit: region.area_unit });
   x("UNWIND $rows AS r CREATE (:SourcePage {id:r.id, file:r.file, excerpt:r.excerpt})", { rows: p.pages });
-  x("UNWIND $rows AS r CREATE (:Party {id:r.id, name:r.name})", { rows: p.parties });
+  x("UNWIND $rows AS r CREATE (p:Party {id:r.id, name:r.name}) SET p += r.clues", { rows: p.parties });
   x(`UNWIND $rows AS r
-     CREATE (:Parcel {id:r.id, survey_no:r.survey_no, village:r.village,
-                      extent_sqft:r.extent_sqft,
-                      label: r.survey_no + ', ' + r.village})`, { rows: p.parcels });
+     CREATE (:Parcel {id:r.id, parcel_id:r.parcel_id, place:r.place, area:r.area,
+                      unit:$unit, label:r.label})`,
+    { unit: region.area_unit,
+      rows: p.parcels.map((c) => ({ ...c, label: parcelLabel(region, c.parcel_id, c.place) })) });
   x(`UNWIND $rows AS r
      MATCH (c:Parcel {id:r.id}) MATCH (p:Parcel {id:r.parent})
      CREATE (p)-[:SUBDIVIDED_INTO]->(c)`, { rows: p.parcels.filter((c) => c.parent) });
@@ -72,7 +82,7 @@ export function loadFacts(db, facts) {
   const deeds = p.deeds;
   x(`UNWIND $rows AS r
      CREATE (d:Deed {id:r.id, type:r.type, doc_no:r.doc_no, date:date(r.date),
-                     extent_sqft:r.extent_sqft})
+                     area:r.area})
      WITH d, r
      MATCH (s:SourcePage {id:r.page})
      CREATE (d)-[:CITED_IN]->(s)`, { rows: deeds });
@@ -84,8 +94,8 @@ export function loadFacts(db, facts) {
      CREATE (d)-[:GRANTEE]->(p)`, { rows: deeds });
   x(`UNWIND $rows AS r
      MATCH (d:Deed {id:r.id}) MATCH (c:Parcel {id:r.parcel})
-     CREATE (d)-[:CONVEYS {extent_sqft:r.extent_sqft}]->(c)`, { rows: deeds.filter((d) => d.parcel) });
-  for (const [field, rel] of [["under_poa", "EXECUTED_UNDER"], ["revokes", "REVOKES"], ["discharges", "DISCHARGES"]]) {
+     CREATE (d)-[:CONVEYS {area:r.area}]->(c)`, { rows: deeds.filter((d) => d.parcel) });
+  for (const [field, rel] of [["under_poa", "EXECUTED_UNDER"], ["revokes", "REVOKES"], ["releases", "RELEASES"]]) {
     x(`UNWIND $rows AS r
        MATCH (d:Deed {id:r.id}) MATCH (t:Deed {id:r.${field}})
        CREATE (d)-[:${rel}]->(t)`, { rows: deeds.filter((d) => d[field]) });
@@ -103,6 +113,12 @@ export function loadFacts(db, facts) {
   if (p.proposed_sale.page) {
     x("MATCH (o:Offer) MATCH (s:SourcePage {id:$page}) CREATE (o)-[:CITED_IN]->(s)",
       { page: p.proposed_sale.page });
+  }
+
+  for (const [same, rel] of [[true, "SAME_AS"], [false, "NOT_SAME"]]) {
+    x(`UNWIND $rows AS r
+       MATCH (a:Party {id:r.a}) MATCH (b:Party {id:r.b})
+       CREATE (a)-[:${rel} {note:r.note}]->(b)`, { rows: p.identity.filter((i) => i.same === same) });
   }
 
   x("CREATE FULLTEXT INDEX party_name IF NOT EXISTS FOR (n:Party) ON EACH [n.name]");
@@ -216,10 +232,10 @@ export function verdict(flags) {
 
 // Whole pipeline on a fresh in-memory db. Returns {name, fictional, verdict, flags}.
 // chainQuery / graphQuery: the text of plottwist/queries/{chain,graph}.cypher (drawing only).
-export function checkPacket(RelateDb, facts, rules, chainQuery, graphQuery) {
+export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQuery) {
   const db = new RelateDb();
   try {
-    loadFacts(db, facts);
+    loadFacts(db, facts, region);
     const flags = runChecks(db, rules);
     return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
              chain: run(db, chainQuery), graph: run(db, graphQuery) };

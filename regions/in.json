@@ -1,0 +1,61 @@
+{
+  "id": "in",
+  "name": "India (Karnataka-style example)",
+  "rule_pack": "example rules modelled on Indian registration practice, not legal advice",
+  "area_unit": "sq ft",
+  "parcel_label": "Survey No. {parcel_id}, {place}",
+  "terms": {
+    "parcel_id": "Survey number",
+    "place": "Village",
+    "owner": "Owner (khatedar)",
+    "agent": "GPA holder",
+    "lender": "Bank or lender",
+    "heir": "Legal heir",
+    "registry": "Sub-Registrar's office"
+  },
+  "deed_types": {
+    "Sale": "Sale deed",
+    "Gift": "Gift deed",
+    "Partition": "Partition deed",
+    "Release": "Release deed",
+    "Inheritance": "Inheritance (mutation)",
+    "POA": "General power of attorney (GPA)",
+    "Revocation": "GPA cancelled",
+    "Lien": "Mortgage",
+    "LienRelease": "Mortgage discharged"
+  },
+  "name_clues": [
+    {
+      "key": "relation",
+      "label": "Relation (s/o, d/o, w/o)",
+      "conflict": false
+    },
+    {
+      "key": "relative",
+      "label": "Father's or husband's name",
+      "conflict": true
+    }
+  ],
+  "local_words": [
+    "survey",
+    "gpa",
+    "khata",
+    "khatedar",
+    "taluk",
+    "village",
+    "sub-registrar",
+    "mortgage",
+    "encumbrance",
+    "mutation",
+    "s/o",
+    "d/o",
+    "w/o"
+  ],
+  "parcel_id_pattern": "^\\d+(/\\d+)*$",
+  "parcel_id_example": "47/2",
+  "glossary": {
+    "Survey number": "The number the land records office gives a plot.",
+    "GPA": "General power of attorney: lets someone else sign for the owner. It ends when the owner dies or cancels it.",
+    "Encumbrance certificate": "A list from the registry of documents recorded against a plot, such as mortgages."
+  }
+}

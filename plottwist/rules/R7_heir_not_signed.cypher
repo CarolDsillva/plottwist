@@ -1,7 +1,7 @@
 // R7: an owner died still holding the land, and one of their heirs never signed it away
 MATCH (o:Party)-[:DIED_ON]->(death:Event)
 MATCH (o)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(c:Parcel)
-WHERE acq.type IN ['Sale','Gift','Partition','Release'] AND acq.date < death.date
+WHERE acq.type IN ['Sale','Gift','Partition','Release','Inheritance'] AND acq.date < death.date
 OPTIONAL MATCH (o)-[:GRANTOR]->(own:Deed {type:'Sale'})-[:CONVEYS]->(c)
   WHERE own.date < death.date
 WITH o, death, c, count(own) AS sold_while_alive
@@ -22,4 +22,4 @@ RETURN 'R7' AS rule, 'high' AS severity,
   [(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later.id] AS deeds,
   [o.id, death.id, h.id, c.id] + [(later:Deed {type:'Sale'})-[:CONVEYS]->(c) WHERE later.date > death.date | later.id] AS nodes,
   [{from: h.id, to: c.id, label: 'never signed'}] AS missing,
-  'Ask for a release or sale deed signed by ' + h.name + '.' AS question
+  'Ask for a release or transfer signed by ' + h.name + '.' AS question

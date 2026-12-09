@@ -1,4 +1,8 @@
-"""The shape of a deed packet. All sample packets are fictional."""
+"""The shape of a deed packet. All sample packets are fictional.
+
+Field and document-type names are neutral (owner, parcel_id, POA, Lien, heir). Local words
+(survey number, GPA, deed of trust, ...) live in the region packs under regions/.
+"""
 from __future__ import annotations
 
 import datetime as dt
@@ -6,7 +10,8 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-DeedType = Literal["Sale", "Gift", "Partition", "Release", "GPA", "Revocation", "Mortgage", "Discharge"]
+DeedType = Literal["Sale", "Gift", "Partition", "Release", "Inheritance",
+                   "POA", "Revocation", "Lien", "LienRelease"]
 
 
 class Page(BaseModel):
@@ -17,9 +22,9 @@ class Page(BaseModel):
 
 class Parcel(BaseModel):
     id: str
-    survey_no: str
-    village: str
-    extent_sqft: Optional[int] = None
+    parcel_id: str = Field(description="The number people use for it (survey no., APN, title no.)")
+    place: str
+    area: Optional[int | float] = Field(None, description="In the region pack's area_unit")
     parent: Optional[str] = None
     page: Optional[str] = None
 
@@ -27,6 +32,9 @@ class Parcel(BaseModel):
 class Party(BaseModel):
     id: str
     name: str
+    # Extra identity clues the region pack names, e.g. {"relation": "s/o", "relative": "Ramaiah"}
+    # (in), {"middle": "J", "suffix": "Jr"} (us), {"surnames": "Wanjiru Kamau"} (ke).
+    clues: dict[str, str] = {}
 
 
 class Deed(BaseModel):
@@ -37,10 +45,10 @@ class Deed(BaseModel):
     grantors: list[str] = []
     grantees: list[str] = []
     parcel: Optional[str] = None
-    extent_sqft: Optional[int] = None
-    under_poa: Optional[str] = Field(None, description="Id of the GPA deed this was signed under")
+    area: Optional[int | float] = None
+    under_poa: Optional[str] = Field(None, description="Id of the POA deed this was signed under")
     revokes: Optional[str] = None
-    discharges: Optional[str] = None
+    releases: Optional[str] = Field(None, description="Id of the Lien this LienRelease ends")
     page: str
 
 
@@ -62,10 +70,18 @@ class ProposedSale(BaseModel):
     page: Optional[str] = None
 
 
+class Identity(BaseModel):
+    """The user's answer to "are these the same person?" (stored as SAME_AS / NOT_SAME)."""
+    a: str
+    b: str
+    same: bool
+    note: Optional[str] = None
+
+
 class Packet(BaseModel):
     name: str
     fictional: bool = True
-    rule_pack: str = "example rules (Indian registration practice), not legal advice"
+    region: str = "in"
     proposed_sale: ProposedSale
     pages: list[Page]
     parcels: list[Parcel]
@@ -73,6 +89,7 @@ class Packet(BaseModel):
     deeds: list[Deed]
     deaths: list[Death] = []
     heirs: list[Heir] = []
+    identity: list[Identity] = []
 
     def check_references(self) -> list[str]:
         """Return a list of broken ids so bad packets fail loudly."""
@@ -89,7 +106,7 @@ class Packet(BaseModel):
                     problems.append(f"deed {d.id}: unknown party {pid}")
             if d.parcel and d.parcel not in parcel_ids:
                 problems.append(f"deed {d.id}: unknown parcel {d.parcel}")
-            for ref in (d.under_poa, d.revokes, d.discharges):
+            for ref in (d.under_poa, d.revokes, d.releases):
                 if ref and ref not in deed_ids:
                     problems.append(f"deed {d.id}: unknown deed {ref}")
         for x in self.deaths:
@@ -98,6 +115,9 @@ class Packet(BaseModel):
         for h in self.heirs:
             if h.heir not in party_ids or h.of not in party_ids:
                 problems.append(f"heir {h.heir} of {h.of}: unknown party")
+        for i in self.identity:
+            if i.a not in party_ids or i.b not in party_ids or i.a == i.b:
+                problems.append(f"identity {i.a} / {i.b}: unknown or same party")
         if self.proposed_sale.seller not in party_ids:
             problems.append("proposed_sale: unknown seller")
         if self.proposed_sale.parcel not in parcel_ids:

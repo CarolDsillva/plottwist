@@ -1,0 +1,51 @@
+{
+  "id": "ke",
+  "name": "Kenya (example registration section)",
+  "rule_pack": "example rules modelled on Kenyan land registration practice, not legal advice",
+  "area_unit": "ha",
+  "parcel_label": "{place}/{parcel_id}",
+  "terms": {
+    "parcel_id": "Title number",
+    "place": "Registration section",
+    "owner": "Registered proprietor",
+    "agent": "Donee of the power of attorney",
+    "lender": "Chargee",
+    "heir": "Beneficiary",
+    "registry": "Land registry"
+  },
+  "deed_types": {
+    "Sale": "Transfer",
+    "Gift": "Transfer by gift",
+    "Partition": "Subdivision transfer",
+    "Release": "Discharge of interest",
+    "Inheritance": "Transmission",
+    "POA": "Power of attorney",
+    "Revocation": "Power of attorney revoked",
+    "Lien": "Charge",
+    "LienRelease": "Discharge of charge"
+  },
+  "name_clues": [
+    {
+      "key": "surnames",
+      "label": "Surnames (one or two)",
+      "conflict": false,
+      "compare": "overlap"
+    }
+  ],
+  "local_words": [
+    "proprietor",
+    "chargee",
+    "charge",
+    "transmission",
+    "registration section",
+    "title deed",
+    "green card"
+  ],
+  "parcel_id_pattern": "^\\d+$",
+  "parcel_id_example": "1187",
+  "glossary": {
+    "Title number": "The registry's number for a parcel within its registration section.",
+    "Charge": "A loan secured on the land; a discharge of charge ends it.",
+    "Transmission": "Moving land to the heirs or the administrator after the owner dies."
+  }
+}
