@@ -1,11 +1,15 @@
-// The demo page: pick a sample packet, optionally edit a date, run the checks in the
-// worker, and draw the same report as `plottwist report` (same classes, same CSS).
-import { SEVERITY_LABEL, VERDICT_NOTE } from "./engine.js";
-import { chainSteps, drawChain } from "../plottwist/templates/chain.js";
+// The demo page: pick a sample packet, run the Cypher checks on Relate (in a worker),
+// draw the packet's graph, and light up whichever finding is selected.
+import cytoscape from "./vendor/cytoscape/cytoscape.esm.min.mjs";
+import { SEVERITY_LABEL, VERDICT_NOTE, RULE_FILES, PARTY_SEARCH } from "./engine.js";
+import { buildElements, STYLE, highlight, clearHighlight, showPages } from "./graph.js";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
-let current = null; // {name, facts, pageText}
+let current = null;  // {name, facts, pageText}
+let cy = null;
+let flags = [];
+let selected = -1;
 
 // Small DOM helper. Text always goes in via textContent, so document text can't inject HTML.
 function el(tag, attrs = {}, ...kids) {
@@ -15,13 +19,18 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
-function setStatus(text, isError = false) {
-  $("status").textContent = text;
-  $("status").className = isError ? "error" : "";
+// The Cypher behind each rule, as shown under "Cypher for check Rn".
+const ruleText = {};
+async function loadRuleText() {
+  await Promise.all(RULE_FILES.map(async (f) => {
+    const res = await fetch(new URL(`../plottwist/rules/${f}`, import.meta.url), { cache: "no-cache" });
+    ruleText[f.split("_")[0]] = res.ok ? await res.text() : "";
+  }));
+  ruleText.R6 = "// R6: fuzzy name and survey-number match on Relate's full-text index,\n" +
+                "// then a sale query for each similar pair (web/engine.js).\n" + PARTY_SEARCH;
 }
 
 async function loadPacket(name) {
-  setStatus("Loading packet…");
   const base = new URL(`../packets/${name}/`, import.meta.url);
   const facts = await (await fetch(new URL("facts.json", base), { cache: "no-cache" })).json();
   const pageText = {};
@@ -33,18 +42,16 @@ async function loadPacket(name) {
   drawDeathFields(facts);
 }
 
-// One date box per death record in the packet: the live "what if" for check R3.
+// One date box per death record: the live "what if" for checks R3 and R7.
 function drawDeathFields(facts) {
-  const box = $("death-fields");
-  box.replaceChildren();
   const names = Object.fromEntries(facts.parties.map((p) => [p.id, p.name]));
-  (facts.deaths || []).forEach((d, i) => {
+  $("death-fields").replaceChildren(...(facts.deaths || []).map((d, i) => {
     const input = el("input", { type: "date", "data-death": String(i) });
     input.value = d.date || "";
-    box.append(el("label", {}, `${names[d.party] || d.party} died on`, input,
-      el("span", { class: "hint" }, "Leave empty to see “can't check”.")));
-  });
-  $("deaths").hidden = !(facts.deaths || []).length;
+    return el("label", {}, `${names[d.party] || d.party} died on`, input,
+      el("span", { class: "hint" }, "Move it after the 2018 sale, or clear it, then check again."));
+  }));
+  $("whatif").hidden = !(facts.deaths || []).length;
 }
 
 function editedFacts() {
@@ -63,62 +70,128 @@ function runChecks(facts) {
   });
 }
 
-function drawReport(result, facts) {
-  const out = [];
-  out.push(el("h2", {}, result.name));
-  out.push(el("div", { class: `verdict v-${result.verdict.split(" ")[0]}` },
-    el("b", {}, result.verdict), " ", VERDICT_NOTE[result.verdict] || ""));
+function drawVerdict(result) {
+  const word = result.verdict.split(" ")[0];
+  $("verdict").className = `stamp v-${word}`;
+  $("verdict").replaceChildren(el("b", {}, result.verdict), el("span", {}, VERDICT_NOTE[result.verdict] || ""));
+}
 
-  out.push(el("h2", {}, "The chain of documents"));
-  out.push(el("p", { class: "sub" },
-    "Every document in date order. A coloured mark means a finding below points at it."));
-  out.push(drawChain(document, chainSteps(result.chain, result.flags)));
-  if (result.flags.length) out.push(el("h2", {}, "Findings"));
+function drawGraph(result) {
+  if (cy) cy.destroy();
+  cy = cytoscape({
+    container: $("graph"), elements: buildElements(result.graph), style: STYLE,
+    layout: { name: "preset" }, minZoom: 0.2, maxZoom: 2.5, wheelSensitivity: 0.25,
+  });
+  showPages(cy, $("show-pages").checked);
+  cy.fit(undefined, 40);
+  cy.on("tap", "node", (e) => showNode(e.target.data("row")));
+  cy.on("tap", (e) => { if (e.target === cy) $("node-info").hidden = true; });
+}
 
-  for (const [i, f] of result.flags.entries()) {
-    const sec = el("section", { class: `flag s-${f.severity}`, id: `f${i + 1}` },
-      el("span", { class: `tag t-${f.severity}` }, SEVERITY_LABEL[f.severity] || f.severity), " ",
-      el("span", { class: "file" }, `Check ${f.rule}`),
-      el("p", { class: "summary" }, f.summary));
-    if (f.steps.length) sec.append(el("ol", { class: "chain" }, ...f.steps.map((s) => el("li", {}, s))));
-    if (f.pages.length) {
-      sec.append(el("div", { class: "pages" }, "Source pages: ",
-        ...f.pages.map((p) => el("a", { href: `#${p}` }, p))));
+// A clicked node, written the way Cypher writes it: (:Label {key: value, ...}).
+function showNode(row) {
+  if (!row) return;
+  const props = Object.entries(row)
+    .filter(([k, v]) => v !== null && !["kind", "label", "source", "target", "rel"].includes(k))
+    .map(([k, v]) => `  ${k}: ${JSON.stringify(v)}`);
+  const close = el("button", { type: "button", class: "close", "aria-label": "Close node details" }, "Close");
+  close.onclick = () => { $("node-info").hidden = true; };
+  $("node-info").replaceChildren(close, el("h2", {}, "Node in the graph"),
+    el("pre", {}, `(:${row.label} {\n${props.join(",\n")}\n})`));
+  $("node-info").hidden = false;
+}
+
+function openPage(id) {
+  const page = current.facts.pages.find((p) => p.id === id);
+  $("page-title").textContent = `${id}: ${page ? page.file : ""}`;
+  $("page-text").textContent = current.pageText[id] ?? (page ? page.excerpt : "");
+  $("page-dialog").showModal();
+}
+
+function drawFindings() {
+  $("findings-title").textContent = flags.length ? `Findings (${flags.length})` : "Findings";
+  $("findings-hint").textContent = flags.length
+    ? "Pick one to light up its path in the graph."
+    : "No problems found in these documents. Every check ran and none of them matched.";
+  $("findings").replaceChildren(...flags.map((f, i) => {
+    const open = i === selected;
+    const head = el("button", { type: "button", class: "finding-head", "aria-expanded": String(open) },
+      el("span", { class: `tag t-${f.severity}` }, SEVERITY_LABEL[f.severity] || f.severity),
+      el("span", { class: "rule" }, f.rule),
+      el("span", { class: "summary" }, f.summary));
+    head.onclick = () => select(open ? -1 : i);
+    const li = el("li", { class: `finding s-${f.severity}${open ? " open" : ""}` }, head);
+    if (open) li.append(findingDetail(f));
+    return li;
+  }));
+}
+
+function findingDetail(f) {
+  const box = el("div", { class: "detail" });
+  if (f.steps.length) box.append(el("ol", { class: "steps" }, ...f.steps.map((s) => el("li", {}, s))));
+  if (f.missing.length) {
+    box.append(el("p", { class: "missing-note" },
+      "Dashed red line: ", f.missing.map((m) => m.label).join("; "), "."));
+  }
+  if (f.question) box.append(el("p", { class: "ask" }, el("b", {}, "Ask the seller: "), f.question));
+  if (f.pages.length) {
+    const pages = el("p", { class: "pages" }, "Read the source: ");
+    for (const p of f.pages) {
+      const b = el("button", { type: "button", class: "page-link" }, p);
+      b.onclick = () => openPage(p);
+      pages.append(b);
     }
-    if (f.question) sec.append(el("div", { class: "ask" }, el("b", {}, "Ask the seller:"), " ", f.question));
-    out.push(sec);
+    box.append(pages);
   }
+  box.append(el("details", { class: "cypher" },
+    el("summary", {}, `Cypher for check ${f.rule}`),
+    el("pre", {}, ruleText[f.rule] || "")));
+  return box;
+}
 
-  out.push(el("h2", {}, "Source pages"));
-  for (const p of facts.pages) {
-    out.push(el("div", { class: "page", id: p.id },
-      el("b", {}, p.id), " ", el("span", { class: "file" }, p.file),
-      el("pre", {}, current.pageText[p.id] ?? p.excerpt)));
-  }
-  $("report").replaceChildren(...out);
+function select(i) {
+  selected = i;
+  drawFindings();
+  if (!cy) return;
+  if (i < 0) { clearHighlight(cy); cy.animate({ fit: { padding: 40 } }, { duration: 300 }); return; }
+  const lit = highlight(cy, flags[i]);
+  if (lit.length) cy.animate({ fit: { eles: lit, padding: 70 } }, { duration: 350 });
 }
 
 async function run() {
   $("run").disabled = true;
-  setStatus("Checking the documents…");
+  $("engine").textContent = "Running the checks on Relate…";
   try {
-    const facts = editedFacts();
     const t0 = performance.now();
-    const result = await runChecks(facts);
-    drawReport(result, facts);
-    const n = result.flags.length;
-    setStatus(`Done in ${Math.round(performance.now() - t0)} ms: ${n} finding${n === 1 ? "" : "s"}.`);
+    const result = await runChecks(editedFacts());
+    const ms = Math.round(performance.now() - t0);
+    flags = result.flags;
+    selected = -1;
+    drawVerdict(result);
+    drawGraph(result);
+    drawFindings();
+    if (flags.length) select(0);
+    const nodes = result.graph.filter((r) => r.kind === "node").length;
+    const rels = result.graph.length - nodes;
+    $("engine").textContent = `Relate (WebAssembly, in memory): ${nodes} nodes and ${rels} relationships. ` +
+      `${RULE_FILES.length} Cypher rule files plus the full-text name check ran in ${ms} ms.`;
   } catch (err) {
-    setStatus(`Could not run the checks: ${err.message}`, true);
+    $("engine").textContent = `Could not run the checks: ${err.message}. Reload the page to try again.`;
   } finally {
     $("run").disabled = false;
   }
 }
 
-$("controls").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+$("whatif").addEventListener("submit", (e) => { e.preventDefault(); run(); });
 $("packet").addEventListener("change", async (e) => {
   try { await loadPacket(e.target.value); await run(); }
-  catch (err) { setStatus(`Could not load the packet: ${err.message}`, true); }
+  catch (err) { $("engine").textContent = `Could not load the documents: ${err.message}`; }
+});
+$("show-pages").addEventListener("change", (e) => cy && showPages(cy, e.target.checked));
+$("fit").addEventListener("click", () => cy && cy.animate({ fit: { padding: 40 } }, { duration: 300 }));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && selected >= 0 && !$("page-dialog").open) select(-1);
 });
 
-loadPacket($("packet").value).then(run).catch((err) => setStatus(`Could not load the packet: ${err.message}`, true));
+Promise.all([loadRuleText(), loadPacket($("packet").value)]).then(run)
+  .catch((err) => { $("engine").textContent = `Could not load the documents: ${err.message}`; });

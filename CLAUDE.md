@@ -38,9 +38,11 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
 - `plottwist/schema.py`: packet shape (pydantic) + reference checks
 - `plottwist/loader.py`: facts.json -> packet.rl (MERGE-free, rebuilds the file)
 - `plottwist/rules/*.cypher`: one check per file; each returns
-  `rule, severity, summary, steps, pages, deeds, question` (`deeds` = ids of the documents
-  the finding points at; the chain drawing marks them)
+  `rule, severity, summary, steps, pages, deeds, nodes, missing, question` (`deeds` = documents the
+  report timeline marks; `nodes` = graph nodes the demo lights up; `missing` = `[{from, to, label}]`
+  links that should exist but don't, drawn dashed red; `to: null` means nothing to point at)
 - `plottwist/queries/chain.cypher`: every document in date order (for drawing; decides nothing)
+- `plottwist/queries/graph.cypher`: every node and relationship (draws the demo graph; decides nothing)
 - `plottwist/templates/chain.js`: draws the chain; inlined in the report, imported by the demo
 - `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
   search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
@@ -51,7 +53,8 @@ plottwist report packets/hosakere -o report.html   # one-file HTML report
   check_packet, read_page, query_graph (read-only connection). Builds graphs in a temp dir,
   never writes to `packets/`. Setup + example questions: `mcp/README.md`
 - `docs/samples/*-report.html`: reports for the three sample packets
-- `web/`: browser demo, no install. `engine.js` ports the loader + R6 + verdict to JS and runs
+- `web/`: browser demo, no install. `graph.js` draws the Relate graph with Cytoscape
+  (vendored in `web/vendor/cytoscape/`, MIT) and lights up the clicked finding. `engine.js` ports the loader + R6 + verdict to JS and runs
   the same `plottwist/rules/*.cypher` on relate-wasm (vendored in `web/vendor/`, Apache-2.0).
   Serve the repo root (`python -m http.server`) and open `/web/`. `tests/test_web_parity.py`
   checks the browser and Python give identical findings (needs Node).

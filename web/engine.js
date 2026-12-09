@@ -114,15 +114,18 @@ function fuzzyQuery(text) {
   return words.filter((w) => w.length > 2).map((w) => `${w}~`).join(" OR ") || text;
 }
 
+// R6's fuzzy name match: Relate's full-text index ("Lakshmamma~" also finds "Lakshmama").
+// Exported so the demo can show the exact query.
+export const PARTY_SEARCH =
+  "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $q LIMIT 5) SCORE AS score " +
+  "WHERE n.id <> $id RETURN n.id AS id, n.name AS name, score";
+
 // Port of checks.check_spelling_variants() (R6), using Relate's full-text index.
 export function checkSpellingVariants(db) {
   const flags = [];
   const partyPairs = new Map();
   for (const row of run(db, "MATCH (p:Party) RETURN p.id AS id, p.name AS name")) {
-    const hits = run(db,
-      "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $q LIMIT 5) SCORE AS score " +
-      "WHERE n.id <> $id RETURN n.id AS id, n.name AS name, score",
-      { q: fuzzyQuery(row.name), id: row.id });
+    const hits = run(db, PARTY_SEARCH, { q: fuzzyQuery(row.name), id: row.id });
     for (const h of hits) partyPairs.set([row.id, h.id].sort().join("\u0000"), [row.name, h.name]);
   }
   const parcelPairs = new Map();
