@@ -136,3 +136,24 @@ def test_a_case_with_no_sale_being_checked_still_runs(tmp_path):
                                    capture_output=True, text=True, check=True, cwd=WEB).stdout)
     assert py["verdict"] == js["verdict"] == "NO PROBLEMS FOUND"
     assert js["graph"] == py["graph"]
+
+
+@needs_node
+def test_browser_and_python_agree_after_same_person_answers(tmp_path):
+    """Answer every 'same person?' question in the village (half yes, half no) and compare again."""
+    d = tmp_path / "village"
+    shutil.copytree(ROOT / "packets" / "in-village", d)
+    first = check(d)
+    pairs = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in first["flags"] if f["rule"] == "R6"]
+    assert len(pairs) >= 5
+    facts = json.loads((d / "facts.json").read_text(encoding="utf-8"))
+    facts["identity"] = [{"a": a, "b": b, "same": i % 2 == 0} for i, (a, b) in enumerate(pairs)]
+    (d / "facts.json").write_text(json.dumps(facts), encoding="utf-8")
+    py = check(d)
+    out = subprocess.run(["node", str(WEB / "parity.mjs"), str(d / "facts.json")],
+                         capture_output=True, text=True, check=True, cwd=WEB)
+    js = json.loads(out.stdout)
+    assert not any(f["rule"] == "R6" for f in py["flags"])      # every question was answered
+    assert js["flags"] == py["flags"] and js["graph"] == py["graph"] and js["verdict"] == py["verdict"]
+    rels = {g["rel"] for g in py["graph"] if g["kind"] == "edge"}
+    assert {"SAME_AS", "NOT_SAME"} <= rels

@@ -57,3 +57,38 @@ def test_packet_index_is_up_to_date():
     saved = json.loads((ROOT / "packets" / "index.json").read_text(encoding="utf-8"))
     assert saved == index_entries(ROOT / "packets")
     assert saved[0]["id"] == "us-impersonated-seller"
+
+
+def _sample_values() -> set[str]:
+    """Every name, clue, parcel number, place, document number and date in the sample data."""
+    values: set[str] = set()
+    for f in (ROOT / "packets").glob("*/facts.json"):
+        facts = json.loads(f.read_text(encoding="utf-8"))
+        for p in facts["parties"]:
+            values.add(p["name"])
+            values.update(str(v) for v in (p.get("clues") or {}).values())
+        for c in facts["parcels"]:
+            values.update([c["parcel_id"], c["place"]])
+        for d in facts["deeds"]:
+            values.update(x for x in (d.get("doc_no"), d.get("date")) if x)
+        values.update(x["date"] for x in facts["deaths"] if x.get("date"))
+    # One-letter clues (a middle initial) and short relation words (s/o) can't identify a sample.
+    return {v for v in values if len(v) >= 3}
+
+
+def test_the_sample_data_is_big_enough_to_mean_something():
+    assert len(_sample_values()) > 500
+
+
+@pytest.mark.parametrize("path", CYPHER, ids=lambda p: p.name)
+def test_rule_files_contain_no_sample_data(path):
+    code = _code(path).lower()
+    found = sorted(v for v in _sample_values()
+                   if re.search(r"(?<![a-z0-9])" + re.escape(v.lower()) + r"(?![a-z0-9])", code))
+    assert not found, f"{path.name} mentions sample data {found}; rules must work on any packet"
+
+
+@pytest.mark.parametrize("path", CYPHER, ids=lambda p: p.name)
+def test_rule_files_contain_no_date_literals(path):
+    """Dates come from the documents; a rule never compares against a fixed date."""
+    assert not re.search(r"\d{4}-\d{2}-\d{2}", _code(path)), path.name
