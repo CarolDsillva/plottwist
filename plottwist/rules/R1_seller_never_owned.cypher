@@ -1,10 +1,12 @@
 // R1: someone sold land that no earlier document gave them
 MATCH (s:Party)-[:GRANTOR]->(sale:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
 WHERE NOT (sale)-[:EXECUTED_UNDER]->(:Deed)
-// getting the whole parcel counts as getting each plot later carved from it
-OPTIONAL MATCH (s)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
+// getting the whole parcel counts as getting each plot later carved from it.
+// `who` is the seller, or a name confirmed (SAME_AS) or suggested (MAYBE_SAME, reported by R6)
+// to be the same person; a NOT_SAME answer keeps the names apart.
+OPTIONAL MATCH (s)-[:SAME_AS|MAYBE_SAME*0..1]-(who:Party)<-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
   WHERE acq.type IN ['Sale','Gift','Partition','Release','Inheritance'] AND acq.date < sale.date
-OPTIONAL MATCH (s)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
+OPTIONAL MATCH (s)-[:SAME_AS|MAYBE_SAME*0..1]-(:Party)-[:HEIR_OF]->(prev:Party)<-[:GRANTEE]-(pacq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
 WITH s, sale, c, count(acq) + count(pacq) AS sources
 WHERE sources = 0
 // the earliest deed in the packet is the starting document, not a break

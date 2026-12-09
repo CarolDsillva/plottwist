@@ -49,19 +49,44 @@ def test_every_planted_problem_is_found_at_its_plot(village):
         assert set(p["deeds"]) <= {d for f in hits for d in f["deeds"]}
 
 
-def test_clean_plots_raise_nothing_serious_except_unconfirmed_spellings(village):
-    """Until step 2's matcher, a seller spelled differently from their deed raises R1.
-    Every such flag must come from a planted spelling variant, never a real problem."""
+def test_clean_plots_raise_no_high_flag(village):
+    """Spelling variants become "same person?" questions (medium), never a STOP."""
     result, planted = village
-    variant_ids = {v["b"] for v in planted["variants"]}
     for f in result["flags"]:
         parcels = {n for n in f["nodes"] if n.startswith("c")}
         clean = {n for n in parcels if any(n == c or n.startswith(c + "_") for c in planted["clean_parcels"])}
-        if f["severity"] != "high" or not clean or clean != parcels:
-            continue   # not high, or also about a plot with a planted problem
-        if f["rule"] == "R6":
-            continue   # TODO step 2: the name-only matcher confuses namesakes; the new one must not
-        assert f["rule"] == "R1" and f["nodes"][0] in variant_ids, f["summary"]
+        if clean and clean == parcels:
+            assert f["severity"] != "high", f["summary"]
+
+
+def _groups(pairs):
+    """Planted spelling variants, joined into one group per real person."""
+    group = {}
+    for p in pairs:
+        g = group.get(p["a"], {p["a"]}) | group.get(p["b"], {p["b"]})
+        for x in g:
+            group[x] = g
+    return group
+
+
+def test_every_spelling_variant_is_suggested_and_nothing_else(village):
+    result, planted = village
+    group = _groups(planted["variants"])
+    asked = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in result["flags"] if f["rule"] == "R6"]
+    for a, b in asked:
+        assert b in group.get(a, set()), f"{a} and {b} are different people but were suggested"
+    asked_keys = {frozenset(x) for x in asked}
+    for v in planted["variants"]:
+        assert frozenset((v["a"], v["b"])) in asked_keys, v["names"]
+
+
+def test_look_alike_names_of_different_people_are_never_suggested(village):
+    result, planted = village
+    asked = {frozenset((f["missing"][0]["from"], f["missing"][0]["to"]))
+             for f in result["flags"] if f["rule"] == "R6"}
+    assert len(planted["decoys"]) >= 5
+    for d in planted["decoys"]:
+        assert frozenset((d["a"], d["b"])) not in asked, d["names"]
 
 
 def test_the_generator_is_reproducible(tmp_path):

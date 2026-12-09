@@ -28,12 +28,14 @@
     {
       "key": "relation",
       "label": "Relation (s/o, d/o, w/o)",
-      "conflict": false
+      "conflict": true,
+      "evidence": false
     },
     {
       "key": "relative",
       "label": "Father's or husband's name",
-      "conflict": true
+      "conflict": true,
+      "evidence": true
     }
   ],
   "local_words": [

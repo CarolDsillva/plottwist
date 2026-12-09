@@ -28,8 +28,9 @@
     {
       "key": "surnames",
       "label": "Surnames (one or two)",
+      "compare": "overlap",
       "conflict": false,
-      "compare": "overlap"
+      "evidence": true
     }
   ],
   "local_words": [

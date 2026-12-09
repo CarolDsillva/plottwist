@@ -1,6 +1,6 @@
 // The Plot Twist pipeline for the browser (and for the Node parity check).
 // It is a line-by-line port of plottwist/loader.py and plottwist/checks.py:
-// same Cypher statements, same rule files, same R6 logic, same verdict.
+// same Cypher statements, same rule files, same same-person matcher, same verdict.
 // tests/test_web_parity.py fails if the two drift apart.
 
 // Must match sorted(plottwist/rules/*.cypher); a test checks this.
@@ -11,6 +11,7 @@ export const RULE_FILES = [
   "R3_poa_after_death.cypher",
   "R4_oversold.cypher",
   "R5_unpaid_loan.cypher",
+  "R6_possible_same_person.cypher",
   "R7_heir_not_signed.cypher",
   "R8_dead_owner_signed.cypher",
 ];
@@ -126,85 +127,131 @@ export function loadFacts(db, facts, region) {
   x("CREATE FULLTEXT INDEX parcel_label IF NOT EXISTS FOR (n:Parcel) ON EACH [n.label]");
 }
 
-function fuzzyQuery(text) {
-  const words = text.match(/[A-Za-z0-9]+/g) || [];
-  return words.filter((w) => w.length > 2).map((w) => `${w}~`).join(" OR ") || text;
-}
+// ---- Same-person matcher: port of plottwist/matching.py (see its docstring) ----
+export const NAME_MIN = 0.75;
 
-// R6's fuzzy name match: Relate's full-text index ("Lakshmamma~" also finds "Lakshmama").
+// The candidate search on Relate's full-text index ("Gowramma~" also finds "Gauramma").
 // Exported so the demo can show the exact query.
 export const PARTY_SEARCH =
-  "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $q LIMIT 5) SCORE AS score " +
-  "WHERE n.id <> $id RETURN n.id AS id, n.name AS name, score";
+  "MATCH (n:Party) SEARCH n IN (FULLTEXT INDEX party_name FOR $q LIMIT 10) SCORE AS score " +
+  "WHERE n.id <> $id RETURN n.id AS id";
 
-// Port of checks.check_spelling_variants() (R6), using Relate's full-text index.
-export function checkSpellingVariants(db) {
-  const flags = [];
-  const partyPairs = new Map();
-  for (const row of run(db, "MATCH (p:Party) RETURN p.id AS id, p.name AS name")) {
-    const hits = run(db, PARTY_SEARCH, { q: fuzzyQuery(row.name), id: row.id });
-    for (const h of hits) partyPairs.set([row.id, h.id].sort().join("\u0000"), [row.name, h.name]);
-  }
-  const parcelPairs = new Map();
-  for (const row of run(db, "MATCH (c:Parcel) RETURN c.id AS id, c.label AS label")) {
-    const hits = run(db,
-      "MATCH (n:Parcel) SEARCH n IN (FULLTEXT INDEX parcel_label FOR $q LIMIT 5) SCORE AS score " +
-      "WHERE n.id <> $id RETURN n.id AS id, n.label AS label, score",
-      { q: fuzzyQuery(row.label), id: row.id });
-    for (const h of hits) parcelPairs.set([row.id, h.id].sort().join("\u0000"), [row.label, h.label]);
-  }
+const SHARED_PLOTS = `
+MATCH (a:Party {id:$a})-[:GRANTOR|GRANTEE]-(d1:Deed)-[:CONVEYS]->(c:Parcel)<-[:CONVEYS]-(d2:Deed)-[:GRANTOR|GRANTEE]-(b:Party {id:$b})
+RETURN c.id AS id, c.label AS label, collect(DISTINCT d1.id) + collect(DISTINCT d2.id) AS deeds
+ORDER BY id
+`;
 
-  for (const pk of partyPairs.keys()) {
-    for (const ck of parcelPairs.keys()) {
-      const rows = run(db,
-        `MATCH (x:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(s1:Deed {type:'Sale'})-[:CONVEYS]->(c1:Parcel)
-         MATCH (y:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(s2:Deed {type:'Sale'})-[:CONVEYS]->(c2:Parcel)
-         WHERE x.id IN $ps AND y.id IN $ps AND x <> y AND c1.id IN $cs AND c2.id IN $cs AND c1 <> c2
-         OPTIONAL MATCH (s1)-[:CITED_IN]->(p1:SourcePage)
-         OPTIONAL MATCH (s2)-[:CITED_IN]->(p2:SourcePage)
-         MATCH (s1)-[:GRANTEE]->(b1:Party)
-         MATCH (s2)-[:GRANTEE]->(b2:Party)
-         RETURN x.name AS x, y.name AS y, c1.label AS c1, c2.label AS c2,
-                toString(s1.date) AS d1, toString(s2.date) AS d2,
-                b1.name AS b1, b2.name AS b2, p1.id AS p1, p2.id AS p2,
-                s1.id AS s1, s2.id AS s2, x.id AS xid, y.id AS yid,
-                c1.id AS c1id, c2.id AS c2id, b1.id AS b1id, b2.id AS b2id
-         ORDER BY d1 LIMIT 1`,
-        { ps: pk.split("\u0000"), cs: ck.split("\u0000") });
-      if (rows.length) {
-        const r = rows[0];
-        flags.push({
-          rule: "R6", severity: "high",
-          summary: `'${r.x}' and '${r.y}' may be the same person, and '${r.c1}' and ` +
-                   `'${r.c2}' may be the same land. If so, it was sold twice: to ${r.b1} ` +
-                   `on ${r.d1} and to ${r.b2} on ${r.d2}.`,
-          steps: [`${r.x} sold ${r.c1} to ${r.b1} (${r.d1})`,
-                  `Similar spelling: ${r.y} / ${r.c2}`,
-                  `${r.y} side sold ${r.c2} to ${r.b2} (${r.d2})`],
-          pages: [r.p1, r.p2].filter(Boolean),
-          deeds: [r.s1, r.s2],
-          nodes: [r.xid, r.s1, r.b1id, r.c1id, r.yid, r.s2, r.b2id, r.c2id],
-          missing: [{ from: r.xid, to: r.yid, label: "same person?" },
-                    { from: r.c1id, to: r.c2id, label: "same land?" }],
-          question: "Ask whether these are the same person and the same survey number, and who holds each sale deed.",
-        });
-        return flags;
+const ANSWERED = `
+MATCH (a:Party)-[:SAME_AS|NOT_SAME]-(b:Party) RETURN a.id AS a, b.id AS b
+`;
+
+export function words(text) {
+  return text.toLowerCase().match(/[a-z0-9]+/g) || [];
+}
+
+function lev(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur.push(Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0)));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function wordSim(a, b) {
+  if (a.length === 1 || b.length === 1) return a[0] === b[0] ? 0.9 : 0.0;
+  return 1 - lev(a, b) / Math.max(a.length, b.length);
+}
+
+export function nameSim(a, b) {
+  const wa = words(a), wb = words(b);
+  if (!wa.length || !wb.length || wordSim(wa[0], wb[0]) < NAME_MIN) return 0.0;
+  const [short, long] = wa.length <= wb.length ? [wa, wb] : [wb, wa];
+  let total = 0;
+  for (const w of short) total += Math.max(...long.map((x) => wordSim(w, x)));
+  return total / short.length;
+}
+
+export function compareClue(clue, a, b) {
+  const va = (a[clue.key] || "").trim(), vb = (b[clue.key] || "").trim();
+  if (!va || !vb) return null;
+  const how = clue.compare || "same";
+  let agree;
+  if (how === "initial") {
+    const x = words(va), y = words(vb);
+    agree = x.length > 0 && y.length > 0 && x[0][0] === y[0][0];
+  } else if (how === "overlap") {
+    agree = words(va).some((x) => words(vb).some((y) => wordSim(x, y) >= NAME_MIN));
+  } else {
+    agree = nameSim(va, vb) >= NAME_MIN;
+  }
+  if (agree) return "same";
+  return clue.conflict ? "conflict" : null;
+}
+
+const pct = (x) => Math.floor(x * 100 + 0.5);
+
+function fuzzyQuery(name) {
+  const w = words(name).filter((x) => x.length > 2);
+  return w.length ? w.map((x) => `${x}~`).join(" OR ") : name;
+}
+
+const pairKey = (a, b) => [a, b].sort().join("|");
+
+export function suggestMatches(db, region) {
+  const people = new Map(run(db, "MATCH (p:Party) RETURN p.id AS id, properties(p) AS p ORDER BY id")
+    .map((r) => [r.id, r.p]));
+  const answered = new Set(run(db, ANSWERED).map((r) => pairKey(r.a, r.b)));
+  const seen = new Set(), out = [];
+  for (const [pid, p] of people) {
+    for (const hit of run(db, PARTY_SEARCH, { q: fuzzyQuery(p.name), id: pid })) {
+      const other = people.get(hit.id);
+      const key = pairKey(pid, other.id);
+      if (seen.has(key) || answered.has(key)) continue;
+      seen.add(key);
+      const [a, b] = [p, other].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
+      const sim = nameSim(a.name, b.name);
+      if (sim < NAME_MIN) continue;
+      const verdicts = region.name_clues.map((c) => [c, compareClue(c, a, b)]);
+      if (verdicts.some(([, v]) => v === "conflict")) continue;
+      const reasons = [`Names are alike: '${a.name}' and '${b.name}' (${pct(sim)}% similar)`];
+      let evidence = 0;
+      for (const [c, v] of verdicts) {
+        if (v === "same" && (c.evidence ?? true)) {
+          evidence += 1;
+          reasons.push(`Same ${c.label.toLowerCase()}: ${a[c.key]}` + (b[c.key] !== a[c.key] ? ` / ${b[c.key]}` : ""));
+        }
       }
+      const plots = run(db, SHARED_PLOTS, { a: a.id, b: b.id });
+      for (const plot of plots) {
+        evidence += 1;
+        reasons.push(`Both names are on the papers for ${plot.label}`);
+      }
+      if (evidence === 0) continue;
+      out.push({ a: a.id, b: b.id, score: pct(sim) / 100, reasons,
+                 parcels: plots.map((x) => x.id),
+                 deeds: [...new Set(plots.flatMap((x) => x.deeds))].sort() });
     }
   }
-  for (const [key, [na, nb]] of partyPairs) {
-    const [pa, pb] = key.split(" ");
-    flags.push({ rule: "R6", severity: "medium",
-                 summary: `'${na}' and '${nb}' are spelled similarly and may be the same person.`,
-                 steps: [na, nb], pages: [], deeds: [], nodes: [pa, pb],
-                 missing: [{ from: pa, to: pb, label: "same person?" }],
-                 question: "Ask whether these names refer to the same person." });
-  }
-  return flags;
+  out.sort((x, y) => (x.a < y.a ? -1 : x.a > y.a ? 1 : x.b < y.b ? -1 : x.b > y.b ? 1 : 0));
+  return out;
+}
+
+export function writeMatches(db, suggestions) {
+  run(db, "MATCH ()-[m:MAYBE_SAME]->() DELETE m");
+  run(db, `UNWIND $rows AS r
+           MATCH (a:Party {id:r.a}) MATCH (b:Party {id:r.b})
+           CREATE (a)-[:MAYBE_SAME {score:r.score, reasons:r.reasons, deeds:r.deeds,
+                                    parcels:r.parcels}]->(b)`, { rows: suggestions });
 }
 
 // Port of checks.run_checks(). rules: [[fileName, cypherText], ...] in RULE_FILES order.
-export function runChecks(db, rules) {
+export function runChecks(db, rules, region) {
+  writeMatches(db, suggestMatches(db, region));
   const flags = [];
   for (const [name, text] of rules) {
     const stem = name.replace(/\.cypher$/, "");
@@ -216,7 +263,6 @@ export function runChecks(db, rules) {
                    steps: [], pages: [], deeds: [], nodes: [], missing: [], question: "" });
     }
   }
-  flags.push(...checkSpellingVariants(db));
   for (const f of flags) { f.pages = [...new Set(f.pages)]; f.deeds = [...new Set(f.deeds)];
     f.nodes = [...new Set(f.nodes)]; }
   const rank = (s) => SEVERITY_ORDER[s] ?? 9;
@@ -237,7 +283,7 @@ export function checkPacket(RelateDb, facts, region, rules, chainQuery, graphQue
   const db = new RelateDb();
   try {
     loadFacts(db, facts, region);
-    const flags = runChecks(db, rules);
+    const flags = runChecks(db, rules, region);
     return { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
              chain: run(db, chainQuery), graph: run(db, graphQuery) };
   } finally {

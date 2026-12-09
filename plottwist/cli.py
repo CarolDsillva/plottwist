@@ -27,6 +27,26 @@ def _print(flags, result, packet_name):
     print("Sample data is fictional. This is not legal advice.\n")
 
 
+def _answer(args) -> int:
+    """Store the answer in facts.json (identity list). The loader turns it into a
+    SAME_AS or NOT_SAME edge, and the matcher never asks about that pair again."""
+    path = Path(args.packet) / "facts.json"
+    facts = json.loads(path.read_text(encoding="utf-8"))
+    ids = {p["id"] for p in facts["parties"]}
+    for pid in (args.a, args.b):
+        if pid not in ids:
+            print(f"Unknown party id: {pid}", file=sys.stderr)
+            return 2
+    pair = {args.a, args.b}
+    facts["identity"] = [i for i in facts.get("identity", []) if {i["a"], i["b"]} != pair]
+    facts["identity"].append({"a": args.a, "b": args.b, "same": args.answer == "same",
+                              **({"note": args.note} if args.note else {})})
+    path.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    result = check(args.packet)
+    _print(result["flags"], result["verdict"], result["name"])
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="plottwist")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -38,6 +58,12 @@ def main(argv=None):
     r = sub.add_parser("report", help="check a packet and save a one-file HTML report")
     r.add_argument("target")
     r.add_argument("-o", "--out", default="report.html", help="where to save it (default report.html)")
+    s = sub.add_parser("answer", help="record whether two names are the same person, then re-check")
+    s.add_argument("packet", help="packet folder (its facts.json is updated)")
+    s.add_argument("a", help="party id")
+    s.add_argument("b", help="party id")
+    s.add_argument("answer", choices=["same", "different"])
+    s.add_argument("--note", help="why (for example: same ID card)")
     m = sub.add_parser("mcp", help="run the MCP server (stdio) for Claude Desktop / Claude Code")
     m.add_argument("--packets", help="folder of packets to serve (default: this repo's packets/)")
     args = ap.parse_args(argv)
@@ -55,6 +81,9 @@ def main(argv=None):
         load(args.packet)
         print(f"Saved {Path(args.packet) / 'packet.rl'}")
         return 0
+
+    if args.cmd == "answer":
+        return _answer(args)
 
     result = check(args.target)
     if args.cmd == "report":

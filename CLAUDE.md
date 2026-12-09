@@ -30,7 +30,8 @@ pip install -e ".[dev]"
 pytest -q
 plottwist check packets/us-impersonated-seller   # STOP (R8), the default demo case
 plottwist check packets/us-clean                 # NO PROBLEMS FOUND
-plottwist check packets/in-village               # STOP, the five planted problems (+ spelling noise until step 2)
+plottwist check packets/in-village               # STOP: the five planted problems + 'same person?' questions
+plottwist answer packets/<case> <id> <id> same|different   # record SAME_AS / NOT_SAME, re-check
 plottwist report packets/us-impersonated-seller -o report.html
 python scripts/make_samples.py                   # rebuild the 7 small cases
 python scripts/make_village.py --seed 7          # rebuild the village (+ planted.json, tests only)
@@ -46,8 +47,10 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
 - `plottwist/queries/chain.cypher`: every document in date order (for drawing; decides nothing)
 - `plottwist/queries/graph.cypher`: every node and relationship (draws the demo graph; decides nothing)
 - `plottwist/templates/chain.js`: draws the chain; inlined in the report, imported by the demo
-- `plottwist/checks.py`: runs rules, R6 spelling-variant check (full-text fuzzy
-  search), verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
+- `plottwist/matching.py`: same-person suggestions (MAYBE_SAME edges). Name must be alike AND a
+  region clue or shared plot must agree; a conflicting clue (other father, Jr vs Sr) rules it out.
+  R1 accepts MAYBE_SAME/SAME_AS names; R2 only SAME_AS. Ported 1:1 in `web/engine.js`.
+- `plottwist/checks.py`: runs the matcher, then the rules, verdict, saves `(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
   `(:Flag)-[:POINTS_AT]->(:Deed)` into the file
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
 - `plottwist/cli.py`: `plottwist load | check | report | mcp`
@@ -82,7 +85,7 @@ every fact `-[:CITED_IN]->(:SourcePage)`, `(:Offer)-[:SELLER]->(:Party)`.
 | R3 | Power of attorney used after the owner died or cancelled it | done |
 | R4 | More land sold than exists (adds up plots carved from a parcel) | done |
 | R5 | Mortgage with no discharge before a later sale | done |
-| R6 | Spelling variants of a name and survey number reveal a possible double sale | done |
+| R6 | Possible same person: the matcher (`plottwist/matching.py`, full-text fuzzy + region clues + shared plot) suggests a MAYBE_SAME edge with reasons; the user answers SAME_AS / NOT_SAME | done |
 | R7 | A legal heir never signed (only once the land moved on after the death) | done |
 | R8 | A transfer or the offer is in the name of someone already dead (seller impersonation) | done |
 

@@ -153,8 +153,6 @@ def test_every_deed_a_finding_points_at_exists(tmp_path):
         r = check(tmp_path / packet)
         ids = {c["id"] for c in r["chain"] if c["kind"] == "deed"}
         for f in r["flags"]:
-            if f["rule"] not in SMALL[packet]:
-                continue   # TODO step 2: the rebuilt name matcher points at documents too
             assert f["deeds"], f"{f['rule']} points at no document"
             assert set(f["deeds"]) <= ids
 

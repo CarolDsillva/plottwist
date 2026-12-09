@@ -26,8 +26,8 @@ async function loadRuleText() {
     const res = await fetch(new URL(`../plottwist/rules/${f}`, import.meta.url), { cache: "no-cache" });
     ruleText[f.split("_")[0]] = res.ok ? await res.text() : "";
   }));
-  ruleText.R6 = "// R6: fuzzy name and survey-number match on Relate's full-text index,\n" +
-                "// then a sale query for each similar pair (web/engine.js).\n" + PARTY_SEARCH;
+  ruleText.R6 = "// The matcher's candidate search on Relate's full-text index (web/engine.js):\n" +
+                PARTY_SEARCH + "\n\n" + ruleText.R6;
 }
 
 async function loadPacket(name) {

@@ -28,12 +28,15 @@
     {
       "key": "middle",
       "label": "Middle name or initial",
-      "conflict": true
+      "compare": "initial",
+      "conflict": true,
+      "evidence": true
     },
     {
       "key": "suffix",
       "label": "Suffix (Jr., Sr., III)",
-      "conflict": true
+      "conflict": true,
+      "evidence": false
     }
   ],
   "local_words": [
