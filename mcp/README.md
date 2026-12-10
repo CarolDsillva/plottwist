@@ -54,7 +54,9 @@ claude mcp add plot-twist -- plottwist mcp
 
 **Claude Desktop:** add this to `claude_desktop_config.json` (an example is in
 [claude_desktop_config.example.json](claude_desktop_config.example.json)). On Windows,
-if Claude Desktop can't find `plottwist`, use the full path from `where plottwist`.
+if Claude Desktop can't find `plottwist`, use the full path from `where.exe plottwist`. In PowerShell,
+type `where.exe`: plain `where` is a different command. The file opens with
+`notepad "$env:APPDATA\Claude\claude_desktop_config.json"`.
 ```json
 { "mcpServers": { "plot-twist": { "command": "plottwist", "args": ["mcp"] } } }
 ```

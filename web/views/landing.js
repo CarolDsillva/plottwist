@@ -76,8 +76,8 @@ export async function renderLanding(root, app) {
         "own; the problem usually sits between two of them, like a sale signed after the owner died, or an heir who " +
         "never agreed."),
       el("p", { class: "l-lede" }, el("strong", {}, "Who types it in: "), "the buyer, or their lawyer or agent, from the " +
-        "copies the seller hands over. As a rough guide, a plot with 5 to 10 papers takes 15 to 30 minutes to enter; " +
-        "after that every change is re-checked in under a second."),
+        "copies the seller hands over, or an AI assistant proposes the facts from the pages and they accept each one " +
+        "(the 6-page sample took under 40 seconds in Claude Desktop). After that every change is re-checked in under a second."),
       el("ul", { class: "need-list" },
         el("li", {}, el("strong", {}, "To start"), el("span", {}, "Which plot it is, and who is offering to sell it to you")),
         el("li", {}, el("strong", {}, "From the seller"), el("span", {}, "The deeds they show you: sale, gift, partition or inheritance papers")),

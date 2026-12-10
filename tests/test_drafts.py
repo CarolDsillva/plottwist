@@ -117,6 +117,23 @@ def test_the_assistant_cannot_answer_same_person_or_reuse_an_id_differently(tmp_
         drafts.propose(tmp_path, d, "b.md", "Ramaiah s/o Someone", "Ramaiah", {"parties": [other]})
 
 
+def test_naming_a_known_plot_or_person_with_fewer_details_is_a_reuse(tmp_path):
+    # Found in the Claude Desktop check: a deed names plot 47/2 but doesn't repeat its area.
+    d = drafts.start(tmp_path, "x", "in")["draft"]
+    drafts.propose(tmp_path, d, "001.md", "Survey No. 47/2 measures 10,890 sq ft.", "47/2", {"parcels": [S47]})
+    drafts.propose(tmp_path, d, "002.md", "Kalappa s/o Doddaiah gives 47/2 to Ramaiah.", "gives 47/2",
+                   {"parties": [KAL, RAM], "parcels": [{k: v for k, v in S47.items() if k != "area"}],
+                    "deeds": [{"id": "d1994", "type": "Partition", "date": "1994-05-01",
+                               "grantors": ["kalappa"], "grantees": ["ramaiah"], "parcel": "s47"}]})
+    drafts.propose(tmp_path, d, "003.md", "Ramaiah died.", "Ramaiah", {"parties": [{"id": "ramaiah", "name": "Ramaiah"}]})
+    p = json.loads((tmp_path / f"{d}.json").read_text(encoding="utf-8"))["proposals"]
+    assert [x.get("area") for x in p["parcels"]] == [10890]      # kept once, with its area
+    assert [x["id"] for x in p["parties"]] == ["kalappa", "ramaiah"]
+    assert p["parties"][1]["clues"] == RAM["clues"]
+    with pytest.raises(ValueError, match="other details"):        # a real disagreement is still refused
+        drafts.propose(tmp_path, d, "004.md", "47/2 measures 9,000 sq ft.", "47/2", {"parcels": [{**S47, "area": 9000}]})
+
+
 def test_draft_ids_cannot_leave_the_drafts_folder(tmp_path):
     for bad in ("../packets/us-clean/facts", "..", "a/b", ""):
         with pytest.raises(ValueError):

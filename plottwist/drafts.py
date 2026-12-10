@@ -119,7 +119,10 @@ def propose(root: Path, draft: str, document_name: str, document_text: str, exce
             if kind != "parties":
                 item["page"] = page
             if "id" in item and item["id"] in by_id:
-                if _without_page(by_id[item["id"]]) != _without_page(item):
+                # A later document may name a known plot or person with fewer details (a deed
+                # rarely repeats a plot's area). Only a detail that disagrees is refused.
+                known = _without_page(by_id[item["id"]])
+                if any(known.get(k) != v for k, v in _without_page(item).items()):
                     problems.append(f"{kind[:-1]} {item['id']!r} is already in the draft with other details: "
                                     "reuse it exactly, or give the new one another id")
                 continue                     # named again in a later document: already there
