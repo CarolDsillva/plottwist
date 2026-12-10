@@ -120,6 +120,16 @@ def test_answer_same_reveals_the_double_sale(tmp_path):
     assert "also written Njeri W. Kamau" in r2["summary"] and r2["severity"] == "high"
 
 
+def test_same_person_answers_chain(tmp_path):
+    """A = C and C = B, both confirmed: A and B are one owner, so the double sale shows."""
+    f = _second_sale_signed_as_variant()
+    f["parties"].append({"id": "njeri3", "name": "N. W. Kamau", "clues": {"surnames": "Kamau"}})
+    f["identity"] = [{"a": "njeri", "b": "njeri3", "same": True},
+                     {"a": "njeri3", "b": "njeri2", "same": True}]
+    after = _check(f, tmp_path)
+    assert _rules(after) == ["R2"]                       # no question about a pair already linked
+
+
 def test_answer_not_same_removes_the_question_and_flags_the_unknown_seller(tmp_path):
     f = _second_sale_signed_as_variant()
     f["identity"] = [{"a": "njeri2", "b": "njeri", "same": False}]

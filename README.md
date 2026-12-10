@@ -1,5 +1,7 @@
 # Plot Twist
 
+[![tests](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml/badge.svg)](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml)
+
 **Find the broken link before you pay for land.** Plot Twist is a graph-powered due
 diligence engine for land: it rebuilds the ownership history from the facts in a seller's
 papers, traces every transfer with deterministic Cypher checks running on Relate, and
@@ -24,6 +26,12 @@ explains each broken link with the documents and source pages behind it.
 
 Prefer the command line? `pip install -e .` then `plottwist check packets/in-heir-missing`
 (see [Try it](#try-it)).
+
+| The demo shows each Cypher check as it runs | A finding lights up its path in the graph |
+|---|---|
+| ![Demo step 8: the R7 check and the broken link in the graph](docs/img/demo-8.png) | ![A finding card with the heir who never signed, and its path lit up in the graph](docs/img/finding.png) |
+
+![The fictional village in Relate: 791 nodes, 1,009 relationships, 14 findings](docs/img/village.png)
 
 ### Who uses it, and how long it takes
 
@@ -213,7 +221,8 @@ father's or husband's name (India), the same middle initial (US), a shared surna
 both names on the papers for the same parcel. A clue that disagrees (a different father, Jr
 against Sr) rules the match out. Each question lists its reasons. Your answer is stored as a
 `SAME_AS` or `NOT_SAME` edge, and the checks run again: confirming a match can reveal a
-double sale hidden behind a spelling. `plottwist answer <case> <id> <id> same|different` does
+double sale hidden behind a spelling. Answers chain: if you confirm A is B and B is C, all three count as
+one owner. `plottwist answer <case> <id> <id> same|different` does
 the same from the command line.
 
 **Verdicts:** any HIGH finding gives **STOP**. A MEDIUM finding gives **ASK YOUR LAWYER**.
@@ -235,6 +244,20 @@ A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOU
   parent parcel (`SUBDIVIDED_INTO*0..`). Full-text fuzzy search finds "Gauramma" when
   another deed says "Gowramma". A read-only connection lets an AI assistant look but not
   touch.
+
+**One line of R1, and why it wants a graph.** R1 asks: did anything earlier give this land to
+the seller? "The seller" may be several names a person confirmed are the same (any chain of
+answers), and "this land" may be a plot split out of a bigger parcel, split again:
+
+```cypher
+OPTIONAL MATCH (s)-[:SAME_AS*0..]-(:Party)-[:MAYBE_SAME*0..1]-(who:Party)
+               <-[:GRANTEE]-(acq:Deed)-[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(c)
+```
+
+That is one pattern with two paths of any length. In SQL tables it needs two recursive queries
+(one walks the same-person answers, one walks the splits) joined through the deed and party
+tables. Every check is like this: a short path whose missing step is the finding. R7 (the
+heir who never signed) is 28 lines: [R7_heir_not_signed.cypher](plottwist/rules/R7_heir_not_signed.cypher).
 
 ## Where the persistent Relate store is
 
@@ -340,6 +363,21 @@ escrow and title insurance in the US, and so on).
   doesn't work out heirs' shares, and real inheritance law has many more cases.
 - **No user interviews yet.** The problem evidence comes from news, forums and court
   reports.
+
+## From this prototype to real use
+
+The checks would not change. What would:
+
+- **Reading the papers.** Upload a photo or PDF; text recognition and an AI model *propose*
+  facts (who, what, when, which page), and a person confirms each one before it enters the
+  graph. The verdict stays deterministic Cypher.
+- **Official records where they exist.** Many land registries publish searchable records
+  (encumbrance certificates in India, county recorder indexes in the US). Pulling them in as
+  extra source pages would fill the gaps the coverage report lists.
+- **Hand-off to a lawyer.** The printable report already lists the questions to ask; an export
+  the lawyer can annotate, and the single `packet.rl` file per case, make the hand-off one file.
+- **Field testing.** Try it with buyers and property lawyers on real (consented) packets, and
+  tune the matcher's clues per region.
 
 ## How it was built
 

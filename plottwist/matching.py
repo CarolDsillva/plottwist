@@ -11,7 +11,7 @@ tests/test_web_parity.py keeps the two equal):
 4. At least one more thing must agree: an identity clue (same father's name, same middle
    initial, a shared surname), or both names appear on the papers for the same plot.
    A similar name alone is never enough.
-5. Pairs the user already answered (SAME_AS / NOT_SAME edges) are left alone.
+5. Pairs the user already answered (NOT_SAME, or SAME_AS directly or through a chain of answers) are left alone.
 
 Suggestions are written into the graph as (:Party)-[:MAYBE_SAME {score, reasons, deeds,
 parcels}]->(:Party). Rule R6 reports them, and rule R1 accepts a land acquisition by a
@@ -33,7 +33,9 @@ ORDER BY id
 """
 
 ANSWERED = """
-MATCH (a:Party)-[:SAME_AS|NOT_SAME]-(b:Party) RETURN a.id AS a, b.id AS b
+MATCH (a:Party)-[:NOT_SAME]-(b:Party) RETURN a.id AS a, b.id AS b
+UNION
+MATCH (a:Party)-[:SAME_AS*1..]-(b:Party) WHERE a <> b RETURN a.id AS a, b.id AS b
 """
 
 

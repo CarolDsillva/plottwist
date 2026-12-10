@@ -106,6 +106,15 @@ export async function renderLanding(root, app) {
       el("p", { class: "l-lede" },
         "Relate is an embedded graph database. There is no server: the same engine runs in Python " +
         "for the command line and as WebAssembly in this page."),
+      el("div", { class: "why-graph" },
+        el("h3", {}, "Why a graph"),
+        el("p", {}, "\"Did anything earlier give this land to the seller?\" The seller may go by several names " +
+          "you confirmed are one person, and the land may be a plot split out of a parcel, split again. " +
+          "In Cypher that is one pattern with two paths of any length:"),
+        el("pre", { class: "code" },
+          "(s)-[:SAME_AS*0..]-(who:Party)<-[:GRANTEE]-(:Deed)\n   -[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(plot)"),
+        el("p", {}, "In SQL tables it takes two recursive queries joined through the deed and party tables. " +
+          "Every check is like this: a short path, and the missing step is the finding.")),
       el("details", { class: "how-more", open: techMode() ? "" : null },
         el("summary", {}, "Show the real queries, the graph model and the stored file"),
       el("ol", { class: "how" },

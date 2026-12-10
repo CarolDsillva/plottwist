@@ -701,6 +701,10 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .l-nav .pill .short { display: none; }
 @media (max-width: 480px) { .l-nav .pill { padding: .35rem .7rem; font-size: .82rem; white-space: nowrap; }
   .l-nav .pill .long { display: none; } .l-nav .pill .short { display: inline; } .l-logo { white-space: nowrap; } }
+.why-graph { max-width: 46rem; margin: 0 0 1.6rem; padding: 1.1rem 1.3rem; border: 1px solid var(--line-strong); border-radius: 10px; }
+.why-graph h3 { margin: 0 0 .5rem; }
+.why-graph p { margin: .4rem 0; color: var(--muted); }
+.why-graph pre.code { margin: .7rem 0; overflow-x: auto; }
 .how-more > summary { display: inline-block; margin: .4rem 0 1rem; padding: .5rem 1rem; border: 1px solid var(--line-strong);
   border-radius: 999px; color: var(--mint-text); cursor: pointer; list-style: none; }
 .how-more > summary::-webkit-details-marker { display: none; }

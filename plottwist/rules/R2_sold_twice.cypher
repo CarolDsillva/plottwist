@@ -1,10 +1,10 @@
 // R2: the same owner sold the same land more than once.
-// A name the user confirmed is the same person (SAME_AS) counts as the same owner.
+// A name the user confirmed is the same person (SAME_AS, any chain of answers) counts as the same owner.
 MATCH (s:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(a:Deed {type:'Sale'})-[:CONVEYS]->(c:Parcel)
-MATCH (s)-[:SAME_AS*0..1]-(s2:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(b:Deed {type:'Sale'})-[:CONVEYS]->(c)
+MATCH (s)-[:SAME_AS*0..]-(s2:Party)-[:GRANTOR]->(:Deed)<-[:EXECUTED_UNDER*0..1]-(b:Deed {type:'Sale'})-[:CONVEYS]->(c)
 WHERE a.date < b.date AND a <> b
   // fine if they got it back in between (bought it again, inherited it, were gifted it)
-  AND size([(s)-[:SAME_AS*0..1]-(:Party)<-[:GRANTEE]-(back:Deed)-[:CONVEYS]->(c)
+  AND size([(s)-[:SAME_AS*0..]-(:Party)<-[:GRANTEE]-(back:Deed)-[:CONVEYS]->(c)
             WHERE back.date > a.date AND back.date < b.date | back]) = 0
 OPTIONAL MATCH (a)-[:CITED_IN]->(ap:SourcePage)
 OPTIONAL MATCH (b)-[:CITED_IN]->(bp:SourcePage)

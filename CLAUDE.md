@@ -53,7 +53,7 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
 - `plottwist/templates/chain.js`: draws the chain; inlined in the report, imported by the demo
 - `plottwist/matching.py`: same-person suggestions (MAYBE_SAME edges). Name must be alike AND a
   region clue or shared plot must agree; a conflicting clue (other father, Jr vs Sr) rules it out.
-  R1 accepts MAYBE_SAME/SAME_AS names; R2 only SAME_AS. Ported 1:1 in `web/engine.js`.
+  R1 accepts a SAME_AS chain plus one MAYBE_SAME hop; R2 only SAME_AS (any chain). Pairs linked by a SAME_AS chain are not asked again. Ported 1:1 in `web/engine.js`.
 - `plottwist/checks.py`: runs the matcher, then the rules, verdict, appends `(:Run {seq})-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)` and
   `(:Flag)-[:POINTS_AT]->(:Deed)` into the file
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
@@ -62,6 +62,8 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
   check_packet, read_page, query_graph (read-only connection). Builds graphs in a temp dir,
   never writes to `packets/`. Setup + example questions: `mcp/README.md`
 - `docs/samples/*-report.html`: reports for some sample packets
+- `docs/img/*.png`: README screenshots (demo step 8, a finding, the village graph), taken from the local site
+- `.github/workflows/tests.yml`: pytest on every push (Node included, so the parity tests run)
 - `regions/{us,in,ke}.json`: region packs. ALL local words, parcel-label formats, area units and
   name clues live here; rules use neutral terms (owner, parcel_id, POA, Lien, heir). Test enforces it.
 - `scripts/casekit.py` (writes cases + pages with the banner), `make_samples.py`, `make_village.py`

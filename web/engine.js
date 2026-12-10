@@ -208,7 +208,9 @@ ORDER BY id
 `;
 
 const ANSWERED = `
-MATCH (a:Party)-[:SAME_AS|NOT_SAME]-(b:Party) RETURN a.id AS a, b.id AS b
+MATCH (a:Party)-[:NOT_SAME]-(b:Party) RETURN a.id AS a, b.id AS b
+UNION
+MATCH (a:Party)-[:SAME_AS*1..]-(b:Party) WHERE a <> b RETURN a.id AS a, b.id AS b
 `;
 
 export function words(text) {

@@ -34,7 +34,7 @@ const fetchText = async (path) => {
 // ---- The worker (Relate WebAssembly) ----
 // Bump BUILD whenever worker.js or what it imports changes: browsers cache files on GitHub
 // Pages, and an old cached worker answering the new app broke the landing graph once.
-const BUILD = "2026-12-10";
+const BUILD = "2026-12-10b";
 const worker = new Worker(new URL(`./worker.js?v=${BUILD}`, import.meta.url), { type: "module" });
 let pending = Promise.resolve();
 function ask(message) {
