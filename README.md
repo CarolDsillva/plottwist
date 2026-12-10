@@ -17,6 +17,60 @@ See [Regions](#regions).
 
 **Live demo:** https://caroldsillva.github.io/plottwist/ (runs in your browser, nothing to install, nothing uploaded)
 
+## Use case
+
+Before paying for land, a buyer gets a pile of papers from the seller: sale deeds, partition deeds,
+death records, heir lists, powers of attorney, mortgages. Fraud and disputes hide *between* those
+papers, for example a sale signed after the owner died, an heir who never agreed, or a plot sold
+twice. Plot Twist checks the links between them. The relationships that matter are who transferred
+which parcel to whom and when (`GRANTOR`, `GRANTEE`, `CONVEYS`), who died and who inherits
+(`DIED_ON`, `HEIR_OF`), which document was signed using which power of attorney (`EXECUTED_UNDER`),
+which loan was paid off (`RELEASES`), and which plot was split from which (`SUBDIVIDED_INTO`).
+More in [The problem](#the-problem).
+
+## How it uses Relate
+
+- **Mode: single file.** Each case is one `packet.rl` file (`relate-db` 1.5.0, Python). The live
+  web demo also runs Relate **in memory** (`@relate/relate-wasm` 1.5.0 in a Web Worker) on the
+  same Cypher files, and a test checks that both give the same findings.
+- **Why this mode:** a case is naturally one bundle that a buyer can hand to their lawyer, so one
+  file holds the documents, the graph and an append-only history of every check
+  (`(:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)`). It is embedded, so there is no
+  server and no account, and judges can open the committed files directly. The browser uses in-memory
+  mode because relate-wasm runs in a worker and each edit rebuilds the graph from the case, so stale
+  data can never stay behind.
+- **What the graph models:** people (`Party`), documents (`Deed`), land (`Parcel`, split into
+  sub-plots), deaths (`Event`), the sale being checked (`Offer`), and the source page every fact
+  came from (`SourcePage`, through `CITED_IN`). Nine checks written in Cypher (R0 to R8) walk short
+  paths and report the link that should exist but doesn't. More in
+  [Architecture](#architecture), [How Relate is used, on one case](#how-relate-is-used-on-one-case)
+  and [Graph model](#graph-model).
+
+## Setup and run
+
+You need Python 3.10 or newer. Node 18 or newer is only needed for the browser parity tests.
+
+```
+git clone https://github.com/CarolDsillva/plottwist.git
+cd plottwist
+pip install -e ".[dev]"
+plottwist check packets/in-heir-missing      # first result: STOP (R7), an heir never signed
+plottwist history packets/in-heir-missing    # every run stored in packet.rl
+pytest -q                                    # 161 tests
+```
+
+To use the browser app, run `python -m http.server 8000` and open http://localhost:8000/web/, or
+use the live demo. More in [Try it](#try-it).
+
+## Where the data lives
+
+The persistent Relate stores are committed in this repo:
+`packets/<case>/packet.rl`, one per sample case (8 in all), for example
+[packets/in-heir-missing/packet.rl](packets/in-heir-missing/packet.rl) and the 791-node village
+[packets/in-village/packet.rl](packets/in-village/packet.rl). The facts each one is built from are
+in `packets/<case>/facts.json`, and the source pages are in `pages/*.md`. All of it is fictional. More in
+[Where the persistent Relate store is](#where-the-persistent-relate-store-is).
+
 ### For judges: a 2-minute path
 
 1. **Open the live demo** and press **Watch the product demo**. Nine steps on one fictional Indian
