@@ -721,7 +721,7 @@ function showNode(app, node) {
       String(other.data("caption") || other.id()).replace(/\n/g, " "));
   });
   const flags = app.result.flags.filter((f) => f.nodes.includes(d.id));
-  box.replaceChildren(
+  box.replaceChildren(...[
     el("p", { class: "ni-kind" }, LABEL_WORD[d.label] || d.label, el("code", { class: "tech-only" }, ` (:${d.label})`)),
     el("p", { class: "ni-name" }, d.name || String(node.data("caption") || d.id).replace(/\n/g, " ")),
     flags.length ? el("p", { class: "ec-flags" }, ...flags.map((x) => el("a", {
@@ -731,7 +731,8 @@ function showNode(app, node) {
     el("details", { class: "tech-details", open: techMode() ? "" : null }, el("summary", {}, "Stored properties"),
       el("dl", {}, ...Object.entries(d).filter(([k, v]) => v != null && v !== "" &&
           !["kind", "source", "target", "rel"].includes(k))
-        .flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, String(v))]))), open);
+        .flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, String(v))]))), open,
+  ].filter(Boolean)); // replaceChildren would print a null as the text "null"
   box.hidden = false;
 }
 
