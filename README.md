@@ -4,10 +4,16 @@
 
 [![Plot Twist: find the broken link before you pay for land. The live graph highlights an heir who never signed.](docs/img/hero.png)](https://caroldsillva.github.io/plottwist/)
 
-**Find the broken link before you pay for land.** Plot Twist is a graph-powered due
-diligence engine for land: it rebuilds the ownership history from the facts in a seller's
-papers, traces every transfer with deterministic Cypher checks running on Relate, and
-explains each broken link with the documents and source pages behind it.
+**Find the broken link before you pay for land.** Most checks read what is in a seller's papers.
+Plot Twist also finds what should be there and isn't: the heir who never signed, the loan never
+repaid, the seller nothing ever gave the land to. It rebuilds the ownership history as a graph in
+Relate, and deterministic Cypher checks look for the missing link, drawn dashed red, along with
+the documents and source pages behind it.
+
+**One set of rules, three legal systems.** The rules only use neutral words (owner, parcel, loan,
+heir). A US *deed of trust*, an Indian *mortgage* and a Kenyan *charge* are all a `Lien` to them,
+and the same nine Cypher files catch problems in fictional US, Indian and Kenyan cases.
+See [Regions](#regions).
 
 **Live demo:** https://caroldsillva.github.io/plottwist/ (runs in your browser, nothing to install, nothing uploaded)
 

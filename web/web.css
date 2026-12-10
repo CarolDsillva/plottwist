@@ -730,6 +730,11 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .why-graph { max-width: 46rem; margin: 0 0 1.6rem; padding: 1.1rem 1.3rem; border: 1px solid var(--line-strong); border-radius: 10px; }
 .why-graph h3 { margin: 0 0 .5rem; }
 .why-graph p { margin: .4rem 0; color: var(--muted); }
+.region-table-wrap { overflow-x: auto; margin-top: .7rem; }
+.region-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.region-table th, .region-table td { text-align: left; vertical-align: top; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+.region-table th { color: var(--muted); font-weight: 600; }
+.region-table td:first-child { white-space: nowrap; color: var(--muted); }
 .why-graph pre.code { margin: .7rem 0; overflow-x: auto; }
 .how-more > summary { display: inline-block; margin: .4rem 0 1rem; padding: .5rem 1rem; border: 1px solid var(--line-strong);
   border-radius: 999px; color: var(--mint-text); cursor: pointer; list-style: none; }
@@ -744,3 +749,8 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .cov-key dt { font-weight: 600; white-space: nowrap; }
 .cov-key dd { margin: 0; color: var(--muted); }
 .hero-ctas.left { justify-content: flex-start; margin-top: 1.2rem; }
+@media (max-width: 700px) {
+  .region-table { font-size: .82rem; }
+  .region-table th, .region-table td { padding: .4rem .45rem; }
+  .region-table td:first-child { white-space: normal; }
+}

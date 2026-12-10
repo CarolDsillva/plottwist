@@ -50,8 +50,8 @@ export async function renderLanding(root, app) {
       el("p", { class: "hero-kicker" }, mark(), "Chain-of-title checks, built on Relate"),
       el("h1", {}, el("span", {}, "Find the broken link"), el("br"), "before you pay for land."),
       el("p", { class: "hero-sub" },
-        "Trace property ownership, connect the evidence and uncover suspicious transfers before you " +
-        "commit to a purchase."),
+        "Most checks read what is in the papers. Plot Twist also finds what should be there and isn't: " +
+        "the heir who never signed, the loan never repaid, the seller nothing ever gave the land to."),
       el("div", { class: "hero-ctas" },
         el("a", { href: "#/new", class: "btn primary big" }, "Start my property check"),
         el("a", { href: "#/demo", class: "btn big cta-demo" }, el("span", { class: "cta-play", "aria-hidden": "true" }, "▶"), "Watch the product demo")),
@@ -115,6 +115,23 @@ export async function renderLanding(root, app) {
           "(s)-[:SAME_AS*0..]-(who:Party)<-[:GRANTEE]-(:Deed)\n   -[:CONVEYS]->(:Parcel)-[:SUBDIVIDED_INTO*0..]->(plot)"),
         el("p", {}, "In SQL tables it takes two recursive queries joined through the deed and party tables. " +
           "Every check is like this: a short path, and the missing step is the finding.")),
+      el("div", { class: "why-graph" },
+        el("h3", {}, "One set of rules, three legal systems"),
+        el("p", {}, "The Cypher rules only know neutral words: owner, parcel, power of attorney, loan, heir. " +
+          "Each place's own words live in a region pack, and a test fails if any of them ever appears in a rule. " +
+          "The same nine files run on all three fictional regions:"),
+        el("div", { class: "region-table-wrap" },
+          el("table", { class: "region-table" },
+            el("thead", {}, el("tr", {}, el("th", {}, "Rule says"),
+              ...["us", "in", "ke"].map((r) => el("th", { title: app.regions[r].name }, app.regions[r].name.split(" (")[0])))),
+            el("tbody", {},
+              ...[["parcel", (p) => p.terms.parcel_id], ["power of attorney", (p) => p.deed_types.POA],
+                  ["loan", (p) => p.deed_types.Lien], ["heir", (p) => p.terms.heir]].map(([word, get]) =>
+                el("tr", {}, el("td", {}, el("code", {}, word)), ...["us", "in", "ke"].map((r) => el("td", {}, get(app.regions[r]))))),
+              el("tr", {}, el("td", {}, "Samples that stop"),
+                el("td", {}, "R8 seller already dead, R3 dead power of attorney"),
+                el("td", {}, "R7 heir never signed, R4 more land than exists"),
+                el("td", {}, "R2 sold twice, R5 unpaid loan")))))),
       el("details", { class: "how-more", open: techMode() ? "" : null },
         el("summary", {}, "Show the real queries, the graph model and the stored file"),
       el("ol", { class: "how" },
