@@ -77,7 +77,7 @@ export async function renderLanding(root, app) {
         "never agreed."),
       el("p", { class: "l-lede" }, el("strong", {}, "Who types it in: "), "the buyer, or their lawyer or agent, from the " +
         "copies the seller hands over, or an AI assistant proposes the facts from the pages and they accept each one " +
-        "(the 6-page sample took under 40 seconds in Claude Desktop). After that every change is re-checked in under a second."),
+        "(a 9-page sample: 8 minutes by hand, 50 seconds with Claude Desktop, same verdict). After that every change is re-checked in under a second."),
       el("ul", { class: "need-list" },
         el("li", {}, el("strong", {}, "To start"), el("span", {}, "Which plot it is, and who is offering to sell it to you")),
         el("li", {}, el("strong", {}, "From the seller"), el("span", {}, "The deeds they show you: sale, gift, partition or inheritance papers")),

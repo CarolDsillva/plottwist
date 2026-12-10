@@ -40,9 +40,9 @@ Prefer the command line? `pip install -e .` then `plottwist check packets/in-hei
 A buyer about to pay for land, or the lawyer or agent helping them. They type in the facts from the
 copies the seller hands over: who transferred the land to whom, when, deaths, heirs, powers of
 attorney and loans. Or an AI assistant reads the pages and proposes the facts, and they accept or
-reject each one: in Claude Desktop, the 6-page sample went from pages to a draft in under 40 seconds,
-and gave the same verdict as the hand-entered case. Typing it all in by hand takes longer; for a
-plot with 5 to 10 papers we estimate 15 to 30 minutes (not yet timed).
+reject each one. Measured on the 9-page sample `in-oversold-split`: **8 minutes by hand, 50 seconds
+through Claude Desktop** (pages to draft, then review and accept), and both gave the same verdict
+(STOP, R4). The 6-page `in-heir-missing` sample took under 40 seconds the same way.
 After that, every change is checked again in under a second, and the result is a short list of
 questions to put to the seller before any money moves.
 
