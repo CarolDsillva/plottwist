@@ -233,7 +233,7 @@ A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOU
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph In["What goes in"]
     P["pages/*.md<br/>the documents"]
     F["facts.json<br/>each fact cites a page"]
