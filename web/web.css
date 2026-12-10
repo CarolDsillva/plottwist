@@ -648,6 +648,16 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
   .panel { border-left: 0; border-top: 1px solid var(--line); }
 }
 
+/* Phones: tools above the graph and the legend below it, so nothing covers the nodes. */
+@media (max-width: 700px) {
+  .graph-pane, .graph-tab .graph-pane { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .graph-tools { position: static; padding: .6rem .75rem; pointer-events: auto; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .graph-scope { margin-left: 0; }
+  #graph { position: relative; inset: auto; flex: 1; min-height: 360px; }
+  .legend { position: static; max-width: none; margin: 0; border-width: 1px 0 0; border-radius: 0; }
+  .graph-tab { grid-template-rows: auto auto; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 @media print {
