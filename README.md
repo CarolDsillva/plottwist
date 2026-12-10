@@ -46,6 +46,23 @@ through Claude Desktop** (pages to draft, then review and accept), and both gave
 After that, every change is checked again in under a second, and the result is a short list of
 questions to put to the seller before any money moves.
 
+**What a buyer said.** We showed the demo and the samples (fictional only) to one buyer in Bengaluru.
+When he checked a plot, collecting papers from the seller and having a lawyer verify the ownership
+history took 1 to 2 weeks. He said the missing heir in the demo is "something I might not have
+noticed just by looking at individual sale deeds", and that he trusts it *more* because no AI decides
+the result and it says "can't check" instead of guessing. He would still want a lawyer to verify it.
+What would stop him: typing everything in himself (he'd rather upload the papers and have a lawyer
+or trained person enter and verify them), how accurate the result is, and where his documents are kept.
+
+> "I'd rather find out that something is wrong with the land before paying an advance than discover
+> it after buying it." (Tanish Raj, 23, Bengaluru; quoted with permission)
+
+How Plot Twist answers his concerns today: an assistant proposes the facts and a person accepts each
+one, so entry isn't all typing (see the timings above). Cases stay in the browser or a local file,
+and nothing is uploaded. The best verdict is "NO PROBLEMS FOUND" next to a list of what the papers
+don't cover, never "title is clear". The rest is still open: one conversation is not a study, and
+a lawyer-led entry workflow is the next step (see "From this prototype to real use").
+
 > **All sample data is fictional.** Every place, person and parcel number in this
 > repo is made up. **Plot Twist is not legal advice.** It only checks the papers it is
 > given, with fixed rules. A property lawyer should review any land purchase.
@@ -488,8 +505,9 @@ The checks would not change. What would:
   extra source pages would fill the gaps the coverage report lists.
 - **Hand-off to a lawyer.** The printable report already lists the questions to ask; an export
   the lawyer can annotate, and the single `packet.rl` file per case, make the hand-off one file.
-- **Field testing.** Try it with buyers and property lawyers on real (consented) packets, and
-  tune the matcher's clues per region.
+- **Field testing.** One buyer has tried the demo so far (above). Next: property lawyers on real
+  (consented) packets, a workflow where the lawyer or a trained clerk enters and verifies the facts
+  while the buyer confirms the plot, and tuning the matcher's clues per region.
 
 ## How it was built
 
