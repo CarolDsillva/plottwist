@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml/badge.svg)](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml)
 
+[![Plot Twist: find the broken link before you pay for land. The live graph highlights an heir who never signed.](docs/img/hero.png)](https://caroldsillva.github.io/plottwist/)
+
 **Find the broken link before you pay for land.** Plot Twist is a graph-powered due
 diligence engine for land: it rebuilds the ownership history from the facts in a seller's
 papers, traces every transfer with deterministic Cypher checks running on Relate, and
