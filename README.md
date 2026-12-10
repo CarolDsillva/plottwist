@@ -230,6 +230,101 @@ the same from the command line.
 **Verdicts:** any HIGH finding gives **STOP**. A MEDIUM finding gives **ASK YOUR LAWYER**.
 A "can't check" gives **INCOMPLETE**. Otherwise the verdict is **NO PROBLEMS FOUND**.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph In["What goes in"]
+    P["pages/*.md<br/>the documents"]
+    F["facts.json<br/>each fact cites a page"]
+    AI["AI assistant over MCP<br/>proposes facts only"]
+  end
+  AI -- "drafts/, waits for a person" --> R{{"Person accepts<br/>or rejects each fact"}}
+  R --> F
+  P --> F
+  F --> L["Loader<br/>loader.py / engine.js"]
+  L --> G[("Relate graph<br/>packet.rl or in-memory wasm")]
+  M["Matcher<br/>full-text fuzzy + region clues"] -- "MAYBE_SAME edges" --> G
+  G --> Q["9 rule files<br/>plottwist/rules/*.cypher"]
+  Q --> V["Verdict + findings<br/>steps, pages, missing links"]
+  V -- "Run / Flag nodes appended" --> G
+  V --> O1["CLI + HTML report"]
+  V --> O2["Browser app + graph"]
+  V --> O3["MCP tools"]
+  RP["Region packs<br/>regions/us, in, ke"] -.-> L
+  RP -.-> M
+```
+
+- **Two runtimes, one set of rules.** The CLI uses `relate-db` and writes a `packet.rl` file.
+  The browser uses `@relate/relate-wasm` in a Web Worker and builds the graph in memory.
+  Both run the same `.cypher` files, and a parity test makes sure they agree on every packet.
+- **Deterministic verdict.** Only Cypher decides the verdict. The AI path ends at the person
+  who accepts or rejects each proposed fact, and nothing proposed is checked until it is accepted.
+- **Neutral rules, local words in packs.** Rules say "owner", "parcel" and "POA". Terms like
+  "Survey No.", "APN" or "GPA" live in `regions/*.json`, and a test makes sure none of them
+  ever appears in a rule file.
+
+| Layer | Python (CLI, MCP) | Browser |
+|---|---|---|
+| Load facts into the graph | [loader.py](plottwist/loader.py) | [engine.js](web/engine.js) `loadFacts` |
+| Same-person suggestions | [matching.py](plottwist/matching.py) `suggest` | [engine.js](web/engine.js) `suggestMatches` |
+| Checks | [rules/*.cypher](plottwist/rules) | the same files, fetched at runtime |
+| Verdict, run history | [checks.py](plottwist/checks.py) | [engine.js](web/engine.js) `checkOpen`, in [worker.js](web/worker.js) |
+| Output | [cli.py](plottwist/cli.py), [report.py](plottwist/report.py), [mcp_server.py](plottwist/mcp_server.py) | [web/views/](web/views) |
+
+## How Relate is used, on one case
+
+This is the default demo case (`in-heir-missing`, fictional) as it sits in Relate. Ramaiah
+died in 2016. His son Suresh sold the plot in 2019, but his daughter Kavya, also an heir,
+never signed. R7 walks the red path and reports the link that **should** exist but doesn't,
+shown dashed:
+
+```mermaid
+flowchart TB
+  Kalappa((Kalappa)) -- GRANTOR --> PD["Partition deed 1994"]
+  PD -- GRANTEE --> Ramaiah((Ramaiah))
+  Ramaiah -- DIED_ON --> D{{"Died 2016"}}
+  Kavya((Kavya)) -- HEIR_OF --> Ramaiah
+  Suresh((Suresh)) -- HEIR_OF --> Ramaiah
+  Suresh -- GRANTOR --> SD["Sale deed 2019"]
+  SD -- GRANTEE --> Prakash((Prakash))
+  PD -- CONVEYS --> L[/"Survey No. 47/2"/]
+  SD -- CONVEYS --> L
+  O["Sale being checked"] -- SELLER --> Prakash
+  O -- OF --> L
+  Kavya -. "never signed (R7)" .-> SD
+  classDef hit fill:#3a1414,stroke:#ff6b6b,color:#fff
+  class Kavya,Ramaiah,D,SD,L hit
+  linkStyle 2,3,8,11 stroke:#ff6b6b,stroke-width:2px
+```
+
+Every node above also has a `CITED_IN` link to the page it came from, which is how each
+finding names its source pages. These links are hidden here to keep the picture clear.
+
+What happens on each check, in Relate:
+
+```mermaid
+sequenceDiagram
+  participant U as You (CLI or browser)
+  participant L as Loader
+  participant R as Relate
+  participant C as Rules (*.cypher)
+  U->>L: facts.json
+  L->>R: CREATE parties, deeds, parcels, pages + full-text index
+  L->>R: SEARCH ... FULLTEXT INDEX party_name (fuzzy), then MAYBE_SAME
+  loop R0 to R8
+    C->>R: MATCH paths (SAME_AS*0.., SUBDIVIDED_INTO*0.., HEIR_OF ...)
+    R-->>C: rule, steps, pages, nodes, missing links
+  end
+  C->>R: CREATE (:Run)-[:RAISED]->(:Flag)-[:EVIDENCED_BY]->(:SourcePage)
+  R-->>U: verdict, findings, graph to draw
+```
+
+The [guided demo](https://caroldsillva.github.io/plottwist/web/#/demo/1) shows the same thing
+live: it replays these queries one step at a time on the real graph. Turn on **Technical mode**
+in the header to see the Cypher behind every screen, and `#/tech` lists every query with its
+timing.
+
 ## Why Relate
 
 - **One file per case.** A packet becomes one `packet.rl` file that holds the documents,
