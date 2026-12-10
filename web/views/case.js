@@ -15,6 +15,7 @@ import { chainSteps, drawChain } from "../../plottwist/templates/chain.js";
 import { el, button, count, term, deedType, personLabel, plotFamily, neighbourhood, nodeCount, coverageList, coverageKey, severityKey, isGap,
          techMode, VERDICT_ICON, verdictClass, SEVERITY_ICON, WHY, COVERAGE_LABEL } from "../ui.js";
 import { deedForm, deathForm, heirForm, personForm, plotForm, offerForm, pageForm } from "./forms.js";
+import { proposalsBanner, waiting, PENDING } from "./proposals.js";
 import { CHECKS } from "./demo.js";
 
 const BIG = 60;   // above this many nodes, the findings graph shows only the part around what's selected
@@ -57,7 +58,8 @@ export function renderCase(root, app) {
         ]),
         el("a", { class: "btn", href: `#/new/${encodeURIComponent(c.id)}/2` }, "Step-by-step editor"),
         button("Export JSON", () => app.exportCase())),
-      verdictStamp(r)),
+      waiting(c) ? pendingStamp(waiting(c)) : verdictStamp(r),
+      proposalsBanner(app)),
     tabs,
     el("div", { class: "case-main" }, ...tabBody(app, tab))));
   afterMount(app, tab);
@@ -76,6 +78,14 @@ function afterMount(app, tab) {
   else if (tab === "graph") drawGraph(app, app.result.graph, null, "Whole case");
   else if (tab === "history") fixChainLinks(app, document.querySelector(".history-chain"));
   else if (cy) { cy.destroy(); cy = null; }
+}
+
+// While proposed facts wait, the checks have only run on part of the papers: say that instead
+// of a verdict (display only; the checks themselves are unchanged).
+function pendingStamp(n) {
+  return el("div", { class: "stamp v-ask", role: "status", "aria-live": "polite" },
+    el("b", {}, el("span", { class: "v-icon", "aria-hidden": "true" }, "?"), PENDING),
+    el("span", {}, `${count(n, "proposed fact")} to confirm before the verdict means anything.`));
 }
 
 export function verdictStamp(r) {
@@ -151,12 +161,14 @@ function overviewTab(app) {
       el("dl", { class: "ov-facts" },
         el("div", {}, el("dt", {}, "Property"), el("dd", {}, plot ? app.labelOf(plot) : "No plot entered yet")),
         el("div", {}, el("dt", {}, "Region"), el("dd", {}, app.region.name)),
-        el("div", {}, el("dt", {}, "Status"), el("dd", { class: verdictClass(r.verdict) },
-          el("span", { "aria-hidden": "true" }, `${VERDICT_ICON[r.verdict]} `), r.verdict)),
+        el("div", {}, el("dt", {}, "Status"), waiting(app.case)
+          ? el("dd", { class: "v-ask" }, el("span", { "aria-hidden": "true" }, "? "), PENDING)
+          : el("dd", { class: verdictClass(r.verdict) }, el("span", { "aria-hidden": "true" }, `${VERDICT_ICON[r.verdict]} `), r.verdict)),
         el("div", {}, el("dt", {}, "Checks run"), el("dd", {}, String(RULE_FILES.length))),
         el("div", {}, el("dt", {}, "Findings"), el("dd", {}, String(r.flags.length))),
         el("div", {}, el("dt", {}, "Missing or unconfirmed"), el("dd", {}, gaps.length ? `${gaps.length} section${gaps.length === 1 ? " needs" : "s need"} confirmation` : "None noted"))),
-      el("p", { class: "ov-note" }, VERDICT_NOTE[r.verdict]),
+      el("p", { class: "ov-note" }, waiting(app.case)
+        ? "The checks have only seen the facts you confirmed. Review the proposed facts first." : VERDICT_NOTE[r.verdict]),
       saleBox(app),
       el("div", { class: "ov-next" },
         r.flags.length ? el("a", { class: "btn primary", href: caseHref(app, "/finding/1") }, "Review the findings") : null,

@@ -59,7 +59,10 @@ python scripts/make_village.py --seed 7          # rebuild the village (+ plante
 - `plottwist/report.py` + `templates/report.{html,css}`: one-file HTML report
 - `plottwist/cli.py`: `plottwist load | check | report | mcp`
 - `plottwist/mcp_server.py`: MCP server (official `mcp` SDK, FastMCP, stdio). Tools: list_packets,
-  check_packet, read_page, query_graph (read-only connection). Builds graphs in a temp dir,
+  check_packet, read_page, query_graph (read-only connection), plus start_draft / propose_facts / show_draft.
+- `plottwist/drafts.py`: draft cases an assistant proposes from documents, written to `drafts/` (gitignored).
+  Proposed facts sit in `proposals`, never in `facts`; nothing checks them. `web/views/proposals.js` imports a draft,
+  shows Accept/Reject per fact, and shows CONFIRM FACTS FIRST (display only) until none are waiting. Builds graphs in a temp dir,
   never writes to `packets/`. Setup + example questions: `mcp/README.md`
 - `docs/samples/*-report.html`: reports for some sample packets
 - `docs/img/*.png`: README screenshots (demo step 8, a finding, the village graph), taken from the local site

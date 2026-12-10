@@ -5,6 +5,11 @@ The assistant can run the fixed checks and read the graph, but it cannot change 
 verdict: the verdict comes only from the Cypher rules, and graph queries run on a
 read-only connection (Relate itself refuses writes). Every call builds the packet's
 graph in a temporary folder, so nothing in the packets folder is ever changed.
+
+The draft tools (start_draft, propose_facts, show_draft) let the assistant read a document
+the user gives it and *propose* facts. They write only to the drafts folder (drafts/ by
+default), never to packets/. Proposed facts are not checked and never reach the verdict
+until a person accepts each one in the browser (see plottwist/drafts.py).
 """
 from __future__ import annotations
 
@@ -15,6 +20,7 @@ from pathlib import Path
 import relate
 from mcp.server.fastmcp import FastMCP
 
+from . import drafts
 from .checks import check
 from .loader import load, read_packet
 
@@ -26,6 +32,7 @@ QUERY_SECONDS = 10
 
 mcp = FastMCP("plot-twist")
 _packets_root = DEFAULT_PACKETS
+_drafts_root = drafts.DEFAULT_DRAFTS
 
 
 def _packet_dir(packet: str) -> Path:
@@ -112,9 +119,57 @@ def query_graph(packet: str, cypher: str) -> dict:
     return {"rows": _plain(rows), "truncated": False, "note": NOTE}
 
 
-def serve(packets: str | Path | None = None) -> None:
+@mcp.tool()
+def start_draft(title: str, region: str) -> dict:
+    """Start a draft case for documents the user wants to check (region: in, us or ke).
+
+    Use this when the user gives you their own property documents (a PDF, a photo, pasted
+    text). Then call propose_facts once per document. You only PROPOSE facts: the user accepts
+    or rejects each one in the Plot Twist web app before any check runs on it. Never tell the
+    user the land is fine; the checks have not run on proposed facts.
+
+    Returns the draft id and what this region calls things (parcel label, area unit, the
+    name clues to record for each person, e.g. relation "s/o" and relative "Ramaiah" in India).
+    """
+    return {**drafts.start(_drafts_root, title, region), "next": (
+        "Call propose_facts once per document. When done, tell the user to open Plot Twist, "
+        "My investigations, Import, choose the draft file, and confirm each proposed fact.")}
+
+
+@mcp.tool()
+def propose_facts(draft: str, document_name: str, document_text: str, excerpt: str, facts: dict) -> dict:
+    """Propose the facts one document states, for the user to confirm. All or nothing.
+
+    document_text: the document's full text as you read it (it is shown next to each fact).
+    excerpt: one line copied word for word from document_text, the line the facts come from.
+    facts: any of these lists (ids are short lowercase words you choose, e.g. "ramaiah", "d1994"):
+      parties: [{id, name, clues: {<region name clue>: value}}]
+      parcels: [{id, parcel_id, place, area (number, region's unit, optional), parent (id of the
+                 parcel it was split from, optional)}]
+      deeds:   [{id, type, doc_no, date (YYYY-MM-DD), grantors: [party ids], grantees: [party ids],
+                 parcel (parcel id), area (if only part of the parcel), under_poa (POA deed id),
+                 revokes (deed id), releases (Lien deed id)}]
+               type is one of Sale, Gift, Partition, Release, Inheritance, POA, Revocation, Lien, LienRelease
+      deaths:  [{party, date}]          heirs: [{heir, of}]
+      proposed_sale: {seller, parcel}   (only for the sale the user is about to pay for)
+    The page is filled in for you. Reuse a person's or parcel's id when a later document names
+    them again. Leave out anything the document does not say; never guess a date or a name.
+    Do not decide whether two names are the same person: the user answers that.
+    """
+    return drafts.propose(_drafts_root, draft, document_name, document_text, excerpt, facts)
+
+
+@mcp.tool()
+def show_draft(draft: str) -> dict:
+    """Show the facts proposed so far in a draft (none of them is confirmed or checked yet)."""
+    return drafts.show(_drafts_root, draft)
+
+
+def serve(packets: str | Path | None = None, drafts_dir: str | Path | None = None) -> None:
     """Run the server over stdio (what Claude Desktop and Claude Code expect)."""
-    global _packets_root
+    global _packets_root, _drafts_root
     if packets:
         _packets_root = Path(packets).resolve()
+    if drafts_dir:
+        _drafts_root = Path(drafts_dir).resolve()
     mcp.run()

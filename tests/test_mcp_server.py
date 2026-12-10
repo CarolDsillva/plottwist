@@ -84,7 +84,7 @@ def test_end_to_end_over_stdio():
             return tools, json.loads(res.content[0].text), bad.isError
 
     tools, result, write_was_error = asyncio.run(talk())
-    assert tools == ["check_packet", "list_packets", "query_graph", "read_page"]
+    assert tools == ["check_packet", "list_packets", "propose_facts", "query_graph", "read_page", "show_draft", "start_draft"]
     assert result["verdict"] == "STOP"
     assert [f["rule"] for f in result["flags"]] == ["R4"]
     assert write_was_error

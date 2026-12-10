@@ -2,3 +2,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .env
+
+# Draft cases an AI assistant proposed from the user's own documents (plottwist mcp)
+drafts/

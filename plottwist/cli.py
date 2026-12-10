@@ -101,6 +101,7 @@ def main(argv=None):
     h.add_argument("target", help="packet folder or .rl file")
     m = sub.add_parser("mcp", help="run the MCP server (stdio) for Claude Desktop / Claude Code")
     m.add_argument("--packets", help="folder of packets to serve (default: this repo's packets/)")
+    m.add_argument("--drafts", help="folder for draft cases read from documents (default: this repo's drafts/)")
     args = ap.parse_args(argv)
 
     if args.cmd == "mcp":
@@ -109,7 +110,7 @@ def main(argv=None):
         except ImportError:
             print('The MCP server needs the mcp package: pip install -e ".[mcp]"', file=sys.stderr)
             return 1
-        serve(args.packets)
+        serve(args.packets, args.drafts)
         return 0
 
     if args.cmd == "load":

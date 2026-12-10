@@ -16,6 +16,7 @@ import { $, el, index, download } from "./ui.js";
 import { saveCase, loadCase, deleteCase } from "./store.js";
 import { renderHome } from "./views/home.js";
 import { renderCase } from "./views/case.js";
+import { waiting as waitingCount } from "./views/proposals.js";
 import { renderReport } from "./views/report.js";
 import { renderLanding } from "./views/landing.js";
 import { renderDemo } from "./views/demo.js";
@@ -34,7 +35,7 @@ const fetchText = async (path) => {
 // ---- The worker (Relate WebAssembly) ----
 // Bump BUILD whenever worker.js or what it imports changes: browsers cache files on GitHub
 // Pages, and an old cached worker answering the new app broke the landing graph once.
-const BUILD = "2026-12-10b";
+const BUILD = "2026-12-10c";
 const worker = new Worker(new URL(`./worker.js?v=${BUILD}`, import.meta.url), { type: "module" });
 let pending = Promise.resolve();
 function ask(message) {
@@ -127,6 +128,7 @@ const app = {
     setStatus(techMode()
       ? `Relate (WebAssembly, in memory): ${nodes} nodes and ${rels} relationships. ` +
         `${RULE_FILES.length} Cypher rule files and the same-person matcher ran in ${result.ms} ms.`
+      : waitingCount(c) ? `${waitingCount(c)} proposed facts to confirm first; the checks have only seen the confirmed ones.`
       : `Check complete: ${n ? `${n} finding${n === 1 ? "" : "s"} to review` : "no problems found in these papers"}. ` +
         "Saved in this browser.");
   },
@@ -172,8 +174,8 @@ const app = {
   },
 
   exportCase() {
-    const { id, title, region, source, facts, pageText } = this.case;
-    download(`${id}.json`, JSON.stringify({ plottwist_case: 1, id, title, region, source, facts, pageText }, null, 2));
+    const { id, title, region, source, facts, pageText, proposals } = this.case;
+    download(`${id}.json`, JSON.stringify({ plottwist_case: 1, id, title, region, source, facts, pageText, proposals }, null, 2));
   },
 
   async importCase(text, fileName) {
@@ -192,13 +194,15 @@ const app = {
     if (problems.length) return alert(`Can't import ${fileName}:\n- ${problems.slice(0, 8).join("\n- ")}`);
     const id = `case-${Date.now().toString(36)}`;
     const c = { id, title: data.title || facts.name || fileName, region: facts.region,
-                source: data.source || null, facts, pageText: data.pageText || {} };
+                source: data.source || null, facts, pageText: data.pageText || {},
+                // Facts an AI assistant proposed from documents: kept apart, never checked until accepted.
+                proposals: data.proposals || null };
     await saveCase(c);
     this.go(`#/case/${encodeURIComponent(id)}`);
   },
 
   async openPage(id) {
-    const page = this.idx.page.get(id);
+    const page = this.idx.page.get(id) || this.case.proposals?.pages.find((p) => p.id === id);
     let text = this.case.pageText[id];
     if (text == null && this.case.source && page) {
       try {

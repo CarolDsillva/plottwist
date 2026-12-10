@@ -366,13 +366,25 @@ escrow and title insurance in the US, and so on).
 - **No user interviews yet.** The problem evidence comes from news, forums and court
   reports.
 
+## Reading documents with an AI assistant (propose, then confirm)
+
+Typing in the papers is the slow part, so the MCP server can do the reading. Attach the
+seller's documents in Claude Desktop and ask it to start a Plot Twist draft: it calls
+`start_draft` and `propose_facts`, and each proposed fact keeps the line it came from. Import
+the draft in the web app and a banner says how many facts are waiting; **Review proposed
+facts** shows each one next to the document's words, with **Accept** and **Reject**. Until
+they are dealt with the case says *Confirm facts first*, not a verdict. Accepted facts join
+the case and the Cypher checks run again. The assistant never confirms a fact, never decides
+who is the same person, and never writes to `packets/`. Setup and details:
+[mcp/README.md](mcp/README.md). A test reads the `in-heir-missing` pages this way, accepts
+every fact and gets the same verdict as the hand-entered case.
+
 ## From this prototype to real use
 
 The checks would not change. What would:
 
-- **Reading the papers.** Upload a photo or PDF; text recognition and an AI model *propose*
-  facts (who, what, when, which page), and a person confirms each one before it enters the
-  graph. The verdict stays deterministic Cypher.
+- **Reading in the browser.** The assistant route above needs Claude Desktop. The same
+  propose-then-confirm step could run on a photo or PDF uploaded straight into the page.
 - **Official records where they exist.** Many land registries publish searchable records
   (encumbrance certificates in India, county recorder indexes in the US). Pulling them in as
   extra source pages would fill the gaps the coverage report lists.

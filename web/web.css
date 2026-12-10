@@ -597,6 +597,19 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .d-tools { display: flex; gap: .35rem; }
 .d-intro { margin-top: .8rem; padding: .55rem .7rem; border: 1px dashed var(--line-strong); border-radius: 8px; color: var(--muted); font-size: .88rem; }
 
+/* Facts proposed from documents (web/views/proposals.js) */
+.proposals-banner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .7rem 1rem;
+  border: 1px solid rgba(240, 180, 76, .5); border-radius: 10px; background: rgba(240, 180, 76, .08); }
+.proposals-banner p { flex: 1 1 20rem; margin: 0; }
+.proposals-dialog { width: min(46rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); }
+.proposal-list { margin: 0; padding: 0 0 0 1.3rem; }
+.proposal { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.proposal-fact { margin: 0 0 .4rem; font-weight: 600; }
+.proposal blockquote { margin: 0 0 .5rem; padding-left: .8rem; border-left: 2px solid var(--line-strong); color: var(--muted); }
+.proposal-actions, .proposal-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.proposal-foot { justify-content: space-between; margin-top: 1rem; }
+.proposal-foot form { margin: 0; }
+
 @media (max-width: 1000px) {
   .nav-toggle { display: inline-block; }
   .top { flex-wrap: wrap; }
