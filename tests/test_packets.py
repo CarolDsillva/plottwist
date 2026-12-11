@@ -77,6 +77,16 @@ def test_r4_adds_up_the_plots(tmp_path):
     assert "16000 sq ft" in r4["summary"] and "12000 sq ft" in r4["summary"]
 
 
+def test_r4_split_that_adds_up_exactly_is_not_flagged(tmp_path):
+    """The same split without the third plot: 6000 + 6000 out of 12000 sq ft. Nothing oversold."""
+    f = _facts("in-oversold-split")
+    f["parcels"] = [p for p in f["parcels"] if p["id"] != "s88_3"]
+    f["deeds"] = [d for d in f["deeds"] if d["id"] != "d2015"]
+    f["proposed_sale"] = {**f["proposed_sale"], "seller": "bhaskar", "parcel": "s88_2"}
+    flags, rules = _run(f, tmp_path)
+    assert "R4" not in rules and verdict(flags) == "NO PROBLEMS FOUND"
+
+
 def test_r4_missing_area_is_cant_check_not_a_guess(tmp_path):
     flags, _ = _run(_split_plot_without_an_area(), tmp_path)
     r4 = [f for f in flags if f["rule"] == "R4"]
