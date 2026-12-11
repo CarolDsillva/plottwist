@@ -1,5 +1,7 @@
 # Plot Twist
 
+Before you pay for land that only exists on paper: Plot Twist checks the seller's paper trail for the problems a register can't catch for you.
+
 [![tests](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml/badge.svg)](https://github.com/CarolDsillva/plottwist/actions/workflows/tests.yml)
 
 [![Plot Twist: find the broken link before you pay for land. The live graph highlights an heir who never signed.](docs/img/hero.png)](https://caroldsillva.github.io/plottwist/)
@@ -17,6 +19,61 @@ See [Regions](#regions).
 
 **Live demo:** https://caroldsillva.github.io/plottwist/ (runs in your browser, nothing to install, nothing uploaded)
 
+## Why this matters
+
+Land fraud does not need a forged registry. It only needs a buyer who trusts the papers. In
+June 2026 the FBI warned that criminals are impersonating the owners of vacant land to sell it
+without them knowing ([IC3 alert I-061626-PSA](https://www.ic3.gov/PSA/2026/PSA260616)). And
+across most of the world there is no complete register to check against: a 2026 report led by
+the UN's Food and Agriculture Organization found that rights to only about 35% of the world's
+land are formally documented
+([FAO](https://www.fao.org/newsroom/detail/global-report-highlights-slow-progress-in-expanding-secure-land-tenure/en)).
+Where the register can't answer for you, the seller's own papers are all a buyer has.
+
+## Real cases
+
+Ten cases follow the order of events in published court judgments (Indian Kanoon, the Supreme
+Court of India) and US Justice Department releases: a power of attorney used after the owner
+died or after it was cancelled, the same land sold twice, heirs left out of a sale, a sale with
+a mortgage still unpaid, parts of one survey number sold beyond what was left, and owners
+impersonated. Names, plot numbers and exact dates are changed; only the order of events and
+the gaps between them are kept. Each folder in [packets/real_cases/](packets/real_cases/) has a
+`source.md` with the link, court or agency and year. The expected check fired on all ten:
+[docs/REAL_CASES.md](docs/REAL_CASES.md). They are also in the browser demo, under
+**My investigations → Real cases**.
+
+## How we tested
+
+- **Rules frozen first.** `scripts/freeze_rules.py` hashes every `plottwist/rules/*.cypher` file
+  plus `plottwist/checks.py` into [plottwist/rules/FROZEN.txt](plottwist/rules/FROZEN.txt):
+  rules v1.0.0, SHA-256 `cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761`.
+  A test fails if any of those files changes.
+- **Hold-out cases written after the freeze.** 15 new cases in
+  [packets/holdout/](packets/holdout/), across all three region packs, with every problem type,
+  4 clean cases and 2 look-alikes (similar names who are different people; a loan that was
+  repaid). Their expected answers ([answers.json](packets/holdout/answers.json)) were committed
+  before any check ran on them.
+- **Result** ([docs/HOLDOUT.md](docs/HOLDOUT.md), `python scripts/run_holdout.py`): **15 of 15**
+  cases matched; 9 of 9 problem cases caught, 6 of 6 clean or look-alike cases passed,
+  0 false alarms, 0 missed problems.
+- **Read this with care.** The hold-out data is fictional and we wrote it ourselves, after the
+  freeze but knowing how the rules work, so it shows the rules do what they claim on unseen
+  cases, not how they would do on real packets. A known limit found while building the first
+  sample: the "heir never signed" check follows sales of the exact plot the owner held, not of
+  plots later split from it.
+
+## Similar projects
+
+Other entries in this contest touch the same area:
+
+- **Every Heir** works out heirs' shares of inherited land. Plot Twist doesn't calculate shares;
+  it only checks whether every heir signed.
+- **Heir Line** also deals with inheritance. Plot Twist's heir check is one of nine checks on a
+  whole seller's bundle of papers.
+- **Vestigium** checks registered US home and car sale chains with Cypher rules on real NYC
+  deeds. Plot Twist checks a seller's bundle of papers where no trusted register exists, and
+  covers heirs who never signed and split plots sold for more land than exists.
+
 ## Use case
 
 Before paying for land, a buyer gets a pile of papers from the seller: sale deeds, partition deeds,
@@ -29,6 +86,8 @@ which loan was paid off (`RELEASES`), and which plot was split from which (`SUBD
 More in [The problem](#the-problem).
 
 ## How it uses Relate
+
+Storage mode: single file (.rl). The browser demo loads the same data in memory.
 
 - **Mode: single file.** Each case is one `packet.rl` file (`relate-db` 1.5.0, Python). The live
   web demo also runs Relate **in memory** (`@relate/relate-wasm` 1.5.0 in a Web Worker) on the
@@ -55,8 +114,10 @@ git clone https://github.com/CarolDsillva/plottwist.git
 cd plottwist
 pip install -e ".[dev]"
 plottwist check packets/in-heir-missing      # first result: STOP (R7), an heir never signed
+plottwist check packets/in-heir-and-split    # STOP: an heir never signed (R7) and more land sold than exists (R4)
 plottwist history packets/in-heir-missing    # every run stored in packet.rl
-pytest -q                                    # 161 tests
+pytest -q                                    # 241 tests
+python scripts/run_holdout.py                # frozen rules on the 15 hold-out cases
 ```
 
 To use the browser app, run `python -m http.server 8000` and open http://localhost:8000/web/, or
@@ -65,7 +126,7 @@ use the live demo. More in [Try it](#try-it).
 ## Where the data lives
 
 The persistent Relate stores are committed in this repo:
-`packets/<case>/packet.rl`, one per sample case (8 in all), for example
+`packets/<case>/packet.rl`, one per sample case (9 in all), for example
 [packets/in-heir-missing/packet.rl](packets/in-heir-missing/packet.rl) and the 791-node village
 [packets/in-village/packet.rl](packets/in-village/packet.rl). The facts each one is built from are
 in `packets/<case>/facts.json`, and the source pages are in `pages/*.md`. All of it is fictional. More in

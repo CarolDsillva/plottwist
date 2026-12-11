@@ -37,7 +37,17 @@ plottwist answer packets/<case> <id> <id> same|different   # record SAME_AS / NO
 plottwist report packets/us-impersonated-seller -o report.html
 python scripts/make_samples.py                   # rebuild the 7 small cases
 python scripts/make_village.py --seed 7          # rebuild the village (+ planted.json, tests only)
+python scripts/make_real_cases.py                # 10 cases following published judgments (names and details changed)
+python scripts/report_real_cases.py              # docs/REAL_CASES.md
+python scripts/run_holdout.py                    # frozen rules on packets/holdout -> docs/HOLDOUT.md
 ```
+
+## Frozen rules (since Dec 11, 2026)
+Rules v1.0.0 are frozen: `plottwist/rules/FROZEN.txt` holds the SHA-256 of `rules/*.cypher` + `checks.py`,
+and `tests/test_frozen_rules.py` fails on any change. **Do not edit a rule or `checks.py`.** The hold-out
+cases (`packets/holdout/`) and their `answers.json` were written after the freeze; misses stay in
+`docs/HOLDOUT.md` as known limits. Real-case packets (`packets/real_cases/`) carry the banner
+"Based on a published case. Names and details changed." and never a real person's name.
 
 ## Layout
 - `plottwist/schema.py`: packet shape (pydantic) + reference checks
