@@ -1,5 +1,13 @@
 [
   {
+    "id": "in-heir-and-split",
+    "region": "in",
+    "name": "Survey 63, Doddahalli: an heir never signed, and more land sold than exists (fictional)",
+    "documents": 5,
+    "people": 8,
+    "big": false
+  },
+  {
     "id": "in-heir-missing",
     "region": "in",
     "name": "Survey 47/2, Doddahalli: a legal heir never signed (fictional)",

@@ -754,3 +754,9 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
   .region-table th, .region-table td { padding: .4rem .45rem; }
   .region-table td:first-child { white-space: normal; }
 }
+
+/* Home: "My investigations" and "Real cases" tabs; same-person answers say they re-run the checks */
+.home-tabs { padding: 0; margin: 0 0 1rem; background: none; }
+.real-grid .case-card { display: flex; flex-direction: column; }
+.real-grid .source-link { margin: .2rem 1rem .9rem; font-size: .85rem; }
+.rerun-hint { margin: .6rem 0 0; padding: .5rem .7rem; border-left: 3px solid var(--ok); background: var(--surface-2); font-size: .9rem; }

@@ -47,7 +47,7 @@ export function renderCase(root, app) {
         el("h2", {}, c.title),
         el("p", { class: "case-sub" }, `${app.region.name}. ${count(c.facts.deeds.length, "document")}, ` +
           `${count(c.facts.parties.length, "person", "people")}, ${count(c.facts.parcels.length, "parcel")}.`),
-        c.source === c.id && app.edited ? el("p", { class: "case-sub edited" }, "Your edited copy of a sample case. ",
+        (c.source === c.id || c.source === `real_cases/${c.id.slice(3)}`) && app.edited ? el("p", { class: "case-sub edited" }, "Your edited copy of a sample case. ",
           button("Reset to the original", () => app.resetCase(), { class: "link" })) : null),
       searchBox(app),
       el("div", { class: "case-actions" },
@@ -457,7 +457,9 @@ function sameButtons(app, f) {
     el("div", { class: "same-actions" },
       button("Yes, same person", () => app.answer(a, b, true), { class: "primary" }),
       button("No, different people", () => app.answer(a, b, false))),
-    el("p", { class: "field-hint" }, "Your answer is stored in the graph as SAME_AS or NOT_SAME, and the checks run again."));
+    el("p", { class: "rerun-hint" }, el("b", {}, "Your answer re-runs every check. "),
+      "It is stored in the graph as a SAME_AS or NOT_SAME link, and the verdict may change (for example, " +
+      "\"same person\" can reveal a sale twice by one owner)."));
 }
 
 // ---- Focus panel: a plot, a person, or the whole case ----

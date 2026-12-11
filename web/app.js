@@ -133,12 +133,24 @@ const app = {
         "Saved in this browser.");
   },
 
-  answer(a, b, same) {
-    return this.commit((next) => {
+  async answer(a, b, same) {
+    const before = this.result;
+    const problems = await this.commit((next) => {
       const pair = (i) => (i.a === a && i.b === b) || (i.a === b && i.b === a);
       next.facts.identity = (next.facts.identity || []).filter((i) => !pair(i));
       next.facts.identity.push({ a, b, same, note: `answered in the browser on ${new Date().toISOString().slice(0, 10)}` });
     });
+    if (!problems.length) this.reran(before, same ? "same person" : "different people");
+    return problems;
+  },
+
+  // Say plainly that an answer re-ran the checks, and what changed.
+  reran(before, what) {
+    const n = this.result.flags.length;
+    setStatus(`Your answer (${what}) is now a link in the graph, and all ${RULE_FILES.length} checks ran again: ` +
+      `verdict was ${before.verdict}, now ${this.result.verdict} (${n} finding${n === 1 ? "" : "s"}, was ${before.flags.length}).`);
+    const note = document.getElementById("rerun-note");
+    if (note) note.textContent = document.getElementById("status")?.textContent || "";
   },
 
   // A sample case opened in place (id == source) is saved only once edited; this throws the
@@ -153,10 +165,13 @@ const app = {
     route();
   },
 
-  unanswer(a, b) {
-    return this.commit((next) => {
+  async unanswer(a, b) {
+    const before = this.result;
+    const problems = await this.commit((next) => {
       next.facts.identity = (next.facts.identity || []).filter((i) => !(i.a === a && i.b === b));
     });
+    if (!problems.length) this.reran(before, "answer removed");
+    return problems;
   },
 
   search(text) {
@@ -235,9 +250,10 @@ async function openCase(id) {
     const sample = app.samples.find((s) => s.id === id);
     if (!sample) throw new Error(`No case called "${id}" in this browser.`);
     setStatus(`Loading ${sample.name}…`);
-    const facts = await (await fetchText(`../packets/${id}/facts.json`)).json();
+    const folder = sample.path || id;
+    const facts = await (await fetchText(`../packets/${folder}/facts.json`)).json();
     // Not saved until the first change, so browsing samples doesn't fill "Your saved cases".
-    c = { id, title: facts.name.replace(/ \(fictional\)$/, ""), region: facts.region, source: id, facts, pageText: {} };
+    c = { id, title: facts.name.replace(/ \(fictional\)$/, ""), region: facts.region, source: folder, facts, pageText: {} };
   }
   await app.check(c);
 }
@@ -285,7 +301,7 @@ async function route() {
     } else if (parts[0] === "how" || parts[0] === "help" || parts[0] === "tech") {
       await renderInfo(root, app, parts[0]);
     } else if (parts[0] === "cases") {
-      await renderHome(root, app);
+      await renderHome(root, app, parts[1] === "real" ? "real" : "mine");
       document.title = "Plot Twist: check a seller's land papers";
       setStatus("Everything runs in this browser on Relate (WebAssembly). Nothing is uploaded.");
     } else {
@@ -303,11 +319,13 @@ async function route() {
 
 // ---- Start ----
 async function start() {
-  const [samples, ...packs] = await Promise.all([
+  const [samples, realCases, ...packs] = await Promise.all([
     fetchText("../packets/index.json").then((r) => r.json()),
+    fetchText("../packets/real_cases/index.json").then((r) => r.json()),
     ...["us", "in", "ke"].map((r) => fetchText(`../regions/${r}.json`).then((x) => x.json())),
   ]);
-  app.samples = samples;
+  // Real cases open like samples; their folders sit under packets/real_cases/.
+  app.samples = [...samples, ...realCases.map((r) => ({ ...r, id: `rc-${r.slug}`, path: `real_cases/${r.slug}`, real: true }))];
   for (const p of packs) app.regions[p.id] = p;
   if (!app.regions[app.homeRegion]) app.homeRegion = "in";
   await Promise.all(RULE_FILES.map(async (f) => {

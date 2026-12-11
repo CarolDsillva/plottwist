@@ -51,6 +51,12 @@ SMALL = {
 }
 
 
+def test_first_sample_shows_heir_never_signed_and_oversold_split(tmp_path):
+    """The first sample in the browser (packets/index.json) shows Plot Twist's two own checks."""
+    flags, rules = _rules("in-heir-and-split", tmp_path)
+    assert rules == {"R4", "R7"} and verdict(flags) == "STOP"
+
+
 @pytest.mark.parametrize("packet", SMALL)
 def test_small_case_finds_its_planted_problem(packet, tmp_path):
     flags, rules = _rules(packet, tmp_path)

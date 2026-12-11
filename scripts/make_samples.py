@@ -79,6 +79,34 @@ def in_heir_missing() -> Case:
     return c
 
 
+def in_heir_and_split() -> Case:
+    """The first sample: both of Plot Twist's distinctive checks fire on the plot being offered.
+    The father sold three parts of his plot that add up to more land than it has (R4). After he
+    died, his son sold "what was left" of it without his sister signing (R7)."""
+    c = Case("Survey 63, Doddahalli: an heir never signed, and more land sold than exists (fictional)", "in")
+    c.person("thimmaiah", "Thimmaiah", relation="s/o", relative="Hanumaiah")
+    c.person("basavaraj", "Basavaraj", relation="s/o", relative="Thimmaiah")
+    c.person("manjunath", "Manjunath", relation="s/o", relative="Basavaraj")
+    c.person("leela", "Leela", relation="d/o", relative="Basavaraj")
+    c.person("venkatesh", "Venkatesh", relation="s/o", relative="Govindappa")
+    c.person("shobha", "Shobha", relation="w/o", relative="Sridhar")
+    c.person("girija", "Girija", relation="d/o", relative="Ramesh")
+    c.person("pavithra", "Pavithra", relation="w/o", relative="Naveen")
+    c.parcel("s63", "63", IN_PLACE, 9000)
+    c.parcel("s63_1", "63/1", IN_PLACE, 4500, parent="s63")
+    c.parcel("s63_2", "63/2", IN_PLACE, 3000, parent="s63")
+    c.parcel("s63_3", "63/3", IN_PLACE, 3000, parent="s63")
+    c.deed("d1998", "Partition", "1998-07-14", ["thimmaiah"], ["basavaraj"], "s63", area=9000)
+    c.deed("d2005", "Sale", "2005-02-09", ["basavaraj"], ["venkatesh"], "s63_1", area=4500)
+    c.deed("d2009", "Sale", "2009-01-18", ["basavaraj"], ["shobha"], "s63_2", area=3000)
+    c.deed("d2012", "Sale", "2012-11-05", ["basavaraj"], ["girija"], "s63_3", area=3000)
+    c.death("basavaraj", "2015-09-23")
+    c.heirs("basavaraj", ["manjunath", "leela"])
+    c.deed("d2019", "Sale", "2019-06-27", ["manjunath"], ["pavithra"], "s63")
+    c.offer("pavithra", "s63")
+    return c
+
+
 def in_oversold_split() -> Case:
     c = Case("Survey 88, Doddahalli: more land sold than exists (fictional)", "in")
     c.person("siddappa", "Siddappa", relation="s/o", relative="Ningappa")
@@ -132,6 +160,7 @@ CASES = {
     "us-impersonated-seller": us_impersonated_seller,
     "us-poa-after-death": us_poa_after_death,
     "us-clean": us_clean,
+    "in-heir-and-split": in_heir_and_split,
     "in-heir-missing": in_heir_missing,
     "in-oversold-split": in_oversold_split,
     "ke-double-sale": ke_double_sale,

@@ -1,0 +1,267 @@
+{
+  "name": "Survey 63, Doddahalli: an heir never signed, and more land sold than exists (fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "pavithra",
+    "parcel": "s63",
+    "page": "p012"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-63.md",
+      "excerpt": "Survey No. 63, Doddahalli measures 9,000 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-subdivision-plan-63-1.md",
+      "excerpt": "Survey No. 63/1, Doddahalli measures 4,500 sq ft."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-subdivision-plan-63-2.md",
+      "excerpt": "Survey No. 63/2, Doddahalli measures 3,000 sq ft."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-subdivision-plan-63-3.md",
+      "excerpt": "Survey No. 63/3, Doddahalli measures 3,000 sq ft."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-partition-deed-1998-0001.md",
+      "excerpt": "Thimmaiah s/o Hanumaiah divides family land; Survey No. 63, Doddahalli goes to Basavaraj s/o Thimmaiah."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-deed-2005-0002.md",
+      "excerpt": "Basavaraj s/o Thimmaiah sells Survey No. 63/1, Doddahalli to Venkatesh s/o Govindappa."
+    },
+    {
+      "id": "p007",
+      "file": "pages/007-sale-deed-2009-0003.md",
+      "excerpt": "Basavaraj s/o Thimmaiah sells Survey No. 63/2, Doddahalli to Shobha w/o Sridhar."
+    },
+    {
+      "id": "p008",
+      "file": "pages/008-sale-deed-2012-0004.md",
+      "excerpt": "Basavaraj s/o Thimmaiah sells Survey No. 63/3, Doddahalli to Girija d/o Ramesh."
+    },
+    {
+      "id": "p009",
+      "file": "pages/009-death-record-basavaraj.md",
+      "excerpt": "Basavaraj s/o Thimmaiah died on 2015-09-23."
+    },
+    {
+      "id": "p010",
+      "file": "pages/010-heirs-of-basavaraj.md",
+      "excerpt": "The legal heirs of the late Basavaraj s/o Thimmaiah are: Manjunath s/o Basavaraj, Leela d/o Basavaraj."
+    },
+    {
+      "id": "p011",
+      "file": "pages/011-sale-deed-2019-0005.md",
+      "excerpt": "Manjunath s/o Basavaraj sells Survey No. 63, Doddahalli to Pavithra w/o Naveen."
+    },
+    {
+      "id": "p012",
+      "file": "pages/012-sale-offer-being-checked.md",
+      "excerpt": "Pavithra w/o Naveen offers Survey No. 63, Doddahalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "s63",
+      "parcel_id": "63",
+      "place": "Doddahalli",
+      "area": 9000,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "s63_1",
+      "parcel_id": "63/1",
+      "place": "Doddahalli",
+      "area": 4500,
+      "parent": "s63",
+      "page": "p002"
+    },
+    {
+      "id": "s63_2",
+      "parcel_id": "63/2",
+      "place": "Doddahalli",
+      "area": 3000,
+      "parent": "s63",
+      "page": "p003"
+    },
+    {
+      "id": "s63_3",
+      "parcel_id": "63/3",
+      "place": "Doddahalli",
+      "area": 3000,
+      "parent": "s63",
+      "page": "p004"
+    }
+  ],
+  "parties": [
+    {
+      "id": "thimmaiah",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumaiah"
+      }
+    },
+    {
+      "id": "basavaraj",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Thimmaiah"
+      }
+    },
+    {
+      "id": "manjunath",
+      "name": "Manjunath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "leela",
+      "name": "Leela",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Basavaraj"
+      }
+    },
+    {
+      "id": "venkatesh",
+      "name": "Venkatesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Govindappa"
+      }
+    },
+    {
+      "id": "shobha",
+      "name": "Shobha",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Sridhar"
+      }
+    },
+    {
+      "id": "girija",
+      "name": "Girija",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Ramesh"
+      }
+    },
+    {
+      "id": "pavithra",
+      "name": "Pavithra",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Naveen"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "d1998",
+      "type": "Partition",
+      "doc_no": "1998-0001",
+      "date": "1998-07-14",
+      "grantors": [
+        "thimmaiah"
+      ],
+      "grantees": [
+        "basavaraj"
+      ],
+      "parcel": "s63",
+      "area": 9000,
+      "page": "p005"
+    },
+    {
+      "id": "d2005",
+      "type": "Sale",
+      "doc_no": "2005-0002",
+      "date": "2005-02-09",
+      "grantors": [
+        "basavaraj"
+      ],
+      "grantees": [
+        "venkatesh"
+      ],
+      "parcel": "s63_1",
+      "area": 4500,
+      "page": "p006"
+    },
+    {
+      "id": "d2009",
+      "type": "Sale",
+      "doc_no": "2009-0003",
+      "date": "2009-01-18",
+      "grantors": [
+        "basavaraj"
+      ],
+      "grantees": [
+        "shobha"
+      ],
+      "parcel": "s63_2",
+      "area": 3000,
+      "page": "p007"
+    },
+    {
+      "id": "d2012",
+      "type": "Sale",
+      "doc_no": "2012-0004",
+      "date": "2012-11-05",
+      "grantors": [
+        "basavaraj"
+      ],
+      "grantees": [
+        "girija"
+      ],
+      "parcel": "s63_3",
+      "area": 3000,
+      "page": "p008"
+    },
+    {
+      "id": "d2019",
+      "type": "Sale",
+      "doc_no": "2019-0005",
+      "date": "2019-06-27",
+      "grantors": [
+        "manjunath"
+      ],
+      "grantees": [
+        "pavithra"
+      ],
+      "parcel": "s63",
+      "page": "p011"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "basavaraj",
+      "date": "2015-09-23",
+      "page": "p009"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "manjunath",
+      "of": "basavaraj",
+      "page": "p010"
+    },
+    {
+      "heir": "leela",
+      "of": "basavaraj",
+      "page": "p010"
+    }
+  ]
+}
