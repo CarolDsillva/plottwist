@@ -25,17 +25,17 @@
     },
     {
       "id": "p004",
-      "file": "pages/004-partition-deed-1930-0001.md",
+      "file": "pages/004-partition-deed-1929-0001.md",
       "excerpt": "Muniswamy s/o Akkayya divides family land; Survey No. 90, Hosalli goes to Ramanna s/o Muniswamy."
     },
     {
       "id": "p005",
-      "file": "pages/005-sale-deed-1941-0002.md",
+      "file": "pages/005-sale-deed-1940-0002.md",
       "excerpt": "Ramanna s/o Muniswamy sells Survey No. 90/1, Hosalli to Chennappa s/o Hanumanthappa."
     },
     {
       "id": "p006",
-      "file": "pages/006-sale-deed-1952-0003.md",
+      "file": "pages/006-sale-deed-1951-0003.md",
       "excerpt": "Ramanna s/o Muniswamy sells Survey No. 90/2, Hosalli to Sarojamma w/o Krishnamurthy."
     },
     {
@@ -108,8 +108,8 @@
     {
       "id": "acq",
       "type": "Partition",
-      "doc_no": "1930-0001",
-      "date": "1930-03-10",
+      "doc_no": "1929-0001",
+      "date": "1929-11-04",
       "grantors": [
         "prev"
       ],
@@ -123,8 +123,8 @@
     {
       "id": "s1",
       "type": "Sale",
-      "doc_no": "1941-0002",
-      "date": "1941-01-22",
+      "doc_no": "1940-0002",
+      "date": "1940-09-17",
       "grantors": [
         "own"
       ],
@@ -138,8 +138,8 @@
     {
       "id": "s2",
       "type": "Sale",
-      "doc_no": "1952-0003",
-      "date": "1952-05-06",
+      "doc_no": "1951-0003",
+      "date": "1951-12-11",
       "grantors": [
         "own"
       ],

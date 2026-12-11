@@ -164,9 +164,9 @@ def _():
     c.person("b1", "Lalitha", relation="w/o", relative="Nagendra")
     c.person("b2", "Hosalli Agro Estates (fictional)")
     c.parcel("p", "21", IN_PLACE, 43560)
-    c.deed("acq", "Partition", "1968-12-05", ["gp"], ["own"], "p")
-    c.deed("s1", "Sale", "1978-07-15", ["own"], ["b1"], "p")
-    c.deed("s2", "Sale", "2012-07-19", ["b1"], ["b2"], "p")
+    c.deed("acq", "Partition", "1969-08-21", ["gp"], ["own"], "p")
+    c.deed("s1", "Sale", "1979-03-02", ["own"], ["b1"], "p")
+    c.deed("s2", "Sale", "2013-02-26", ["b1"], ["b2"], "p")
     c.offer("b2", "p")
     return c
 
@@ -208,9 +208,9 @@ def _():
     c.parcel("p", "90", IN_PLACE, 5663)                    # 13 cents
     c.parcel("p1", "90/1", IN_PLACE, 4356, parent="p")     # 10 cents
     c.parcel("p2", "90/2", IN_PLACE, 2831, parent="p")     # 6.5 cents
-    c.deed("acq", "Partition", "1930-03-10", ["prev"], ["own"], "p", area=5663)
-    c.deed("s1", "Sale", "1941-01-22", ["own"], ["b1"], "p1", area=4356)
-    c.deed("s2", "Sale", "1952-05-06", ["own"], ["b2"], "p2", area=2831)
+    c.deed("acq", "Partition", "1929-11-04", ["prev"], ["own"], "p", area=5663)
+    c.deed("s1", "Sale", "1940-09-17", ["own"], ["b1"], "p1", area=4356)
+    c.deed("s2", "Sale", "1951-12-11", ["own"], ["b2"], "p2", area=2831)
     c.offer("b2", "p2")
     return c
 

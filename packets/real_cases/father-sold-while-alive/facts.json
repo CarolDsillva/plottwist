@@ -15,17 +15,17 @@
     },
     {
       "id": "p002",
-      "file": "pages/002-partition-deed-1968-0001.md",
+      "file": "pages/002-partition-deed-1969-0001.md",
       "excerpt": "Puttanna s/o Kariyappa divides family land; Survey No. 21, Hosalli goes to Shivalingaiah s/o Puttanna."
     },
     {
       "id": "p003",
-      "file": "pages/003-sale-deed-1978-0002.md",
+      "file": "pages/003-sale-deed-1979-0002.md",
       "excerpt": "Shivalingaiah s/o Puttanna sells Survey No. 21, Hosalli to Lalitha w/o Nagendra."
     },
     {
       "id": "p004",
-      "file": "pages/004-sale-deed-2012-0003.md",
+      "file": "pages/004-sale-deed-2013-0003.md",
       "excerpt": "Lalitha w/o Nagendra sells Survey No. 21, Hosalli to Hosalli Agro Estates (fictional)."
     },
     {
@@ -78,8 +78,8 @@
     {
       "id": "acq",
       "type": "Partition",
-      "doc_no": "1968-0001",
-      "date": "1968-12-05",
+      "doc_no": "1969-0001",
+      "date": "1969-08-21",
       "grantors": [
         "gp"
       ],
@@ -92,8 +92,8 @@
     {
       "id": "s1",
       "type": "Sale",
-      "doc_no": "1978-0002",
-      "date": "1978-07-15",
+      "doc_no": "1979-0002",
+      "date": "1979-03-02",
       "grantors": [
         "own"
       ],
@@ -106,8 +106,8 @@
     {
       "id": "s2",
       "type": "Sale",
-      "doc_no": "2012-0003",
-      "date": "2012-07-19",
+      "doc_no": "2013-0003",
+      "date": "2013-02-26",
       "grantors": [
         "b1"
       ],
