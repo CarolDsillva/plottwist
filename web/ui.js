@@ -92,6 +92,18 @@ export function nodeCount(rows) {
   return rows.filter((r) => r.kind === "node").length;
 }
 
+// An area in the region pack's unit, plus the pack's everyday unit when it has one:
+// "87,120 sq ft (2 acres)" in the US pack, "10,890 sq ft" in India, "2.5 ha" in Kenya.
+export function areaText(region, n) {
+  const main = `${Number(n).toLocaleString("en-US")} ${region.area_unit}`;
+  const also = region.area_also;
+  if (!also) return main;
+  const v = Math.round((n / also.per) * 100) / 100;
+  return `${main} (${v.toLocaleString("en-US")} ${v === 1 ? also.one : also.unit})`;
+}
+// The label of an area field: "Area (sq ft; 1 acre = 43,560 sq ft)" in the US pack.
+export const areaLabel = (region) => `Area (${region.area_unit}` +
+  (region.area_also ? `; 1 ${region.area_also.one} = ${region.area_also.per.toLocaleString("en-US")} ${region.area_unit})` : ")");
 export const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export const today = () => new Date().toISOString().slice(0, 10);

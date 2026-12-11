@@ -12,7 +12,7 @@ import cytoscape from "../vendor/cytoscape/cytoscape.esm.min.mjs";
 import { SEVERITY_LABEL, VERDICT_NOTE, RULE_FILES, validateCase } from "../engine.js";
 import { buildElements, STYLE, highlight, clearHighlight, showPages } from "../graph.js";
 import { chainSteps, drawChain } from "../../plottwist/templates/chain.js";
-import { el, button, count, term, deedType, personLabel, plotFamily, neighbourhood, nodeCount, coverageList, coverageKey, severityKey, isGap,
+import { el, button, count, areaText, term, deedType, personLabel, plotFamily, neighbourhood, nodeCount, coverageList, coverageKey, severityKey, isGap,
          techMode, VERDICT_ICON, verdictClass, SEVERITY_ICON, WHY, COVERAGE_LABEL } from "../ui.js";
 import { deedForm, deathForm, heirForm, personForm, plotForm, offerForm, pageForm } from "./forms.js";
 import { proposalsBanner, waiting, PENDING } from "./proposals.js";
@@ -261,7 +261,7 @@ export function docCard(app, d) {
     el("p", { class: "ec-title" }, d.date || "Date unavailable"),
     el("p", { class: "ec-line" }, `${names(app, d.grantors)}${d.grantees.length ? ` → ${names(app, d.grantees)}` : ""}`),
     plot ? el("p", { class: "ec-line" }, el("a", { href: caseHref(app, `/plot/${encodeURIComponent(plot.id)}`) }, app.labelOf(plot)),
-      d.area != null ? `, ${d.area} ${r.area_unit}` : "") : null,
+      d.area != null ? `, ${areaText(r, d.area)}` : "") : null,
     flags.length ? el("p", { class: "ec-flags" }, ...flags.map((x) => el("a", {
       href: caseHref(app, `/finding/${app.result.flags.indexOf(x) + 1}`), class: `badge t-${x.severity}` },
       `${SEVERITY_ICON[x.severity]} ${x.rule}`))) : null,
@@ -303,7 +303,7 @@ export function plotCard(app, c) {
   return el("li", { class: `entity-card k-parcel${flags.length ? " flagged" : ""}` },
     el("p", { class: "ec-kind" }, el("span", { class: "k k-parcel", "aria-hidden": "true" }), term(r, "parcel_id")),
     el("p", { class: "ec-title" }, app.labelOf(c)),
-    el("p", { class: "ec-line" }, c.area != null ? `${c.area} ${r.area_unit}` : "Area not given",
+    el("p", { class: "ec-line" }, c.area != null ? areaText(r, c.area) : "Area not given",
       c.parent ? `, carved out of ${app.labelOf(app.idx.parcel.get(c.parent))}` : "", `. ${count(docs, "document")}`),
     flags.length ? el("p", { class: "ec-flags" }, ...flags.map((x) => el("a", {
       href: caseHref(app, `/finding/${app.result.flags.indexOf(x) + 1}`), class: `badge t-${x.severity}` },
@@ -546,7 +546,7 @@ function plotFocus(app, box, id) {
     el("a", { href: caseHref(app, "/findings"), class: "back" }, "Back to all findings"),
     el("p", { class: "focus-kind" }, term(r, "parcel_id")),
     el("h3", {}, app.labelOf(plot)),
-    el("p", { class: "case-sub" }, [plot.area != null ? `${plot.area} ${r.area_unit}` : "Area not given",
+    el("p", { class: "case-sub" }, [plot.area != null ? areaText(r, plot.area) : "Area not given",
       plot.parent ? `carved out of ${app.labelOf(app.idx.parcel.get(plot.parent))}` : null].filter(Boolean).join(", ")),
     kids.length ? el("p", { class: "case-sub" }, "Related plots: ", ...kids.flatMap((k, i) => [i ? ", " : "",
       el("a", { href: caseHref(app, `/plot/${encodeURIComponent(k.id)}`) }, app.labelOf(k))])) : null,

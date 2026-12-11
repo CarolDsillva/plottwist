@@ -3,6 +3,7 @@
   "name": "United States (example county)",
   "rule_pack": "example rules modelled on US county recording practice, not legal advice",
   "area_unit": "sq ft",
+  "area_also": { "unit": "acres", "one": "acre", "per": 43560 },
   "parcel_label": "APN {parcel_id}, {place}",
   "terms": {
     "parcel_id": "Assessor's parcel number (APN)",

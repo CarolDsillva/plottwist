@@ -1,5 +1,13 @@
 [
   {
+    "id": "us-heir-and-split",
+    "region": "us",
+    "name": "Tract 405, Pine Hollow County: an heir never signed, and more land sold than exists (fictional)",
+    "documents": 5,
+    "people": 8,
+    "big": false
+  },
+  {
     "id": "in-heir-and-split",
     "region": "in",
     "name": "Survey 63, Doddahalli: an heir never signed, and more land sold than exists (fictional)",

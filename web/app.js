@@ -1,6 +1,6 @@
 // Plot Twist in the browser. Routes:
 //   #/                         landing page (what Plot Twist does and how it uses Relate)
-//   #/demo/<step>              the guided demo on one example case, with the live graph
+//   #/demo/<step>[/<region>]   the guided demo on one example case (US first), with the live graph
 //   #/cases                    pick a region, a sample case, the village, or your own case
 //   #/case/<id>                a case: verdict, findings, graph
 //   #/case/<id>/finding/<n>    ... with finding n lit up
@@ -54,7 +54,7 @@ const app = {
   regions: {},          // id -> region pack
   samples: [],          // packets/index.json
   ruleText: {},         // rule id -> Cypher text (shown under each finding)
-  homeRegion: localStorage.getItem("plottwist-region") || "in",   // India first: the starting market
+  homeRegion: localStorage.getItem("plottwist-region") || "us",   // United States first; India and Kenya one click away
   case: null,           // the open case {id, title, region, source, facts, pageText}
   region: null,         // its region pack
   result: null,         // last check result
@@ -288,7 +288,7 @@ async function route() {
       document.title = `${app.case.title}: Plot Twist`;
     } else if (parts[0] === "demo") {
       setLayout("full");
-      await renderDemo(root, app, Number(parts[1]) || 1);
+      await renderDemo(root, app, Number(parts[1]) || 1, parts[2]);
       return;
     } else if (parts[0] === "report" && parts[1]) {
       await openCase(parts[1]);
@@ -328,7 +328,7 @@ async function start() {
   // Real cases open like samples; their folders sit under packets/real_cases/.
   app.samples = [...samples, ...realCases.map((r) => ({ ...r, id: `rc-${r.slug}`, path: `real_cases/${r.slug}`, real: true }))];
   for (const p of packs) app.regions[p.id] = p;
-  if (!app.regions[app.homeRegion]) app.homeRegion = "in";
+  if (!app.regions[app.homeRegion]) app.homeRegion = "us";
   await Promise.all(RULE_FILES.map(async (f) => {
     app.ruleText[f.split("_")[0]] = await (await fetchText(`../plottwist/rules/${f}`)).text();
   }));

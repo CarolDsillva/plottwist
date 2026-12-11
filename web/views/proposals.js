@@ -2,7 +2,7 @@
 // server), waiting for a person. They live in case.proposals and are NOT checked: a fact only
 // moves into case.facts when the person accepts it here, and then the checks run again.
 // Nothing in this file decides anything about the land.
-import { el, button, count, deedType, personLabel } from "../ui.js";
+import { el, button, count, areaText, deedType, personLabel } from "../ui.js";
 
 const KINDS = ["deeds", "deaths", "heirs"];
 export const PENDING = "CONFIRM FACTS FIRST";
@@ -31,7 +31,7 @@ function describe(app, c, { kind, item }) {
     const d = item;
     return `${deedType(app.region, d.type)}${d.doc_no ? ` ${d.doc_no}` : ""}${d.date ? ` (${d.date})` : " (no date)"}: ` +
       `${d.grantors.map(who).join(", ") || "nobody"} to ${d.grantees.map(who).join(", ") || "nobody"}, ${plot(d.parcel)}` +
-      `${d.area != null ? `, ${d.area} ${app.region.area_unit}` : ""}.`;
+      `${d.area != null ? `, ${areaText(app.region, d.area)}` : ""}.`;
   }
   if (kind === "deaths") return `${who(item.party)} died${item.date ? ` on ${item.date}` : " (no date)"}.`;
   if (kind === "heirs") return `${who(item.heir)} is a legal heir of ${who(item.of)}.`;

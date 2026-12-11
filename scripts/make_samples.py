@@ -1,4 +1,4 @@
-"""Write the seven small fictional sample cases into packets/.
+"""Write the eight small fictional sample cases into packets/.
 
     python scripts/make_samples.py
 
@@ -60,6 +60,34 @@ def us_clean() -> Case:
            releases="loan")
     c.deed("d2020", "Sale", "2020-07-15", ["park"], ["nguyen"], "lot5", doc_no="2020-018765")
     c.offer("nguyen", "lot5")
+    return c
+
+
+def us_heir_and_split() -> Case:
+    """The first sample: both of Plot Twist's distinctive checks fire on the plot being offered.
+    The mother sold three lots carved from her tract that add up to more land than it has (R4).
+    After she died, her son sold "what was left" of it without his sister signing (R7)."""
+    c = Case("Tract 405, Pine Hollow County: an heir never signed, and more land sold than exists (fictional)", "us")
+    c.person("whitaker", "Edwin J. Whitaker", middle="J")
+    c.person("ruth", "Ruth A. Calloway", middle="A")
+    c.person("dean", "Dean R. Calloway", middle="R")
+    c.person("nora", "Nora L. Calloway", middle="L")
+    c.person("baxter", "Owen P. Baxter", middle="P")
+    c.person("lin", "Grace Lin")
+    c.person("moreno", "Luis E. Moreno", middle="E")
+    c.person("frost", "Janet K. Frost", middle="K")
+    c.parcel("t405", "104-405-000", US_PLACE, 87120)
+    c.parcel("t405_1", "104-405-001", US_PLACE, 43560, parent="t405")
+    c.parcel("t405_2", "104-405-002", US_PLACE, 30000, parent="t405")
+    c.parcel("t405_3", "104-405-003", US_PLACE, 30000, parent="t405")
+    c.deed("d1996", "Sale", "1996-05-03", ["whitaker"], ["ruth"], "t405", doc_no="1996-011208", area=87120)
+    c.deed("d2004", "Sale", "2004-03-19", ["ruth"], ["baxter"], "t405_1", doc_no="2004-006631", area=43560)
+    c.deed("d2008", "Sale", "2008-08-07", ["ruth"], ["lin"], "t405_2", doc_no="2008-019954", area=30000)
+    c.deed("d2011", "Sale", "2011-10-24", ["ruth"], ["moreno"], "t405_3", doc_no="2011-025310", area=30000)
+    c.death("ruth", "2016-01-12")
+    c.heirs("ruth", ["dean", "nora"])
+    c.deed("d2020", "Sale", "2020-04-30", ["dean"], ["frost"], "t405", doc_no="2020-009877")
+    c.offer("frost", "t405")
     return c
 
 
@@ -157,6 +185,7 @@ def ke_unpaid_loan() -> Case:
 
 # Folder name -> builder. The first one is the default screen in the browser app.
 CASES = {
+    "us-heir-and-split": us_heir_and_split,
     "us-impersonated-seller": us_impersonated_seller,
     "us-poa-after-death": us_poa_after_death,
     "us-clean": us_clean,

@@ -595,6 +595,10 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 /* ---- Demo additions ---- */
 .demo-badge { display: inline-block; margin-right: .4rem; padding: 0 .45rem; border: 1px solid var(--amber); border-radius: 4px; color: var(--amber); font-size: .74rem; font-weight: 700; }
 .d-tools { display: flex; gap: .35rem; }
+.d-regions { display: flex; gap: .2rem; font-size: .85rem; }
+.d-regions a { color: var(--muted); padding: .2rem .5rem; border-radius: 999px; text-decoration: none; }
+.d-regions a:hover, .d-regions a:focus-visible { color: var(--ink); }
+.d-regions a[aria-current="true"] { color: var(--mint-text); background: var(--mint-soft); }
 .d-intro { margin-top: .8rem; padding: .55rem .7rem; border: 1px dashed var(--line-strong); border-radius: 8px; color: var(--muted); font-size: .88rem; }
 
 /* Facts proposed from documents (web/views/proposals.js) */
@@ -648,7 +652,7 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
   .d-cypher pre { max-height: 4.6rem; font-size: .72rem; }
   .d-tag { top: .5rem; left: .5rem; }
   .d-story { border-right: 0; border-bottom: 1px solid var(--line); padding: 1.2rem; }
-  .d-seg-label, .d-title, .d-legend { display: none; }
+  .d-seg-label, .d-title, .d-legend, .d-regions { display: none; }
 }
 
 @media (max-width: 1000px) {

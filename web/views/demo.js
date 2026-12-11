@@ -1,4 +1,4 @@
-// The guided demo (#/demo/<step>). It runs one example case through Relate with every query
+// The guided demo (#/demo/<step>[/<region>]). It runs one example case through Relate with every query
 // recorded, then replays what happened one step at a time on the live graph: which nodes and
 // relationships each step created, the Cypher that created them, the checks, and the broken link.
 // Steps change only when the user asks (buttons, arrow keys, the progress bar). Nothing is timed,
@@ -8,9 +8,12 @@ import { RULE_FILES, VERDICT_NOTE } from "../engine.js";
 import { buildElements, STYLE, LABEL_COLOUR, highlight, clearHighlight, showPages } from "../graph.js";
 import { el, button, count, mark, deedType, personLabel, isGap } from "../ui.js";
 
-// India first: the market Plot Twist starts with. A family plot sold on after the owner's death,
-// with one legal heir who never signed. The steps below read everything from the case itself.
-export const DEMO_CASE = "in-heir-missing";
+// One example case per region; the United States comes first. Each is a plot sold on after the
+// owner's death with a legal heir who never signed (Kenya: the same owner sold it twice).
+// The steps below read everything from the case itself.
+export const DEMO_CASES = { us: "us-heir-and-split", in: "in-heir-missing", ke: "ke-double-sale" };
+export const DEMO_CASE = DEMO_CASES.us;
+const DEMO_REGIONS = [["us", "United States"], ["in", "India"], ["ke", "Kenya"]];
 
 // What each rule file checks, in plain words (the landing page lists them too).
 export const CHECKS = [
@@ -141,7 +144,7 @@ const STEPS = [
         ...c.flag.pages.map((id) => button(pageName(c, id), () => d.openPage(id), { class: "page-link" }))) : null,
       gapNote(c),
       el("div", { class: "d-next" },
-        el("a", { class: "btn primary", href: `#/case/${DEMO_CASE}` }, "Open this case in the app"),
+        el("a", { class: "btn primary", href: `#/case/${c.caseId}` }, "Open this case in the app"),
         el("a", { class: "btn ghost", href: "#/cases" }, "Try another case"))),
   },
 ];
@@ -200,16 +203,18 @@ function cypherCard(info, d) {
 // ---- The demo screen ----
 let current = null;   // the mounted demo, so moving between steps keeps the same graph
 
-export async function renderDemo(root, app, stepNo) {
+export async function renderDemo(root, app, stepNo, regionId) {
   const n = Math.min(Math.max(1, stepNo || 1), STEPS.length) - 1;
-  if (current && current.node.isConnected) return current.show(n);
+  const rid = DEMO_CASES[regionId] ? regionId : "us";
+  const caseId = DEMO_CASES[rid];
+  if (current && current.node.isConnected && current.rid === rid) return current.show(n);
 
   const story = el("section", { class: "d-story", "aria-live": "polite" }, el("p", { class: "d-count" }, "Loading the example…"));
   const stage = el("div", { class: "d-graph", "aria-label": "Live Relate graph of the example case" });
   const tag = el("p", { class: "d-tag" });
   const ran = el("div", { class: "d-ran", "aria-live": "polite" });
   const back = button("Back", () => { stopPlay(); go(n0 - 1); }, { class: "ghost" });
-  const next = button("Next", () => { stopPlay(); n0 === STEPS.length - 1 ? location.assign(`#/case/${DEMO_CASE}`) : go(n0 + 1); },
+  const next = button("Next", () => { stopPlay(); n0 === STEPS.length - 1 ? location.assign(`#/case/${caseId}`) : go(n0 + 1); },
                       { class: "primary" });
   const bar = el("ol", { class: "d-bar" }, ...STEPS.map((s, i) =>
     el("li", {}, el("button", { type: "button", "aria-label": `Step ${i + 1}: ${s.short}`, on: { click: () => go(i) } },
@@ -235,6 +240,8 @@ export async function renderDemo(root, app, stepNo) {
     el("header", { class: "d-top" },
       el("a", { href: "#/", class: "l-logo" }, mark(), "Plot Twist"),
       el("p", { class: "d-title" }, el("span", { class: "demo-badge" }, "Demo data"), " Guided demo on a fictional case"),
+      el("nav", { class: "d-regions", "aria-label": "Example region" }, ...DEMO_REGIONS.map(([id, name]) =>
+        el("a", { href: `#/demo/1/${id}`, "aria-current": id === rid ? "true" : null }, name))),
       el("div", { class: "d-tools" }, play, restart, skip),
       el("a", { href: "#/", class: "d-exit" }, "Exit demo")),
     el("div", { class: "d-body" }, story,
@@ -249,7 +256,7 @@ export async function renderDemo(root, app, stepNo) {
   const go = (i) => {
     if (i < 0 || i >= STEPS.length || !current) return;
     show(i);
-    location.replace(`#/demo/${i + 1}`);
+    location.replace(`#/demo/${i + 1}/${rid}`);
   };
   const onKey = (e) => {
     if (!node.isConnected) return document.removeEventListener("keydown", onKey);
@@ -262,7 +269,7 @@ export async function renderDemo(root, app, stepNo) {
   // Run the case with every query recorded.
   let run;
   try {
-    run = await app.traceCase(DEMO_CASE);
+    run = await app.traceCase(caseId);
   } catch (err) {
     story.replaceChildren(el("h1", {}, "The demo could not start"), el("p", {}, err.message));
     return;
@@ -271,12 +278,13 @@ export async function renderDemo(root, app, stepNo) {
   const people = Object.fromEntries(facts.parties.map((p) => [p.id, p]));
   const parcel = facts.parcels.find((p) => p.id === facts.proposed_sale?.parcel) || facts.parcels[0];
   const ctx = {
-    facts, region, result, people,
+    facts, region, result, people, caseId,
     seller: people[facts.proposed_sale?.seller] || facts.parties[0],
     parcelLabel: app.labelOfIn(region, parcel),
     death: { name: people[facts.deaths[0]?.party]?.name, date: facts.deaths[0]?.date },
     heirs: facts.heirs.filter((h) => h.of === facts.deaths[0]?.party).map((h) => people[h.heir].name),
-    flag: result.flags.find((f) => f.severity === "high") || result.flags[0],
+    // The heir check is the story the demo tells when it fires (display only).
+    flag: result.flags.find((f) => f.rule === "R7") || result.flags.find((f) => f.severity === "high") || result.flags[0],
     matches: result.flags.filter((f) => f.rule === "R6").length,
     nodes: result.graph.filter((r) => r.kind === "node").length,
     rels: result.graph.filter((r) => r.kind === "edge").length,
@@ -298,7 +306,7 @@ export async function renderDemo(root, app, stepNo) {
     async openPage(id) {
       const p = facts.pages.find((x) => x.id === id);
       let text = p.excerpt;
-      try { text = await (await fetch(`../packets/${DEMO_CASE}/${p.file}`, { cache: "no-cache" })).text(); } catch { /* excerpt */ }
+      try { text = await (await fetch(`../packets/${caseId}/${p.file}`, { cache: "no-cache" })).text(); } catch { /* excerpt */ }
       d.openText(pageName(ctx, id), text);
     },
     openText(title, text) {
@@ -376,7 +384,7 @@ export async function renderDemo(root, app, stepNo) {
     document.title = `Plot Twist demo, step ${i + 1} of ${STEPS.length}: ${STEPS[i].short}`;
   }
 
-  current = { node, show };
+  current = { node, show, rid };
   show(n0);
   frame(false);
 }

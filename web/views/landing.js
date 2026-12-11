@@ -56,6 +56,8 @@ export async function renderLanding(root, app) {
         el("a", { href: "#/new", class: "btn primary big" }, "Start my property check"),
         el("a", { href: "#/demo", class: "btn big cta-demo" }, el("span", { class: "cta-play", "aria-hidden": "true" }, "▶"), "Watch the product demo")),
       el("p", { class: "hero-fine" }, "Free, runs in your browser, nothing uploaded. Sample data is fictional. Not legal advice."),
+      el("p", { class: "hero-fine" }, "The demo starts with a US example. Also try it on ",
+        el("a", { href: "#/demo/1/in" }, "India"), " or ", el("a", { href: "#/demo/1/ke" }, "Kenya"), "."),
       el("figure", { class: "hero-stage" }, heroGraph,
         el("figcaption", {}, heroNote))),
 
@@ -173,7 +175,7 @@ export async function renderLanding(root, app) {
         el("li", { class: "no" }, el("strong", {}, "Read scans or PDFs"),
           el("span", {}, "Not yet. A person reads the papers and enters the facts. Plot Twist never guesses a fact it wasn't given.")),
         el("li", { class: "no" }, el("strong", {}, "Apply each country's property law"),
-          el("span", {}, "Region packs (India, US, Kenya) change the words, parcel formats and name clues. The checks themselves are the same everywhere: chain-of-title consistency, not legal validation.")),
+          el("span", {}, "Region packs (US, India, Kenya) change the words, parcel formats and name clues. The checks themselves are the same everywhere: chain-of-title consistency, not legal validation.")),
         el("li", { class: "no" }, el("strong", {}, "Tell whether a paper is genuine"),
           el("span", {}, "It checks that the facts entered agree with each other. Entered is not verified: check originals with a lawyer.")),
         el("li", { class: "yes" }, el("strong", {}, "Keep your case private"),

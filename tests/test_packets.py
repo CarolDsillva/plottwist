@@ -52,9 +52,12 @@ SMALL = {
 
 
 def test_first_sample_shows_heir_never_signed_and_oversold_split(tmp_path):
-    """The first sample in the browser (packets/index.json) shows Plot Twist's two own checks."""
-    flags, rules = _rules("in-heir-and-split", tmp_path)
-    assert rules == {"R4", "R7"} and verdict(flags) == "STOP"
+    """The first sample in the browser (packets/index.json, US) and India's first sample both show
+    Plot Twist's two own checks."""
+    for packet in ("us-heir-and-split", "in-heir-and-split"):
+        (tmp_path / packet).mkdir()
+        flags, rules = _rules(packet, tmp_path / packet)
+        assert rules == {"R4", "R7"} and verdict(flags) == "STOP", packet
 
 
 @pytest.mark.parametrize("packet", SMALL)

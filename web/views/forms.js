@@ -1,7 +1,7 @@
 // Forms to add, edit and delete what a case is made of. Every label comes from the region
 // pack. A change only goes through if validateCase() (the port of schema.check_references)
 // finds nothing broken; otherwise the dialog stays open and says what is wrong.
-import { el, button, term, deedType, personLabel, freshId, today } from "../ui.js";
+import { el, button, areaLabel, term, deedType, personLabel, freshId, today } from "../ui.js";
 
 const LAND_TYPES = ["Sale", "Gift", "Partition", "Release", "Inheritance"];
 const SIDES = {
@@ -175,7 +175,7 @@ export function deedForm(app, deed = null, preset = {}) {
         show: (s) => s.type !== "Revocation" },
       { key: "parcel", label: term(r, "parcel_id"), type: "select", options: plotOptions(app),
         show: (s) => !["POA", "Revocation"].includes(s.type), required: true },
-      { key: "area", label: `Area (${r.area_unit})`, type: "number", show: (s) => LAND_TYPES.includes(s.type),
+      { key: "area", label: areaLabel(r), type: "number", show: (s) => LAND_TYPES.includes(s.type),
         hint: "Only needed when part of a plot is sold." },
       { key: "under_poa", label: "Signed using this power of attorney", type: "select", options: deedOptions(app, "POA"),
         empty: "No: the owner signed", show: (s) => LAND_TYPES.includes(s.type) },
@@ -296,7 +296,7 @@ export function plotForm(app, plot = null, preset = {}) {
       { key: "parcel_id", label: term(r, "parcel_id"), required: true, placeholder: r.parcel_id_example,
         hint: `For example ${r.parcel_id_example}.` },
       { key: "place", label: term(r, "place"), required: true },
-      { key: "area", label: `Area (${r.area_unit})`, type: "number" },
+      { key: "area", label: areaLabel(r), type: "number" },
       { key: "parent", label: "Carved out of", type: "select", hint: "Leave empty for a plot that wasn't split off another one.",
         options: plotOptions(app).filter(([id]) => !plot || id !== plot.id), empty: "Not carved out of another plot" },
     ],

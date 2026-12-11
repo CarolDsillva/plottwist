@@ -147,7 +147,7 @@ class Case:
 
 # The browser can't list folders, so the home screen reads this index. Order: the default
 # case first, then by region and name. tests/test_no_hardcoding.py checks it is up to date.
-FIRST = "in-heir-and-split"   # India first; shows both R7 and R4 (the guided demo stays on in-heir-missing)
+FIRST = "us-heir-and-split"   # US first; shows both R7 and R4
 
 
 def index_entries(packets: Path) -> list[dict]:

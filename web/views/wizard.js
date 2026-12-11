@@ -5,7 +5,7 @@
 //   #/new/<case>/<step>   steps 1-4 for a saved case
 import { validateCase, RULE_FILES } from "../engine.js";
 import { saveCase } from "../store.js";
-import { el, button, count, term, personLabel, coverageList, coverageKey, isGap, VERDICT_ICON, verdictClass } from "../ui.js";
+import { el, button, count, areaLabel as areaFieldLabel, term, personLabel, coverageList, coverageKey, isGap, VERDICT_ICON, verdictClass } from "../ui.js";
 import { deedForm, deathForm, heirForm, personForm, offerForm, plotForm } from "./forms.js";
 import { docCard, personCard, plotCard, pageCard, cardSection, emptyState, citations } from "./case.js";
 
@@ -69,7 +69,7 @@ function stepOne(app, caseId) {
   const words = () => {
     const r = region();
     pidLabel.textContent = r.terms.parcel_id;
-    areaLabel.textContent = `Area (${r.area_unit})`;
+    areaLabel.textContent = areaFieldLabel(r);
     pid.placeholder = `e.g. ${r.parcel_id_example}`;
     pidHint.textContent = `As written on the papers, e.g. ${r.parcel_id_example}.`;
   };
