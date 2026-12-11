@@ -165,7 +165,8 @@ function overviewTab(app) {
           ? el("dd", { class: "v-ask" }, el("span", { "aria-hidden": "true" }, "? "), PENDING)
           : el("dd", { class: verdictClass(r.verdict) }, el("span", { "aria-hidden": "true" }, `${VERDICT_ICON[r.verdict]} `), r.verdict)),
         el("div", {}, el("dt", {}, "Checks run"), el("dd", {}, String(RULE_FILES.length))),
-        el("div", {}, el("dt", {}, "Findings"), el("dd", {}, String(r.flags.length))),
+        el("div", {}, el("dt", {}, "Findings on this plot"), el("dd", {}, String(r.flags.length),
+          r.elsewhere?.length ? el("span", { class: "dd-sub" }, ` (+${r.elsewhere.length} elsewhere)`) : null)),
         el("div", {}, el("dt", {}, "Missing or unconfirmed"), el("dd", {}, gaps.length ? `${gaps.length} section${gaps.length === 1 ? " needs" : "s need"} confirmation` : "None noted"))),
       el("p", { class: "ov-note" }, waiting(app.case)
         ? "The checks have only seen the facts you confirmed. Review the proposed facts first." : VERDICT_NOTE[r.verdict]),
@@ -399,6 +400,8 @@ function drawFindings(app) {
     flags.forEach((f, i) => list.append(findingCard(app, f, i)));
     kids.push(list);
   }
+  const elsewhere = app.result.elsewhere || [];
+  if (elsewhere.length) kids.push(elsewhereBox(app, elsewhere));
   const gaps = app.result.coverage.filter(isGap).length;
   kids.push(el("details", { class: "coverage-box", open: gaps && !flags.length ? "" : null },
     el("summary", {}, "What the papers cover ", el("span", { class: "cov-count" },
@@ -407,6 +410,17 @@ function drawFindings(app) {
       "but a clean result means less where the papers are thin."),
     coverageList(app.result.coverage)));
   box.replaceChildren(...kids);
+}
+
+// Findings on other plots in the same records: listed, never part of the verdict.
+function elsewhereBox(app, list) {
+  return el("details", { class: "elsewhere-box" },
+    el("summary", {}, `Elsewhere in these records (${list.length})`),
+    el("p", { class: "hint" }, "These are not on the chain of the plot being checked, so they don't change the verdict."),
+    el("ul", { class: "elsewhere" }, ...list.map((f) => el("li", { class: `s-${f.severity}` },
+      el("span", { class: "badge" }, SEVERITY_LABEL[f.severity]), " ", el("b", {}, f.rule), " ", f.summary,
+      f.pages.length ? el("span", { class: "page-links" }, " ",
+        ...f.pages.map((p) => button(p, () => app.openPage(p), { class: "page-link" }))) : null))));
 }
 
 function findingCard(app, f, i) {

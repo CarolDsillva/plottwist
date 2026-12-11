@@ -54,6 +54,14 @@ document.getElementById("chain").replaceChildren(drawChain(document, chainSteps(
   </section>
   {% endfor %}
 
+  {% if r.elsewhere %}
+  <h2>Elsewhere in these records</h2>
+  <p>These are not on the chain of the plot being checked, so they don't change the verdict.</p>
+  <ul class="elsewhere">
+  {% for f in r.elsewhere %}<li><span class="tag t-{{ f.severity }}">{{ label.get(f.severity, f.severity) }}</span> {{ f.rule }}: {{ f.summary }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
   <h2>What the papers cover</h2>
   <p>The checks only see what is entered. Gaps are not findings, but a clean result means less where the papers are thin.</p>
   <ul class="coverage">

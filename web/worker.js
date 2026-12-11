@@ -16,7 +16,7 @@ const ready = (async () => {
   };
   const rules = await Promise.all(RULE_FILES.map(async (f) => [f, await get(`rules/${f}`)]));
   const queries = {};
-  for (const q of ["chain", "graph", "coverage"]) queries[q] = await get(`queries/${q}.cypher`);
+  for (const q of ["chain", "graph", "coverage", "scope"]) queries[q] = await get(`queries/${q}.cypher`);
   return { rules, queries };
 })();
 

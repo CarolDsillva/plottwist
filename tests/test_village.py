@@ -44,7 +44,7 @@ def test_every_planted_problem_is_found_at_its_plot(village):
     result, planted = village
     assert len(planted["problems"]) == 5
     for p in planted["problems"]:
-        hits = [f for f in result["flags"] if f["rule"] == p["rule"] and _about(f, p["parcel"])]
+        hits = [f for f in result["flags"] + result["elsewhere"] if f["rule"] == p["rule"] and _about(f, p["parcel"])]
         assert hits, f"{p['kind']} planted at {p['parcel']} was not found"
         assert set(p["deeds"]) <= {d for f in hits for d in f["deeds"]}
 
@@ -52,7 +52,7 @@ def test_every_planted_problem_is_found_at_its_plot(village):
 def test_clean_plots_raise_no_high_flag(village):
     """Spelling variants become "same person?" questions (medium), never a STOP."""
     result, planted = village
-    for f in result["flags"]:
+    for f in result["flags"] + result["elsewhere"]:
         parcels = {n for n in f["nodes"] if n.startswith("c")}
         clean = {n for n in parcels if any(n == c or n.startswith(c + "_") for c in planted["clean_parcels"])}
         if clean and clean == parcels:
@@ -72,7 +72,7 @@ def _groups(pairs):
 def test_every_spelling_variant_is_suggested_and_nothing_else(village):
     result, planted = village
     group = _groups(planted["variants"])
-    asked = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in result["flags"] if f["rule"] == "R6"]
+    asked = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"]
     for a, b in asked:
         assert b in group.get(a, set()), f"{a} and {b} are different people but were suggested"
     asked_keys = {frozenset(x) for x in asked}
@@ -83,7 +83,7 @@ def test_every_spelling_variant_is_suggested_and_nothing_else(village):
 def test_look_alike_names_of_different_people_are_never_suggested(village):
     result, planted = village
     asked = {frozenset((f["missing"][0]["from"], f["missing"][0]["to"]))
-             for f in result["flags"] if f["rule"] == "R6"}
+             for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"}
     assert len(planted["decoys"]) >= 5
     for d in planted["decoys"]:
         assert frozenset((d["a"], d["b"])) not in asked, d["names"]
@@ -95,3 +95,15 @@ def test_the_generator_is_reproducible(tmp_path):
                     "--out", str(out)], check=True, capture_output=True)
     for name in ("facts.json", "planted.json"):
         assert (out / name).read_bytes() == (VILLAGE / name).read_bytes(), name
+
+
+def test_problems_on_other_plots_do_not_stop_the_plot_being_checked(village):
+    """Survey No. 118/1 is offered. The five planted problems sit on other plots, so they are listed
+    under "elsewhere" and must not make it STOP, unless one of them is on its chain."""
+    result, planted = village
+    offered = json.loads((VILLAGE / "facts.json").read_text(encoding="utf-8"))["proposed_sale"]["parcel"]
+    on_chain = [p for p in planted["problems"] if p["parcel"] == offered or offered.startswith(p["parcel"] + "_")]
+    assert not on_chain                                   # the planted problems are all elsewhere
+    assert result["verdict"] != "STOP"
+    assert not any(f["severity"] == "high" for f in result["flags"])
+    assert {p["rule"] for p in planted["problems"]} <= {f["rule"] for f in result["elsewhere"]}

@@ -36,7 +36,7 @@ def test_browser_and_python_agree(packet, tmp_path):
                          capture_output=True, text=True, check=True, cwd=WEB)
     js = json.loads(out.stdout)
     assert js["verdict"] == py["verdict"]
-    assert js["flags"] == py["flags"]
+    assert js["flags"] == py["flags"] and js["elsewhere"] == py["elsewhere"]
     assert js["chain"] == py["chain"]
     assert js["graph"] == py["graph"]
     assert js["coverage"] == py["coverage"]
@@ -148,7 +148,7 @@ def test_browser_and_python_agree_after_same_person_answers(tmp_path):
     d = tmp_path / "village"
     shutil.copytree(ROOT / "packets" / "in-village", d)
     first = check(d)
-    pairs = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in first["flags"] if f["rule"] == "R6"]
+    pairs = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in first["flags"] + first["elsewhere"] if f["rule"] == "R6"]
     assert len(pairs) >= 5
     facts = json.loads((d / "facts.json").read_text(encoding="utf-8"))
     facts["identity"] = [{"a": a, "b": b, "same": i % 2 == 0} for i, (a, b) in enumerate(pairs)]
@@ -157,8 +157,8 @@ def test_browser_and_python_agree_after_same_person_answers(tmp_path):
     out = subprocess.run(["node", str(WEB / "parity.mjs"), str(d / "facts.json")],
                          capture_output=True, text=True, check=True, cwd=WEB)
     js = json.loads(out.stdout)
-    assert not any(f["rule"] == "R6" for f in py["flags"])      # every question was answered
-    assert js["flags"] == py["flags"] and js["graph"] == py["graph"] and js["verdict"] == py["verdict"]
+    assert not any(f["rule"] == "R6" for f in py["flags"] + py["elsewhere"])   # every question was answered
+    assert js["flags"] == py["flags"] and js["elsewhere"] == py["elsewhere"] and js["graph"] == py["graph"] and js["verdict"] == py["verdict"]
     rels = {g["rel"] for g in py["graph"] if g["kind"] == "edge"}
     assert {"SAME_AS", "NOT_SAME"} <= rels
 

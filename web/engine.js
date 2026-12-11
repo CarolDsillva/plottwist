@@ -342,6 +342,17 @@ function runRules(db, rules) {
   return flags;
 }
 
+// Same as split_scope in plottwist/checks.py: findings on the chain of the plot being checked
+// decide the verdict; the rest are "elsewhere in these records".
+export function splitScope(db, flags, scopeQuery) {
+  const rows = run(db, scopeQuery);
+  if (!rows.length) return [flags, []];
+  const [deeds, parcels, people] = ["deeds", "parcels", "people"].map((k) => new Set(rows[0][k]));
+  const onChain = (f) => f.deeds.some((d) => deeds.has(d)) || f.nodes.some((n) => parcels.has(n)) ||
+    (!f.deeds.length && f.nodes.some((n) => people.has(n)));
+  return [flags.filter(onChain), flags.filter((f) => !onChain(f))];
+}
+
 export function verdict(flags) {
   if (flags.some((f) => f.severity === "high")) return "STOP";
   if (flags.some((f) => f.severity === "medium")) return "ASK YOUR LAWYER";
@@ -371,9 +382,10 @@ export function checkOpen(db, facts, region, rules, queries, trace = false) {
     tracer = log && log.match;
     writeMatches(db, suggestMatches(db, region));
     tracer = log && log.rules;
-    const flags = runRules(db, rules);
+    const all = runRules(db, rules);
     tracer = null;
-    const result = { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags,
+    const [flags, elsewhere] = splitScope(db, all, queries.scope);
+    const result = { name: facts.name, fictional: facts.fictional ?? true, verdict: verdict(flags), flags, elsewhere,
                      coverage: run(db, queries.coverage), chain: run(db, queries.chain), graph: run(db, queries.graph),
                      ms: Date.now() - started };
     if (log) result.trace = log;

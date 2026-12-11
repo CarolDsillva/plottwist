@@ -760,3 +760,10 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 .real-grid .case-card { display: flex; flex-direction: column; }
 .real-grid .source-link { margin: .2rem 1rem .9rem; font-size: .85rem; }
 .rerun-hint { margin: .6rem 0 0; padding: .5rem .7rem; border-left: 3px solid var(--ok); background: var(--surface-2); font-size: .9rem; }
+
+/* Findings on other plots: listed, never part of the verdict */
+.elsewhere-box { margin: 1rem 0; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; background: var(--surface); }
+.elsewhere-box summary { cursor: pointer; font-weight: 600; }
+.elsewhere { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .45rem; font-size: .88rem; }
+.elsewhere .badge { font-size: .72rem; }
+.dd-sub { color: var(--muted); font-size: .8rem; font-weight: 400; }

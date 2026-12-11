@@ -14,10 +14,10 @@ from .loader import load
 
 def _print_result(result):
     _print(result["flags"], result["verdict"], result["name"], result.get("region_name"), result.get("coverage"),
-           result.get("run"))
+           result.get("run"), result.get("elsewhere"))
 
 
-def _print(flags, result, packet_name, region_name=None, coverage=None, run=None):
+def _print(flags, result, packet_name, region_name=None, coverage=None, run=None, elsewhere=None):
     print(f"\nPacket: {packet_name}")
     if region_name:
         print(f"Region: {region_name} (local words come from regions/*.json; the rules are the same everywhere)")
@@ -30,6 +30,12 @@ def _print(flags, result, packet_name, region_name=None, coverage=None, run=None
             print(f"     Source pages: {', '.join(f['pages'])}")
         if f.get("question"):
             print(f"     Ask the seller: {f['question']}")
+        print()
+    if elsewhere:
+        print(f"Elsewhere in these records ({len(elsewhere)}): not on the chain of the plot being checked, "
+              "so they don't change the verdict.")
+        for f in elsewhere:
+            print(f"  - [{LABEL.get(f['severity'], f['severity'])}] {f['rule']}: {f['summary']}")
         print()
     if coverage:
         print("What the papers cover (the checks can only see what is entered):")

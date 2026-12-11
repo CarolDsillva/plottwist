@@ -14,10 +14,11 @@ RULES_DIR = Path(__file__).parent / "rules"
 CHAIN_QUERY = Path(__file__).parent / "queries" / "chain.cypher"
 GRAPH_QUERY = Path(__file__).parent / "queries" / "graph.cypher"
 COVERAGE_QUERY = Path(__file__).parent / "queries" / "coverage.cypher"
+SCOPE_QUERY = Path(__file__).parent / "queries" / "scope.cypher"
 COVERAGE_LABEL = {"supplied": "Supplied", "partial": "Gaps", "not_supplied": "Not supplied",
                   "unverified": "Not verified", "not_needed": "Not needed"}
 COVERAGE_GAPS = ("partial", "not_supplied", "unverified")   # worth asking about; never a finding
-RULES_VERSION = "1.0.0"
+RULES_VERSION = "1.1.0"
 SEVERITY_ORDER = {"high": 0, "medium": 1, "cant_check": 2}
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
 
@@ -53,6 +54,23 @@ def verdict(flags: list[dict]) -> str:
     return "NO PROBLEMS FOUND"
 
 
+def split_scope(db, flags: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split findings into those on the chain of the plot being checked (they decide the verdict)
+    and those elsewhere in the records (shown separately, never change the verdict).
+
+    A finding is on the chain if it points at one of the chain's deeds, names one of its parcels,
+    or (having no deed of its own, like a missing death date or a same-person question) names
+    one of the chain's people. No plot offered: every finding counts."""
+    rows = list(db.execute(SCOPE_QUERY.read_text(encoding="utf-8")))
+    if not rows:
+        return flags, []
+    deeds, parcels, people = (set(rows[0][k]) for k in ("deeds", "parcels", "people"))
+    def on_chain(f: dict) -> bool:
+        nodes = set(f["nodes"])
+        return bool(set(f["deeds"]) & deeds or nodes & parcels or (not f["deeds"] and nodes & people))
+    return [f for f in flags if on_chain(f)], [f for f in flags if not on_chain(f)]
+
+
 def check(target: str | Path, store: str | Path | None = None) -> dict:
     """Check a packet folder (rebuilds its packet.rl) or an existing .rl file.
 
@@ -81,7 +99,7 @@ def _check_open(db, packet_dir: Path | None) -> dict:
     region = pack(packet["region"])
     packet["region_name"] = region["name"]
     packet["deed_types"] = region["deed_types"]   # local names for the document types (display only)
-    flags = run_checks(db)
+    flags, elsewhere = split_scope(db, run_checks(db))
     result = verdict(flags)
     run = save_run(db, flags, result)
 
@@ -91,7 +109,7 @@ def _check_open(db, packet_dir: Path | None) -> dict:
         path = packet_dir / page["file"] if packet_dir else None
         page["text"] = path.read_text(encoding="utf-8") if path and path.is_file() else None
         pages[page["id"]] = page
-    return {**packet, "verdict": result, "flags": flags, "pages": pages, "run": run,
+    return {**packet, "verdict": result, "flags": flags, "elsewhere": elsewhere, "pages": pages, "run": run,
             "coverage": coverage(db), "chain": chain(db), "graph": graph(db), "rules_version": RULES_VERSION}
 
 

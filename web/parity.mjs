@@ -19,7 +19,7 @@ if (process.argv[3] === "--validate") {          // only the reference checks (f
 const region = JSON.parse(readFileSync(join(here, "..", "regions", `${facts.region ?? "in"}.json`), "utf8"));
 const rules = RULE_FILES.map((f) => [f, readFileSync(join(here, "..", "plottwist", "rules", f), "utf8")]);
 const query = (f) => readFileSync(join(here, "..", "plottwist", "queries", f), "utf8");
-const queries = { chain: query("chain.cypher"), graph: query("graph.cypher"), coverage: query("coverage.cypher") };
+const queries = { chain: query("chain.cypher"), graph: query("graph.cypher"), coverage: query("coverage.cypher"), scope: query("scope.cypher") };
 if (process.argv[3] === "--trace") {             // with every query recorded (the guided demo uses this)
   process.stdout.write(JSON.stringify(checkOpen(new RelateDb(), facts, region, rules, queries, true)));
   process.exit(0);
