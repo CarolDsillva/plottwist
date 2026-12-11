@@ -1,10 +1,14 @@
 # Hold-out test
 
-The checks were frozen first (`plottwist/rules/FROZEN.txt`, rules v1.0.0, SHA-256 `cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761`). The 15 cases in `packets/holdout/` and their expected answers (`packets/holdout/answers.json`) were written and committed after the freeze and before any check was run on them. This report is written by `python scripts/run_holdout.py`; rules and answers were not edited afterwards.
+**First sight (rules v1.0.0).** The checks were frozen first (SHA-256 `cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761`). The 15 cases in `packets/holdout/` and their expected answers (`packets/holdout/answers.json`) were written and committed after that freeze and before any check ran on them. Result on first sight: **15 of 15** matched, 0 false alarms, 0 misses.
+
+**This run (rules v1.1.0, SHA-256 `bfbfbebb1ebc94b0cb86c45525b363627317a63ab06efa8cf169e873f91ee934`).** The rules were changed and re-frozen after a review of the live site: the verdict now covers only the chain of the plot being checked, same-person questions are asked once per pair of names, and one summary names the plot. These cases were already known by then, so this re-run only shows the changes broke nothing; the first-sight result above is the one that counts. Cases and answers were not edited.
+
+This report is written by `python scripts/run_holdout.py`.
 
 The hold-out data is fictional and was made by us, so this is an honest check of the rules on cases they were not tuned on, not proof of how they do on real papers.
 
-Hash of the rules this report ran: `cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761` (matches the freeze), rules v1.0.0.
+Hash of the rules this report ran: `bfbfbebb1ebc94b0cb86c45525b363627317a63ab06efa8cf169e873f91ee934` (matches the freeze), rules v1.1.0.
 
 ## Totals
 

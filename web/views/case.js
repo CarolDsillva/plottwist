@@ -37,7 +37,7 @@ export function renderCase(root, app) {
   const tabs = el("nav", { class: "case-tabs", "aria-label": "Case sections" },
     ...TABS.map(([id, label]) => el("a", { href: caseHref(app, id === "overview" ? "" : `/${id}`),
       "aria-current": tab === id ? "page" : null },
-      label, id === "findings" && flags ? el("span", { class: "tab-count" }, String(flags)) : null)),
+      label, id === "findings" && flags ? el("span", { class: "tab-count" }, findingsBadge(r.flags)) : null)),
     el("a", { href: `#/report/${encodeURIComponent(c.id)}` }, "Report"));
 
   root.replaceChildren(el("div", { class: `case tab-${tab}` },
@@ -389,7 +389,7 @@ function findingsTab(app) {
 function drawFindings(app) {
   const flags = app.result.flags;
   const box = document.getElementById("findings");
-  const kids = [el("h3", {}, flags.length ? `Findings (${flags.length})` : "Findings")];
+  const kids = [el("h3", {}, flags.length ? `Findings: ${findingsBadge(flags)}` : "Findings")];
   if (!flags.length) {
     kids.push(el("p", { class: "hint" }, "No problems found in these papers. That is not a promise the " +
       "title is good: the checks only see the documents in this case. See what the papers leave out below."));
@@ -551,9 +551,9 @@ function plotFocus(app, box, id) {
     kids.length ? el("p", { class: "case-sub" }, "Related plots: ", ...kids.flatMap((k, i) => [i ? ", " : "",
       el("a", { href: caseHref(app, `/plot/${encodeURIComponent(k.id)}`) }, app.labelOf(k))])) : null,
     flags.length ? el("p", { class: `focus-flags s-${flags[0].severity}` },
-      `${flags.length} finding${flags.length > 1 ? "s" : ""} on this land: `,
+      `${flags.length} finding${flags.length > 1 ? "s" : ""} on ${app.labelOf(plot)}: `,
       ...flags.map((fl) => el("a", { href: caseHref(app, `/finding/${app.result.flags.indexOf(fl) + 1}`) },
-        `${fl.rule} `))) : el("p", { class: "focus-flags ok" }, "✓ No findings on this land."),
+        `${fl.rule} `))) : el("p", { class: "focus-flags ok" }, `✓ No findings on ${app.labelOf(plot)}.`),
     el("h4", {}, "History"),
     chainRows.length ? drawChain(document, chainSteps(chainRows, app.result.flags, app.region.deed_types)) : el("p", { class: "hint" }, "No documents yet."),
     el("div", { class: "focus-actions" },
@@ -773,3 +773,10 @@ function showNode(app, node) {
 }
 
 export { CHECK_NAME, validateCase };
+
+// "N problems · M questions": same-person questions (R6) are questions, everything else a problem.
+export function findingsBadge(flags) {
+  const q = flags.filter((f) => f.rule === "R6").length, p = flags.length - q;
+  return [p ? `${p} problem${p === 1 ? "" : "s"}` : null, q ? `${q} question${q === 1 ? "" : "s"}` : null]
+    .filter(Boolean).join(" · ");
+}

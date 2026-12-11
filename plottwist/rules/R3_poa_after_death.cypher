@@ -11,7 +11,8 @@ OPTIONAL MATCH (death)-[:CITED_IN]->(dp:SourcePage)
 OPTIONAL MATCH (rev)-[:CITED_IN]->(rp:SourcePage)
 OPTIONAL MATCH (sale)-[:CITED_IN]->(sp:SourcePage)
 RETURN 'R3' AS rule, 'high' AS severity,
-  agent.name + ' sold this land on ' + toString(sale.date) + ' using a power of attorney from ' + pr.name +
+  agent.name + ' sold ' + coalesce(head([(sale)-[:CONVEYS]->(c:Parcel) | c.label]), 'land with no parcel named') +
+    ' on ' + toString(sale.date) + ' using a power of attorney from ' + pr.name +
   CASE WHEN death.date IS NOT NULL AND sale.date >= death.date
        THEN ', who had died on ' + toString(death.date)
        ELSE ', who had cancelled it on ' + toString(rev.date) END + '. The power ended then, so this sale may be invalid.' AS summary,

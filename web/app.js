@@ -15,7 +15,7 @@ import { RULE_FILES, PARTY_SEARCH, parcelLabel, validateCase } from "./engine.js
 import { $, el, index, download } from "./ui.js";
 import { saveCase, loadCase, deleteCase } from "./store.js";
 import { renderHome } from "./views/home.js";
-import { renderCase } from "./views/case.js";
+import { renderCase, findingsBadge } from "./views/case.js";
 import { waiting as waitingCount } from "./views/proposals.js";
 import { renderReport } from "./views/report.js";
 import { renderLanding } from "./views/landing.js";
@@ -129,7 +129,8 @@ const app = {
       ? `Relate (WebAssembly, in memory): ${nodes} nodes and ${rels} relationships. ` +
         `${RULE_FILES.length} Cypher rule files and the same-person matcher ran in ${result.ms} ms.`
       : waitingCount(c) ? `${waitingCount(c)} proposed facts to confirm first; the checks have only seen the confirmed ones.`
-      : `Check complete: ${n ? `${n} finding${n === 1 ? "" : "s"} to review` : "no problems found in these papers"}. ` +
+      : `Check complete: ${n ? `${findingsBadge(result.flags)} on the plot being checked` : "no problems found on the plot being checked"}` +
+        `${result.elsewhere?.length ? ` (${result.elsewhere.length} more elsewhere in these records)` : ""}. ` +
         "Saved in this browser.");
   },
 

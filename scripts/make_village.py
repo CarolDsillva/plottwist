@@ -49,7 +49,7 @@ BANKS = ["Kerekodi Grama Bank (fictional)", "Cauvery Co-operative Society (ficti
 class Village:
     def __init__(self, seed: int):
         self.rng = random.Random(seed)
-        self.c = Case(f"{PLACE} village: full land records, seed {seed} (fictional)", "in")
+        self.c = Case(f"{PLACE} village: full land records (fictional)", "in")
         self.n_people = 0
         self.used = set()          # (name, relative) pairs already taken
         self.planted = {"seed": seed, "problems": [], "variants": [], "decoys": [], "clean_parcels": []}

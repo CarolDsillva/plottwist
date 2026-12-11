@@ -43,7 +43,7 @@ python scripts/run_holdout.py                    # frozen rules on packets/holdo
 ```
 
 ## Frozen rules (since Dec 11, 2026)
-Rules v1.0.0 are frozen: `plottwist/rules/FROZEN.txt` holds the SHA-256 of `rules/*.cypher` + `checks.py`,
+Rules v1.1.0 are frozen (v1.0.0 on Dec 11 scored 15/15 on the hold-out at first sight; v1.1.0 added plot scope + R6 ask-once after the live-site review): `plottwist/rules/FROZEN.txt` holds the SHA-256 of `rules/*.cypher` + `checks.py`,
 and `tests/test_frozen_rules.py` fails on any change. **Do not edit a rule or `checks.py`.** The hold-out
 cases (`packets/holdout/`) and their `answers.json` were written after the freeze; misses stay in
 `docs/HOLDOUT.md` as known limits. Real-case packets (`packets/real_cases/`) carry the banner

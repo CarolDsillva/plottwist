@@ -46,16 +46,20 @@ the gaps between them are kept. Each folder in [packets/real_cases/](packets/rea
 
 - **Rules frozen first.** `scripts/freeze_rules.py` hashes every `plottwist/rules/*.cypher` file
   plus `plottwist/checks.py` into [plottwist/rules/FROZEN.txt](plottwist/rules/FROZEN.txt):
-  rules v1.0.0, SHA-256 `cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761`.
+  first rules v1.0.0 (SHA-256 `cf6d1b45…e86da761`), now rules v1.1.0
+  (SHA-256 `bfbfbebb1ebc94b0cb86c45525b363627317a63ab06efa8cf169e873f91ee934`).
   A test fails if any of those files changes.
 - **Hold-out cases written after the freeze.** 15 new cases in
   [packets/holdout/](packets/holdout/), across all three region packs, with every problem type,
   4 clean cases and 2 look-alikes (similar names who are different people; a loan that was
   repaid). Their expected answers ([answers.json](packets/holdout/answers.json)) were committed
   before any check ran on them.
-- **Result** ([docs/HOLDOUT.md](docs/HOLDOUT.md), `python scripts/run_holdout.py`): **15 of 15**
-  cases matched; 9 of 9 problem cases caught, 6 of 6 clean or look-alike cases passed,
-  0 false alarms, 0 missed problems.
+- **Result** ([docs/HOLDOUT.md](docs/HOLDOUT.md), `python scripts/run_holdout.py`): on first
+  sight, rules v1.0.0 matched **15 of 15** cases; 9 of 9 problem cases caught, 6 of 6 clean or
+  look-alike cases passed, 0 false alarms, 0 missed problems. After a review of the live site we
+  changed the rules (the verdict now covers only the plot being checked; each same-person question
+  is asked once) and re-froze them as v1.1.0. Re-run on the same, unedited cases: 15 of 15 again,
+  but by then the cases were known, so the first-sight run is the one that counts.
 - **Read this with care.** The hold-out data is fictional and we wrote it ourselves, after the
   freeze but knowing how the rules work, so it shows the rules do what they claim on unseen
   cases, not how they would do on real packets. A known limit found while building the first
@@ -330,7 +334,7 @@ change them. Setup and example questions are in [mcp/README.md](mcp/README.md).
 | `in-oversold-split` | A 12,000 sq ft parcel is split into plots totalling 16,000 sq ft. | STOP: R4 |
 | `ke-double-sale` | The same title is transferred to two different buyers. | STOP: R2 |
 | `ke-unpaid-loan` | A charged parcel is sold with no discharge of the charge. | ASK YOUR LAWYER: R5 |
-| `in-village` | A whole fictional village (`scripts/make_village.py --seed 7`): 200+ documents, spelling variants, look-alike names, and five problems planted at random plots. | STOP |
+| `in-village` | A whole fictional village (`scripts/make_village.py --seed 7`): 200+ documents, spelling variants, look-alike names, and five problems planted at random plots. The plot offered (Survey No. 118/1) is not one of them: its own chain only raises a same-person question, and the five problems are listed under "Elsewhere in these records". | ASK YOUR LAWYER |
 
 All sample packets are rebuilt by `python scripts/make_samples.py` and `python scripts/make_village.py`.
 
