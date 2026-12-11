@@ -15,6 +15,7 @@ const jump = (id) => document.getElementById(id)?.scrollIntoView({
 
 // First lines of a query, trimmed for display.
 const lines = (text, n) => text.trim().split("\n").slice(0, n).join("\n");
+const REPO = "https://github.com/CarolDsillva/plottwist";
 const firstQuery = (trace, needle) => (trace.load.find((q) => q.query.includes(needle)) || {}).query || "";
 
 export async function renderLanding(root, app) {
@@ -23,6 +24,13 @@ export async function renderLanding(root, app) {
   const loadSnippet = el("pre", { class: "code" }, "…");
   const loadStat = el("p", { class: "tile-stat" }, "");
   const village = app.samples.find((x) => x.big);
+  const realCount = app.samples.filter((x) => x.real).length;
+  // The freeze's version and hash, read from the file the tests check (filled in once fetched).
+  const frozen = el("code", { class: "frozen" }, "plottwist/rules/FROZEN.txt");
+  fetch("../plottwist/rules/FROZEN.txt", { cache: "no-cache" }).then((r) => r.text()).then((t) => {
+    const v = /rules_version:\s*(\S+)/.exec(t), h = /sha256:\s*([0-9a-f]{64})/.exec(t);
+    if (v && h) frozen.textContent = `Rules v${v[1]}, SHA-256 ${h[1].slice(0, 12)}…`;
+  }).catch(() => { /* keep the file name */ });
   const example = el("div", { class: "example-finding" }, el("p", { class: "hint" }, "Running the example case…"));
 
   // On small screens the links fold into a Menu button; the main call to action stays visible.
@@ -181,6 +189,27 @@ export async function renderLanding(root, app) {
         el("li", { class: "yes" }, el("strong", {}, "Keep your case private"),
           el("span", {}, "Cases are saved only in this browser. Nothing is uploaded, and nothing syncs between devices.")))),
 
+    el("section", { class: "l-section", id: "tested" },
+      el("h2", {}, "How we tested"),
+      el("p", { class: "l-lede" }, "We froze the checks first, then ran them on cases they had never seen."),
+      el("ul", { class: "tested" },
+        el("li", {}, el("strong", {}, "Checks frozen"),
+          el("span", {}, "Every rule file and the code that runs them are hashed; a test fails if one changes. ",
+            frozen)),
+        el("li", {}, el("strong", {}, `${realCount} real cases`),
+          el("span", {}, "Each follows a published court judgment about forged or broken land papers, with names and details changed. ",
+            el("a", { href: `${REPO}/blob/main/docs/REAL_CASES.md` }, "docs/REAL_CASES.md"), " · ",
+            el("a", { href: "#/cases/real" }, "open them here"))),
+        el("li", {}, el("strong", {}, "15 hold-out cases"),
+          el("span", {}, "Written after the freeze, answers committed before any check ran. On first sight: 15 of 15 matched, " +
+            "0 false alarms, 0 misses. Still 15 of 15 after the later rule changes, though by then the cases were known. ",
+            el("a", { href: `${REPO}/blob/main/docs/HOLDOUT.md` }, "docs/HOLDOUT.md")))),
+      el("p", { class: "hint" }, "The hold-out data is fictional and made by us, so it shows the checks generalise to new cases, not how they do on real papers."),
+      el("div", { class: "mcp-card" },
+        el("h3", {}, "Draft the facts with an AI assistant (MCP)"),
+        el("p", {}, "A 9-page sample took 8 minutes by hand, 50 seconds with Claude Desktop, same verdict. You approve every fact."),
+        el("a", { href: `${REPO}/blob/main/mcp/README.md` }, "Set it up: mcp/README.md"))),
+
     el("section", { class: "l-section", id: "checks" },
       el("div", { class: "big-figure" },
         el("p", { class: "big-num" }, String(CHECKS.length)),
@@ -192,7 +221,7 @@ export async function renderLanding(root, app) {
 
     el("section", { class: "l-cta" },
       el("h2", {}, "Watch it find the heir who never signed."),
-      el("p", {}, "One fictional family plot in Karnataka, step by step, with the live graph at every step."),
+      el("p", {}, "One fictional family tract in the US, step by step, with the live graph at every step. India and Kenya are one click away."),
       el("div", { class: "hero-ctas" },
         el("a", { href: "#/demo", class: "btn primary big" }, "Watch the product demo"),
         el("a", { href: "#/new", class: "btn ghost big" }, "Start my property check"))),
@@ -201,7 +230,7 @@ export async function renderLanding(root, app) {
       el("p", {}, "Sample data is fictional: every person, place and parcel number is made up. " +
         "This is not legal advice."),
       el("p", {}, "Built for the Relate by Neo4j hackathon. ",
-        el("a", { href: "https://github.com/CarolDsillva/plottwist" }, "Source on GitHub"), "."))));
+        el("a", { href: REPO }, "Source on GitHub"), "."))));
 
   // The live part: run the example case through Relate, with every query recorded.
   let run;

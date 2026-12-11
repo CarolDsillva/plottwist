@@ -789,3 +789,14 @@ table.needs, table.trace { width: 100%; border-collapse: collapse; font-size: .8
 @keyframes boot-pulse { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .boot-dot { animation: none; } }
 @media (max-width: 640px) { .boot-row { grid-template-columns: 1fr; } }
+
+/* Landing: how we tested + the MCP card. */
+.tested { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tested li { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tested strong { font-size: 1.05rem; }
+.tested span { color: var(--muted); line-height: 1.5; }
+.tested code.frozen { display: inline-block; margin-top: .2rem; color: var(--mint-text); }
+.mcp-card { margin-top: 1.4rem; padding: 1.1rem 1.3rem; border: 1px solid var(--mint); border-radius: 10px; background: var(--mint-soft); max-width: 46rem; }
+.mcp-card h3 { margin: 0 0 .4rem; }
+.mcp-card p { margin: 0 0 .6rem; line-height: 1.5; }
+@media (max-width: 800px) { .tested { grid-template-columns: 1fr; } }

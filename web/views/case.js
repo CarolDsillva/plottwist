@@ -777,6 +777,6 @@ export { CHECK_NAME, validateCase };
 // "N problems · M questions": same-person questions (R6) are questions, everything else a problem.
 export function findingsBadge(flags) {
   const q = flags.filter((f) => f.rule === "R6").length, p = flags.length - q;
-  return [p ? `${p} problem${p === 1 ? "" : "s"}` : null, q ? `${q} question${q === 1 ? "" : "s"}` : null]
-    .filter(Boolean).join(" · ");
+  // Both parts always show, so "0 problems · 1 question" reads as a question, not a problem.
+  return `${p} problem${p === 1 ? "" : "s"} · ${q} question${q === 1 ? "" : "s"}`;
 }
