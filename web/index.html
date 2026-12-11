@@ -26,7 +26,18 @@
   </nav>
 </header>
 
-<main id="app" class="app" aria-live="polite"></main>
+<main id="app" class="app" aria-live="polite" aria-busy="true">
+  <!-- Shown until the first screen is drawn: the checks (Relate, compiled to WebAssembly) start in this tab. -->
+  <div class="boot" role="status">
+    <p class="boot-msg"><span class="boot-dot" aria-hidden="true"></span>Loading the checks in your browser…</p>
+    <div class="boot-outline" aria-hidden="true">
+      <div class="boot-block boot-wide"></div>
+      <div class="boot-row"><div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div></div>
+      <div class="boot-block boot-tall"></div>
+    </div>
+    <noscript><p>Plot Twist runs its checks in your browser and needs JavaScript turned on.</p></noscript>
+  </div>
+</main>
 
 <footer class="statusbar no-print">
   <span id="status">Starting Relate…</span>

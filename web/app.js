@@ -347,6 +347,12 @@ async function start() {
   });
   window.addEventListener("hashchange", route);
   await route();
+  document.getElementById("app").removeAttribute("aria-busy");
 }
 
-start().catch((err) => setStatus(`Could not start: ${err.message}`, true));
+start().catch((err) => {
+  setStatus(`Could not start: ${err.message}`, true);
+  // Still on the loading outline: say what went wrong there too.
+  const msg = document.querySelector(".boot-msg");
+  if (msg) msg.textContent = `The checks could not start in this browser (${err.message}). Try reloading, or a recent Chrome, Edge or Firefox.`;
+});
