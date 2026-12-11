@@ -1,0 +1,144 @@
+{
+  "name": "Survey 77/2, Belavadi (hold-out, fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-77-2.md",
+      "excerpt": "Survey No. 77/2, Belavadi measures 10,454 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1979-0001.md",
+      "excerpt": "Kumaraswamy s/o Lingegowda divides family land; Survey No. 77/2, Belavadi goes to Bheemanna s/o Kumaraswamy."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-bheemanna.md",
+      "excerpt": "Bheemanna s/o Kumaraswamy died on 2005-01-21."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-heirs-of-bheemanna.md",
+      "excerpt": "The legal heirs of the late Bheemanna s/o Kumaraswamy are: Tejaswi s/o Bheemanna, Nagaveni d/o Bheemanna."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2008-0002.md",
+      "excerpt": "Tejaswi s/o Bheemanna and Nagaveni d/o Bheemanna sells Survey No. 77/2, Belavadi to Mallamma w/o Siddalingaiah."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Mallamma w/o Siddalingaiah offers Survey No. 77/2, Belavadi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "77/2",
+      "place": "Belavadi",
+      "area": 10454,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "gf",
+      "name": "Kumaraswamy",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Lingegowda"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Bheemanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kumaraswamy"
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Tejaswi",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Bheemanna"
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Nagaveni",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Bheemanna"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Mallamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Siddalingaiah"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1979-0001",
+      "date": "1979-10-05",
+      "grantors": [
+        "gf"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2008-0002",
+      "date": "2008-03-26",
+      "grantors": [
+        "h1",
+        "h2"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "o",
+      "date": "2005-01-21",
+      "page": "p003"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "h1",
+      "of": "o",
+      "page": "p004"
+    },
+    {
+      "heir": "h2",
+      "of": "o",
+      "page": "p004"
+    }
+  ]
+}

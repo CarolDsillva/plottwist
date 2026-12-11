@@ -1,0 +1,143 @@
+{
+  "name": "Survey 63/4, Belavadi (hold-out, fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-63-4.md",
+      "excerpt": "Survey No. 63/4, Belavadi measures 14,520 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1987-0001.md",
+      "excerpt": "Chikkegowda s/o Thimmegowda divides family land; Survey No. 63/4, Belavadi goes to Siddegowda s/o Chikkegowda."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-siddegowda.md",
+      "excerpt": "Siddegowda s/o Chikkegowda died on 2011-12-03."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-heirs-of-siddegowda.md",
+      "excerpt": "The legal heirs of the late Siddegowda s/o Chikkegowda are: Manjegowda s/o Siddegowda, Shivamma d/o Siddegowda."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2014-0002.md",
+      "excerpt": "Manjegowda s/o Siddegowda sells Survey No. 63/4, Belavadi to Bhuvanesh s/o Hombalaiah."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Bhuvanesh s/o Hombalaiah offers Survey No. 63/4, Belavadi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "63/4",
+      "place": "Belavadi",
+      "area": 14520,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "gf",
+      "name": "Chikkegowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Thimmegowda"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Siddegowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkegowda"
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Manjegowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Siddegowda"
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Shivamma",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Siddegowda"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Bhuvanesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hombalaiah"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1987-0001",
+      "date": "1987-06-29",
+      "grantors": [
+        "gf"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2014-0002",
+      "date": "2014-04-17",
+      "grantors": [
+        "h1"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "o",
+      "date": "2011-12-03",
+      "page": "p003"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "h1",
+      "of": "o",
+      "page": "p004"
+    },
+    {
+      "heir": "h2",
+      "of": "o",
+      "page": "p004"
+    }
+  ]
+}

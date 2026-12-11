@@ -1,0 +1,97 @@
+{
+  "name": "Title 6120, Karuri Springs (hold-out, fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "d",
+    "parcel": "p",
+    "page": "p004"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-6120.md",
+      "excerpt": "Karuri Springs/6120 measures 0.9 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-transfer-2002-0001.md",
+      "excerpt": "Mutua Kyalo sells Karuri Springs/6120 to Akoth Awino."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-transfer-by-gift-2017-0002.md",
+      "excerpt": "Akoth Awino gives Karuri Springs/6120 to Nduta Awino as a gift."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-offer-being-checked.md",
+      "excerpt": "Nduta Awino offers Karuri Springs/6120 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "6120",
+      "place": "Karuri Springs",
+      "area": 0.9,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Mutua Kyalo",
+      "clues": {
+        "surnames": "Kyalo"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Akoth Awino",
+      "clues": {
+        "surnames": "Awino"
+      }
+    },
+    {
+      "id": "d",
+      "name": "Nduta Awino",
+      "clues": {
+        "surnames": "Awino"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2002-0001",
+      "date": "2002-11-19",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "g",
+      "type": "Gift",
+      "doc_no": "2017-0002",
+      "date": "2017-04-04",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "d"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

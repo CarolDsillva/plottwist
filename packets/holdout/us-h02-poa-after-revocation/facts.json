@@ -1,0 +1,136 @@
+{
+  "name": "Lot 3-115, Juniper Flats County (hold-out, fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-115-003.md",
+      "excerpt": "APN 207-115-003, Juniper Flats County measures 12,100 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-2001-0001.md",
+      "excerpt": "Rosco Vance sells APN 207-115-003, Juniper Flats County to Delphine M. Ellsworth."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-power-of-attorney-2009-0002.md",
+      "excerpt": "Delphine M. Ellsworth appoints Corwin Lennox to sign documents on their behalf."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-power-of-attorney-revoked-2013-0003.md",
+      "excerpt": "Delphine M. Ellsworth cancels the power of attorney given earlier."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-warranty-deed-2015-0004.md",
+      "excerpt": "Delphine M. Ellsworth sells APN 207-115-003, Juniper Flats County to Avery J. Sutcliffe."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Avery J. Sutcliffe offers APN 207-115-003, Juniper Flats County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-115-003",
+      "place": "Juniper Flats County",
+      "area": 12100,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Rosco Vance"
+    },
+    {
+      "id": "o",
+      "name": "Delphine M. Ellsworth",
+      "clues": {
+        "middle": "M"
+      }
+    },
+    {
+      "id": "ag",
+      "name": "Corwin Lennox"
+    },
+    {
+      "id": "b",
+      "name": "Avery J. Sutcliffe",
+      "clues": {
+        "middle": "J"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2001-0001",
+      "date": "2001-02-27",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "poa",
+      "type": "POA",
+      "doc_no": "2009-0002",
+      "date": "2009-10-19",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "ag"
+      ],
+      "page": "p003"
+    },
+    {
+      "id": "rev",
+      "type": "Revocation",
+      "doc_no": "2013-0003",
+      "date": "2013-03-06",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "ag"
+      ],
+      "revokes": "poa",
+      "page": "p004"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2015-0004",
+      "date": "2015-07-14",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "under_poa": "poa",
+      "page": "p005"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

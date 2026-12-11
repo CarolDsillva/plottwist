@@ -1,0 +1,120 @@
+{
+  "name": "Title 7035, Karuri Springs (hold-out, fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-7035.md",
+      "excerpt": "Karuri Springs/7035 measures 1.1 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-transfer-2001-0001.md",
+      "excerpt": "Kiptoo Cheruiyot sells Karuri Springs/7035 to Waithera Muthee."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-charge-2013-0002.md",
+      "excerpt": "Waithera Muthee pledges Karuri Springs/7035 as security for a loan from Karuri Springs Savings Society (fictional)."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-transfer-2020-0003.md",
+      "excerpt": "Waithera Muthee sells Karuri Springs/7035 to Barasa Wekesa."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Barasa Wekesa offers Karuri Springs/7035 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "7035",
+      "place": "Karuri Springs",
+      "area": 1.1,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Kiptoo Cheruiyot",
+      "clues": {
+        "surnames": "Cheruiyot"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Waithera Muthee",
+      "clues": {
+        "surnames": "Muthee"
+      }
+    },
+    {
+      "id": "bank",
+      "name": "Karuri Springs Savings Society (fictional)"
+    },
+    {
+      "id": "b",
+      "name": "Barasa Wekesa",
+      "clues": {
+        "surnames": "Wekesa"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2001-0001",
+      "date": "2001-06-05",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "charge",
+      "type": "Lien",
+      "doc_no": "2013-0002",
+      "date": "2013-08-27",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "bank"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2020-0003",
+      "date": "2020-12-01",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

@@ -1,0 +1,197 @@
+{
+  "name": "Survey 112, Belavadi (hold-out, fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b3",
+    "parcel": "p3",
+    "page": "p009"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-112.md",
+      "excerpt": "Survey No. 112, Belavadi measures 20,000 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-subdivision-plan-112-1.md",
+      "excerpt": "Survey No. 112/1, Belavadi measures 9,000 sq ft."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-subdivision-plan-112-2.md",
+      "excerpt": "Survey No. 112/2, Belavadi measures 7,000 sq ft."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-subdivision-plan-112-3.md",
+      "excerpt": "Survey No. 112/3, Belavadi measures 6,000 sq ft."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-partition-deed-1990-0001.md",
+      "excerpt": "Ninganna s/o Bommanna divides family land; Survey No. 112, Belavadi goes to Kalegowda s/o Ninganna."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-deed-2002-0002.md",
+      "excerpt": "Kalegowda s/o Ninganna sells Survey No. 112/1, Belavadi to Pushpalatha w/o Yogananda."
+    },
+    {
+      "id": "p007",
+      "file": "pages/007-sale-deed-2006-0003.md",
+      "excerpt": "Kalegowda s/o Ninganna sells Survey No. 112/2, Belavadi to Thejaswini d/o Halappa."
+    },
+    {
+      "id": "p008",
+      "file": "pages/008-sale-deed-2013-0004.md",
+      "excerpt": "Kalegowda s/o Ninganna sells Survey No. 112/3, Belavadi to Somanath s/o Eranna."
+    },
+    {
+      "id": "p009",
+      "file": "pages/009-sale-offer-being-checked.md",
+      "excerpt": "Somanath s/o Eranna offers Survey No. 112/3, Belavadi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "112",
+      "place": "Belavadi",
+      "area": 20000,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "p1",
+      "parcel_id": "112/1",
+      "place": "Belavadi",
+      "area": 9000,
+      "parent": "p",
+      "page": "p002"
+    },
+    {
+      "id": "p2",
+      "parcel_id": "112/2",
+      "place": "Belavadi",
+      "area": 7000,
+      "parent": "p",
+      "page": "p003"
+    },
+    {
+      "id": "p3",
+      "parcel_id": "112/3",
+      "place": "Belavadi",
+      "area": 6000,
+      "parent": "p",
+      "page": "p004"
+    }
+  ],
+  "parties": [
+    {
+      "id": "gf",
+      "name": "Ninganna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Bommanna"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Kalegowda",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ninganna"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Pushpalatha",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Yogananda"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Thejaswini",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Halappa"
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Somanath",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Eranna"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1990-0001",
+      "date": "1990-01-24",
+      "grantors": [
+        "gf"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "area": 20000,
+      "page": "p005"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "2002-0002",
+      "date": "2002-07-02",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p1",
+      "area": 9000,
+      "page": "p006"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "2006-0003",
+      "date": "2006-11-20",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p2",
+      "area": 7000,
+      "page": "p007"
+    },
+    {
+      "id": "s3",
+      "type": "Sale",
+      "doc_no": "2013-0004",
+      "date": "2013-05-28",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b3"
+      ],
+      "parcel": "p3",
+      "area": 6000,
+      "page": "p008"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

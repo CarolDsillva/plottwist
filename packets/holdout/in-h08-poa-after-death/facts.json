@@ -1,0 +1,138 @@
+{
+  "name": "Survey 29/1, Belavadi (hold-out, fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-29-1.md",
+      "excerpt": "Survey No. 29/1, Belavadi measures 8,712 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1983-0001.md",
+      "excerpt": "Basappa s/o Kenchappa divides family land; Survey No. 29/1, Belavadi goes to Gurusiddappa s/o Basappa."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-general-power-of-attorney-gpa-2004-0002.md",
+      "excerpt": "Gurusiddappa s/o Basappa appoints Revanna s/o Dyamappa to sign documents on their behalf."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-death-record-gurusiddappa.md",
+      "excerpt": "Gurusiddappa s/o Basappa died on 2007-08-09."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2009-0003.md",
+      "excerpt": "Gurusiddappa s/o Basappa sells Survey No. 29/1, Belavadi to Somashekar s/o Chikkanna."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Somashekar s/o Chikkanna offers Survey No. 29/1, Belavadi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "29/1",
+      "place": "Belavadi",
+      "area": 8712,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "gf",
+      "name": "Basappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kenchappa"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Gurusiddappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Basappa"
+      }
+    },
+    {
+      "id": "ag",
+      "name": "Revanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Dyamappa"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Somashekar",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkanna"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1983-0001",
+      "date": "1983-09-12",
+      "grantors": [
+        "gf"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "poa",
+      "type": "POA",
+      "doc_no": "2004-0002",
+      "date": "2004-02-16",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "ag"
+      ],
+      "page": "p003"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2009-0003",
+      "date": "2009-06-30",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "under_poa": "poa",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "o",
+      "date": "2007-08-09",
+      "page": "p004"
+    }
+  ],
+  "heirs": []
+}

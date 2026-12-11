@@ -1,0 +1,97 @@
+{
+  "name": "Title 3318, Karuri Springs (hold-out, fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p004"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-3318.md",
+      "excerpt": "Karuri Springs/3318 measures 0.6 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-transfer-1999-0001.md",
+      "excerpt": "Njoroge Kariuki sells Karuri Springs/3318 to Wairimu Mumbi Gitau."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-transfer-2015-0002.md",
+      "excerpt": "Wairimu Mumbi Gitau sells Karuri Springs/3318 to Kiprono Kirui."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-offer-being-checked.md",
+      "excerpt": "Kiprono Kirui offers Karuri Springs/3318 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "3318",
+      "place": "Karuri Springs",
+      "area": 0.6,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Njoroge Kariuki",
+      "clues": {
+        "surnames": "Kariuki"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Wairimu Mumbi Gitau",
+      "clues": {
+        "surnames": "Mumbi Gitau"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Kiprono Kirui",
+      "clues": {
+        "surnames": "Kirui"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1999-0001",
+      "date": "1999-04-06",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2015-0002",
+      "date": "2015-09-29",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

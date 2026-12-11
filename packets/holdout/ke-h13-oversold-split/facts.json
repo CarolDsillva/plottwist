@@ -1,0 +1,192 @@
+{
+  "name": "Title 5902, Karuri Springs (hold-out, fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "b3",
+    "parcel": "p3",
+    "page": "p009"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-5902.md",
+      "excerpt": "Karuri Springs/5902 measures 2.0 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-subdivision-plan-5902-1.md",
+      "excerpt": "Karuri Springs/5902/1 measures 1.0 ha."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-subdivision-plan-5902-2.md",
+      "excerpt": "Karuri Springs/5902/2 measures 0.6 ha."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-subdivision-plan-5902-3.md",
+      "excerpt": "Karuri Springs/5902/3 measures 0.6 ha."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-transfer-1997-0001.md",
+      "excerpt": "Akello Ojwang sells Karuri Springs/5902 to Owino Odera."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-transfer-2004-0002.md",
+      "excerpt": "Owino Odera sells Karuri Springs/5902/1 to Achola Adhiambo."
+    },
+    {
+      "id": "p007",
+      "file": "pages/007-transfer-2008-0003.md",
+      "excerpt": "Owino Odera sells Karuri Springs/5902/2 to Muthoni Wanjala."
+    },
+    {
+      "id": "p008",
+      "file": "pages/008-transfer-2016-0004.md",
+      "excerpt": "Owino Odera sells Karuri Springs/5902/3 to Kiplagat Rotich."
+    },
+    {
+      "id": "p009",
+      "file": "pages/009-sale-offer-being-checked.md",
+      "excerpt": "Kiplagat Rotich offers Karuri Springs/5902/3 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "5902",
+      "place": "Karuri Springs",
+      "area": 2.0,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "p1",
+      "parcel_id": "5902/1",
+      "place": "Karuri Springs",
+      "area": 1.0,
+      "parent": "p",
+      "page": "p002"
+    },
+    {
+      "id": "p2",
+      "parcel_id": "5902/2",
+      "place": "Karuri Springs",
+      "area": 0.6,
+      "parent": "p",
+      "page": "p003"
+    },
+    {
+      "id": "p3",
+      "parcel_id": "5902/3",
+      "place": "Karuri Springs",
+      "area": 0.6,
+      "parent": "p",
+      "page": "p004"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Akello Ojwang",
+      "clues": {
+        "surnames": "Ojwang"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Owino Odera",
+      "clues": {
+        "surnames": "Odera"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Achola Adhiambo",
+      "clues": {
+        "surnames": "Adhiambo"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Muthoni Wanjala",
+      "clues": {
+        "surnames": "Wanjala"
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Kiplagat Rotich",
+      "clues": {
+        "surnames": "Rotich"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1997-0001",
+      "date": "1997-03-11",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "area": 2.0,
+      "page": "p005"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "2004-0002",
+      "date": "2004-08-17",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p1",
+      "area": 1.0,
+      "page": "p006"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "2008-0003",
+      "date": "2008-01-29",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p2",
+      "area": 0.6,
+      "page": "p007"
+    },
+    {
+      "id": "s3",
+      "type": "Sale",
+      "doc_no": "2016-0004",
+      "date": "2016-06-21",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b3"
+      ],
+      "parcel": "p3",
+      "area": 0.6,
+      "page": "p008"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Lot 7-220, Juniper Flats County (hold-out, fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "b2",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-220-007.md",
+      "excerpt": "APN 207-220-007, Juniper Flats County measures 8,400 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-1998-0001.md",
+      "excerpt": "Barnaby L. Pemberton sells APN 207-220-007, Juniper Flats County to Marguerite E. Halvorsen."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-warranty-deed-2006-0002.md",
+      "excerpt": "Marguerite E. Halvorsen sells APN 207-220-007, Juniper Flats County to Thaddeus Whitcombe."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-warranty-deed-2011-0003.md",
+      "excerpt": "Marguerite E. Halvorsen sells APN 207-220-007, Juniper Flats County to Prudence R. Ingram."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Prudence R. Ingram offers APN 207-220-007, Juniper Flats County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-220-007",
+      "place": "Juniper Flats County",
+      "area": 8400,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Barnaby L. Pemberton",
+      "clues": {
+        "middle": "L"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Marguerite E. Halvorsen",
+      "clues": {
+        "middle": "E"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Thaddeus Whitcombe"
+    },
+    {
+      "id": "b2",
+      "name": "Prudence R. Ingram",
+      "clues": {
+        "middle": "R"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1998-0001",
+      "date": "1998-08-13",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "2006-0002",
+      "date": "2006-04-25",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "2011-0003",
+      "date": "2011-09-07",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

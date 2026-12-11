@@ -1,0 +1,138 @@
+{
+  "name": "Title 4471, Karuri Springs (hold-out, fictional)",
+  "fictional": true,
+  "region": "ke",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-4471.md",
+      "excerpt": "Karuri Springs/4471 measures 1.4 ha."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-transfer-1985-0001.md",
+      "excerpt": "Gikonyo Waweru sells Karuri Springs/4471 to Ndegwa Mbugua."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-ndegwa-mbugua.md",
+      "excerpt": "Ndegwa Mbugua died on 2009-05-14."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-heirs-of-ndegwa-mbugua.md",
+      "excerpt": "The legal heirs of the late Ndegwa Mbugua are: Wangari Nyokabi Ndegwa, Kimani Ndegwa."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-transfer-2012-0002.md",
+      "excerpt": "Kimani Ndegwa sells Karuri Springs/4471 to Chebet Jelagat."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Chebet Jelagat offers Karuri Springs/4471 for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "4471",
+      "place": "Karuri Springs",
+      "area": 1.4,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Gikonyo Waweru",
+      "clues": {
+        "surnames": "Waweru"
+      }
+    },
+    {
+      "id": "o",
+      "name": "Ndegwa Mbugua",
+      "clues": {
+        "surnames": "Mbugua"
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Wangari Nyokabi Ndegwa",
+      "clues": {
+        "surnames": "Nyokabi Ndegwa"
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Kimani Ndegwa",
+      "clues": {
+        "surnames": "Ndegwa"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Chebet Jelagat",
+      "clues": {
+        "surnames": "Jelagat"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1985-0001",
+      "date": "1985-07-23",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2012-0002",
+      "date": "2012-10-30",
+      "grantors": [
+        "h2"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "o",
+      "date": "2009-05-14",
+      "page": "p003"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "h1",
+      "of": "o",
+      "page": "p004"
+    },
+    {
+      "heir": "h2",
+      "of": "o",
+      "page": "p004"
+    }
+  ]
+}

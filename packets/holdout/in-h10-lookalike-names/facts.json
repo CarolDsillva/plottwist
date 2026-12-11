@@ -1,0 +1,148 @@
+{
+  "name": "Survey 41/3, Belavadi (hold-out, fictional)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-41-2.md",
+      "excerpt": "Survey No. 41/2, Belavadi measures 6,534 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-parcel-record-41-3.md",
+      "excerpt": "Survey No. 41/3, Belavadi measures 7,405 sq ft."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-sale-deed-1993-0001.md",
+      "excerpt": "Sharadamma w/o Byrappa sells Survey No. 41/2, Belavadi to Chandrakala d/o Basavaiah."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-deed-1996-0002.md",
+      "excerpt": "Lakshmidevi w/o Kempaiah sells Survey No. 41/3, Belavadi to Chandrakala d/o Mahadevappa."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2010-0003.md",
+      "excerpt": "Chandrakala d/o Mahadevappa sells Survey No. 41/3, Belavadi to Kalyani w/o Ravishankar."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Kalyani w/o Ravishankar offers Survey No. 41/3, Belavadi for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "q",
+      "parcel_id": "41/2",
+      "place": "Belavadi",
+      "area": 6534,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "p",
+      "parcel_id": "41/3",
+      "place": "Belavadi",
+      "area": 7405,
+      "parent": null,
+      "page": "p002"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a1",
+      "name": "Sharadamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Byrappa"
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Lakshmidevi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "c1",
+      "name": "Chandrakala",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Basavaiah"
+      }
+    },
+    {
+      "id": "c2",
+      "name": "Chandrakala",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Mahadevappa"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Kalyani",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Ravishankar"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq1",
+      "type": "Sale",
+      "doc_no": "1993-0001",
+      "date": "1993-12-14",
+      "grantors": [
+        "a1"
+      ],
+      "grantees": [
+        "c1"
+      ],
+      "parcel": "q",
+      "page": "p003"
+    },
+    {
+      "id": "acq2",
+      "type": "Sale",
+      "doc_no": "1996-0002",
+      "date": "1996-07-08",
+      "grantors": [
+        "a2"
+      ],
+      "grantees": [
+        "c2"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2010-0003",
+      "date": "2010-02-03",
+      "grantors": [
+        "c2"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

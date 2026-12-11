@@ -1,0 +1,134 @@
+{
+  "name": "Lot 4-512, Juniper Flats County (hold-out, fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-512-004.md",
+      "excerpt": "APN 207-512-004, Juniper Flats County measures 7,700 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-2003-0001.md",
+      "excerpt": "Rosalind Nakamura sells APN 207-512-004, Juniper Flats County to Lionel W. Fitzgerald."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-deed-of-trust-2007-0002.md",
+      "excerpt": "Lionel W. Fitzgerald pledges APN 207-512-004, Juniper Flats County as security for a loan from Oakridge Valley Credit Union (fictional)."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-deed-of-reconveyance-2016-0003.md",
+      "excerpt": "Oakridge Valley Credit Union (fictional) confirms the loan secured on APN 207-512-004, Juniper Flats County is fully repaid."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-warranty-deed-2019-0004.md",
+      "excerpt": "Lionel W. Fitzgerald sells APN 207-512-004, Juniper Flats County to Juniper Holloway."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Juniper Holloway offers APN 207-512-004, Juniper Flats County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-512-004",
+      "place": "Juniper Flats County",
+      "area": 7700,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Rosalind Nakamura"
+    },
+    {
+      "id": "o",
+      "name": "Lionel W. Fitzgerald",
+      "clues": {
+        "middle": "W"
+      }
+    },
+    {
+      "id": "bank",
+      "name": "Oakridge Valley Credit Union (fictional)"
+    },
+    {
+      "id": "b",
+      "name": "Juniper Holloway"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2003-0001",
+      "date": "2003-03-18",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "loan",
+      "type": "Lien",
+      "doc_no": "2007-0002",
+      "date": "2007-09-04",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "bank"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "paid",
+      "type": "LienRelease",
+      "doc_no": "2016-0003",
+      "date": "2016-02-09",
+      "grantors": [
+        "bank"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "releases": "loan",
+      "page": "p004"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2019-0004",
+      "date": "2019-10-15",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

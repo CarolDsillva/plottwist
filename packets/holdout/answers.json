@@ -1,0 +1,125 @@
+{
+  "us-h01-sold-twice": {
+    "region": "us",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R2"
+    ],
+    "what": "same owner sells the same lot to two buyers"
+  },
+  "us-h02-poa-after-revocation": {
+    "region": "us",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R3"
+    ],
+    "what": "agent sells after the owner cancelled the power of attorney"
+  },
+  "us-h03-unpaid-loan": {
+    "region": "us",
+    "kind": "problem",
+    "expected_verdict": "ASK YOUR LAWYER",
+    "expected_rules": [
+      "R5"
+    ],
+    "what": "a recorded loan on the lot has no release before the sale"
+  },
+  "us-h04-clean": {
+    "region": "us",
+    "kind": "clean",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "two ordinary sales, nothing missing"
+  },
+  "us-h05-loan-was-closed": {
+    "region": "us",
+    "kind": "tricky",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "look-alike: a loan was recorded, but its release is in the papers before the sale"
+  },
+  "in-h06-heir-never-signed": {
+    "region": "in",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R7"
+    ],
+    "what": "after the owner died, one of two legal heirs sold without the other"
+  },
+  "in-h07-oversold-split": {
+    "region": "in",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R4"
+    ],
+    "what": "three plots sold out of one survey number add up to more than it measures"
+  },
+  "in-h08-poa-after-death": {
+    "region": "in",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R3"
+    ],
+    "what": "agent sells under a power of attorney two years after the owner died"
+  },
+  "in-h09-clean-all-heirs-signed": {
+    "region": "in",
+    "kind": "clean",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "the owner died and both legal heirs signed the sale together"
+  },
+  "in-h10-lookalike-names": {
+    "region": "in",
+    "kind": "tricky",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "look-alike: two women named Chandrakala with different fathers own different plots"
+  },
+  "ke-h11-clean": {
+    "region": "ke",
+    "kind": "clean",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "a purchase and one later sale"
+  },
+  "ke-h12-heir-never-signed": {
+    "region": "ke",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R7"
+    ],
+    "what": "after the owner died, one heir sold without the other heir"
+  },
+  "ke-h13-oversold-split": {
+    "region": "ke",
+    "kind": "problem",
+    "expected_verdict": "STOP",
+    "expected_rules": [
+      "R4"
+    ],
+    "what": "plots carved out of one title add up to more than the title measures"
+  },
+  "ke-h14-clean-gift": {
+    "region": "ke",
+    "kind": "clean",
+    "expected_verdict": "NO PROBLEMS FOUND",
+    "expected_rules": [],
+    "what": "a purchase, then a gift to a daughter"
+  },
+  "ke-h15-unpaid-loan": {
+    "region": "ke",
+    "kind": "problem",
+    "expected_verdict": "ASK YOUR LAWYER",
+    "expected_rules": [
+      "R5"
+    ],
+    "what": "a charge to a savings society has no discharge before the sale"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Lot 2-308, Juniper Flats County (hold-out, fictional)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "b",
+    "parcel": "p",
+    "page": "p004"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-308-002.md",
+      "excerpt": "APN 207-308-002, Juniper Flats County measures 10,300 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-1995-0001.md",
+      "excerpt": "Linnea Tremaine sells APN 207-308-002, Juniper Flats County to Bettina K. Castellano."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-warranty-deed-2012-0002.md",
+      "excerpt": "Bettina K. Castellano sells APN 207-308-002, Juniper Flats County to Oakridge Ferreira."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-offer-being-checked.md",
+      "excerpt": "Oakridge Ferreira offers APN 207-308-002, Juniper Flats County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-308-002",
+      "place": "Juniper Flats County",
+      "area": 10300,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "a",
+      "name": "Linnea Tremaine"
+    },
+    {
+      "id": "o",
+      "name": "Bettina K. Castellano",
+      "clues": {
+        "middle": "K"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Oakridge Ferreira"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1995-0001",
+      "date": "1995-11-08",
+      "grantors": [
+        "a"
+      ],
+      "grantees": [
+        "o"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s",
+      "type": "Sale",
+      "doc_no": "2012-0002",
+      "date": "2012-08-23",
+      "grantors": [
+        "o"
+      ],
+      "grantees": [
+        "b"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}
