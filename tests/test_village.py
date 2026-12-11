@@ -72,7 +72,8 @@ def _groups(pairs):
 def test_every_spelling_variant_is_suggested_and_nothing_else(village):
     result, planted = village
     group = _groups(planted["variants"])
-    asked = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"]
+    # Every suggestion is a MAYBE_SAME edge; a pair of names already asked about waits its turn.
+    asked = [(g["source"], g["target"]) for g in result["graph"] if g["rel"] == "MAYBE_SAME"]
     for a, b in asked:
         assert b in group.get(a, set()), f"{a} and {b} are different people but were suggested"
     asked_keys = {frozenset(x) for x in asked}
@@ -82,8 +83,7 @@ def test_every_spelling_variant_is_suggested_and_nothing_else(village):
 
 def test_look_alike_names_of_different_people_are_never_suggested(village):
     result, planted = village
-    asked = {frozenset((f["missing"][0]["from"], f["missing"][0]["to"]))
-             for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"}
+    asked = {frozenset((g["source"], g["target"])) for g in result["graph"] if g["rel"] == "MAYBE_SAME"}
     assert len(planted["decoys"]) >= 5
     for d in planted["decoys"]:
         assert frozenset((d["a"], d["b"])) not in asked, d["names"]
@@ -107,3 +107,23 @@ def test_problems_on_other_plots_do_not_stop_the_plot_being_checked(village):
     assert result["verdict"] != "STOP"
     assert not any(f["severity"] == "high" for f in result["flags"])
     assert {p["rule"] for p in planted["problems"]} <= {f["rule"] for f in result["elsewhere"]}
+
+
+def test_each_pair_of_names_is_asked_once(village):
+    """Two record pairs that read the same (same names and clues, in either order) are one question."""
+    result, _ = village
+    facts = json.loads((VILLAGE / "facts.json").read_text(encoding="utf-8"))
+    who = {p["id"]: (p["name"], tuple(sorted(p.get("clues", {}).items()))) for p in facts["parties"]}
+    seen = [frozenset((who[f["missing"][0]["from"]], who[f["missing"][0]["to"]]))
+            for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"]
+    assert len(seen) == len(set(seen))
+
+
+def test_same_person_questions_list_where_each_record_appears(village):
+    """Every R6 question shows each record's documents with pages, so even identical names differ."""
+    result, _ = village
+    r6 = [f for f in result["flags"] + result["elsewhere"] if f["rule"] == "R6"]
+    assert r6
+    for f in r6:
+        assert f["pages"], f["summary"]
+        assert any(s.startswith("Record 1") for s in f["steps"]) and any(s.startswith("Record 2") for s in f["steps"])

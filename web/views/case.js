@@ -443,7 +443,7 @@ function findingCard(app, f, i) {
     f.missing.length ? el("p", { class: "missing-note" }, "Missing link (dashed red in the graph): " +
       f.missing.map((m) => m.label).join(", ") + ".") : null,
     f.pages.length ? el("p", { class: "sources" }, "Source pages: ",
-      ...f.pages.map((p) => button(p, () => app.openPage(p), { class: "page-link" }))) : el("p", { class: "hint" }, "No source page is linked to this finding."),
+      ...f.pages.map((p) => button(p, () => app.openPage(p), { class: "page-link" }))) : el("p", { class: "hint" }, "This finding is about something missing from the papers, so there is no page to point at; the steps above say what to ask for."),
     plots.length ? el("p", { class: "sources" }, "History of: ",
       ...plots.map((p) => el("a", { href: caseHref(app, `/plot/${encodeURIComponent(p)}`), class: "page-link" },
         app.labelOf(app.idx.parcel.get(p))))) : null));
@@ -462,12 +462,32 @@ function findingCard(app, f, i) {
   return li;
 }
 
+// Where one record appears: its documents (date, plot, page), death record and heirship.
+function appearances(app, id) {
+  const f = app.case.facts, rows = [];
+  for (const d of f.deeds) {
+    if (!(d.grantors || []).includes(id) && !(d.grantees || []).includes(id)) continue;
+    const plot = d.parcel && app.idx.parcel.get(d.parcel);
+    rows.push([d.date || "", `${deedType(app.region, d.type)} ${d.date || "(no date)"}${plot ? ` on ${app.labelOf(plot)}` : ""}`, d.page]);
+  }
+  for (const e of f.deaths || []) if (e.party === id) rows.push([e.date || "", `Death record ${e.date || "(no date)"}`, e.page]);
+  for (const h of f.heirs || []) if (h.heir === id)
+    rows.push(["", `Named as a legal heir of ${app.idx.party.get(h.of)?.name || h.of}`, h.page]);
+  rows.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  return el("ul", { class: "appears" }, ...(rows.length ? rows.map(([, text, page]) => el("li", {}, text,
+    page ? button(`page ${page}`, () => app.openPage(page), { class: "page-link" }) : null))
+    : [el("li", { class: "hint" }, "Not on any document yet.")]));
+}
+
 function sameButtons(app, f) {
   const { from: a, to: b } = f.missing[0];
   const [pa, pb] = [app.idx.party.get(a), app.idx.party.get(b)];
   return el("div", { class: "same-q" },
     el("p", {}, el("b", {}, "Are these the same person? "),
       `${personLabel(app.region, pa)} and ${personLabel(app.region, pb)}`),
+    el("div", { class: "same-records" },
+      el("div", {}, el("h5", {}, `Record 1: ${personLabel(app.region, pa)}`), appearances(app, a)),
+      el("div", {}, el("h5", {}, `Record 2: ${personLabel(app.region, pb)}`), appearances(app, b))),
     el("div", { class: "same-actions" },
       button("Yes, same person", () => app.answer(a, b, true), { class: "primary" }),
       button("No, different people", () => app.answer(a, b, false))),

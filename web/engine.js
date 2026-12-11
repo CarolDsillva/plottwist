@@ -305,6 +305,11 @@ export function suggestMatches(db, region) {
     }
   }
   out.sort((x, y) => (x.a < y.a ? -1 : x.a > y.a ? 1 : x.b < y.b ? -1 : x.b > y.b ? 1 : 0));
+  // Ask each pair of names once (same as matching.py): same names and clues, either order.
+  const sig = (id) => { const p = people.get(id);
+    return [p.name, ...region.name_clues.map((c) => String(p[c.key] ?? ""))].join("|"); };
+  const shown = new Set();
+  for (const m of out) { const k = [sig(m.a), sig(m.b)].sort().join("||"); m.ask = !shown.has(k); shown.add(k); }
   return out;
 }
 
@@ -313,7 +318,7 @@ export function writeMatches(db, suggestions) {
   run(db, `UNWIND $rows AS r
            MATCH (a:Party {id:r.a}) MATCH (b:Party {id:r.b})
            CREATE (a)-[:MAYBE_SAME {score:r.score, reasons:r.reasons, deeds:r.deeds,
-                                    parcels:r.parcels}]->(b)`, { rows: suggestions });
+                                    parcels:r.parcels, ask:r.ask}]->(b)`, { rows: suggestions });
 }
 
 // Port of checks.run_checks(). rules: [[fileName, cypherText], ...] in RULE_FILES order.

@@ -135,6 +135,17 @@ def suggest(db, region: dict) -> list[dict]:
                         "parcels": [x["id"] for x in plots],
                         "deeds": sorted({d for x in plots for d in x["deeds"]})})
     out.sort(key=lambda m: (m["a"], m["b"]))
+    # Ask each pair of names once: two record pairs that read the same (same names and clues,
+    # in either order) are one question (ask=False on the rest). Every suggestion stays in the
+    # graph, since R1 may rely on it; the next one is asked once the first is answered.
+    def sig(pid: str) -> str:
+        p = people[pid]
+        return "|".join([p["name"]] + [str(p.get(c["key"]) or "") for c in region["name_clues"]])
+    shown = set()
+    for m in out:
+        k = "||".join(sorted([sig(m["a"]), sig(m["b"])]))
+        m["ask"] = k not in shown
+        shown.add(k)
     return out
 
 
@@ -143,4 +154,4 @@ def write(db, suggestions: list[dict]) -> None:
     db.execute("""UNWIND $rows AS r
                   MATCH (a:Party {id:r.a}) MATCH (b:Party {id:r.b})
                   CREATE (a)-[:MAYBE_SAME {score:r.score, reasons:r.reasons, deeds:r.deeds,
-                                           parcels:r.parcels}]->(b)""", {"rows": suggestions})
+                                           parcels:r.parcels, ask:r.ask}]->(b)""", {"rows": suggestions})

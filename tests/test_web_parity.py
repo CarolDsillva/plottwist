@@ -148,7 +148,7 @@ def test_browser_and_python_agree_after_same_person_answers(tmp_path):
     d = tmp_path / "village"
     shutil.copytree(ROOT / "packets" / "in-village", d)
     first = check(d)
-    pairs = [(f["missing"][0]["from"], f["missing"][0]["to"]) for f in first["flags"] + first["elsewhere"] if f["rule"] == "R6"]
+    pairs = [(g["source"], g["target"]) for g in first["graph"] if g["rel"] == "MAYBE_SAME"]
     assert len(pairs) >= 5
     facts = json.loads((d / "facts.json").read_text(encoding="utf-8"))
     facts["identity"] = [{"a": a, "b": b, "same": i % 2 == 0} for i, (a, b) in enumerate(pairs)]
