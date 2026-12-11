@@ -1,0 +1,123 @@
+{
+  "name": "Survey 21, Hosalli: the father sold it himself (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b2",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-21.md",
+      "excerpt": "Survey No. 21, Hosalli measures 43,560 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1968-0001.md",
+      "excerpt": "Puttanna s/o Kariyappa divides family land; Survey No. 21, Hosalli goes to Shivalingaiah s/o Puttanna."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-sale-deed-1978-0002.md",
+      "excerpt": "Shivalingaiah s/o Puttanna sells Survey No. 21, Hosalli to Lalitha w/o Nagendra."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-deed-2012-0003.md",
+      "excerpt": "Lalitha w/o Nagendra sells Survey No. 21, Hosalli to Hosalli Agro Estates (fictional)."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Hosalli Agro Estates (fictional) offers Survey No. 21, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "21",
+      "place": "Hosalli",
+      "area": 43560,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "gp",
+      "name": "Puttanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kariyappa"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Shivalingaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttanna"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Lalitha",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Nagendra"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Hosalli Agro Estates (fictional)"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1968-0001",
+      "date": "1968-12-05",
+      "grantors": [
+        "gp"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "1978-0002",
+      "date": "1978-07-15",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "2012-0003",
+      "date": "2012-07-19",
+      "grantors": [
+        "b1"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

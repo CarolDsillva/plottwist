@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "poa-sale-after-owner-died",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/396999/",
+    "court": "Rajasthan High Court",
+    "year": 2007,
+    "problem": "Power of attorney used after the owner died",
+    "expect": [
+      "R3"
+    ],
+    "name": "Survey 12, Hosalli: agent sold six years after the owner died (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "poa-sale-after-revocation",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/60193447/",
+    "court": "Madras High Court",
+    "year": 2026,
+    "problem": "Power of attorney used after it was cancelled",
+    "expect": [
+      "R3"
+    ],
+    "name": "Flat 3, Survey 40, Hosalli: agent sold after the power was cancelled (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "double-sale-same-year",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/24941328/",
+    "court": "Jharkhand High Court",
+    "year": 2025,
+    "problem": "Same land sold twice",
+    "expect": [
+      "R2"
+    ],
+    "name": "Survey 77, Hosalli: the same plot sold twice in one year (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "double-sale-decades-later",
+    "source": "Supreme Court of India",
+    "url": "https://api.sci.gov.in/supremecourt/2022/27766/27766_2022_7_1502_53819_Judgement_19-Jul-2024.pdf",
+    "court": "Supreme Court of India",
+    "year": 2024,
+    "problem": "Same land sold twice",
+    "expect": [
+      "R2"
+    ],
+    "name": "Survey 13/1, Hosalli: sold again 25 years later (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "heirs-left-out-after-death",
+    "source": "Supreme Court of India",
+    "url": "https://api.sci.gov.in/supremecourt/2007/30122/30122_2007_17_1501_60158_Judgement_17-Mar-2025.pdf",
+    "court": "Supreme Court of India",
+    "year": 2025,
+    "problem": "Legal heirs never signed",
+    "expect": [
+      "R7"
+    ],
+    "name": "CTS 104, Hosalli: a son sold before his sisters signed (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "father-sold-while-alive",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/8872473/",
+    "court": "City Civil Court, Bengaluru",
+    "year": 2021,
+    "problem": "Look-alike: heirs say they never signed",
+    "expect": [],
+    "name": "Survey 21, Hosalli: the father sold it himself (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "sold-with-bank-mortgage",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/177670658/",
+    "court": "District Court, Delhi",
+    "year": 2011,
+    "problem": "Sold while a bank loan was unpaid",
+    "expect": [
+      "R5"
+    ],
+    "name": "House 9, Survey 55, Hosalli: sold while the bank held the deed (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "remaining-portion-oversold",
+    "source": "Indian Kanoon",
+    "url": "https://indiankanoon.org/doc/1209790/",
+    "court": "Madras High Court",
+    "year": 1962,
+    "problem": "More land sold than exists",
+    "expect": [
+      "R4"
+    ],
+    "name": "Survey 90 (west half), Hosalli: the remaining portion was oversold (based on a published case)",
+    "region": "in"
+  },
+  {
+    "slug": "forged-deed-dead-owner",
+    "source": "US Department of Justice",
+    "url": "https://www.justice.gov/usao-edva/pr/richmond-fraudster-sentenced-four-years-prison-using-false-documents-take-possession",
+    "court": "US Attorney's Office, Eastern District of Virginia",
+    "year": 2025,
+    "problem": "Deed in the name of an owner already dead",
+    "expect": [
+      "R8"
+    ],
+    "name": "Vacant lot 52, Cedar Bend County: deed signed by an owner already dead (based on a published case)",
+    "region": "us"
+  },
+  {
+    "slug": "impersonated-living-owner",
+    "source": "US Department of Justice",
+    "url": "https://www.justice.gov/usao-sdfl/pr/nigerian-national-sentenced-federal-prison-fraud-scheme",
+    "court": "US Attorney's Office, Southern District of Florida",
+    "year": 2025,
+    "problem": "Seller impersonation of a living owner",
+    "expect": [],
+    "name": "Vacant lot 9, Cedar Bend County: someone posing as the living owner (based on a published case)",
+    "region": "us"
+  }
+]

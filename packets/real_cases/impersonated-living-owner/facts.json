@@ -1,0 +1,71 @@
+{
+  "name": "Vacant lot 9, Cedar Bend County: someone posing as the living owner (based on a published case)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "own",
+    "parcel": "p",
+    "page": "p003"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-404-009.md",
+      "excerpt": "APN 207-404-009, Cedar Bend County measures 10,890 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-2008-022641.md",
+      "excerpt": "Gerald P. Lindqvist sells APN 207-404-009, Cedar Bend County to Marisol T. Okafor."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-sale-offer-being-checked.md",
+      "excerpt": "Marisol T. Okafor offers APN 207-404-009, Cedar Bend County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-404-009",
+      "place": "Cedar Bend County",
+      "area": 10890,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "prev",
+      "name": "Gerald P. Lindqvist",
+      "clues": {
+        "middle": "P"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Marisol T. Okafor",
+      "clues": {
+        "middle": "T"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2008-022641",
+      "date": "2008-07-09",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

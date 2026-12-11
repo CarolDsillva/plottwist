@@ -1,0 +1,146 @@
+{
+  "name": "Flat 3, Survey 40, Hosalli: agent sold after the power was cancelled (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "buy",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-40-3.md",
+      "excerpt": "Survey No. 40/3, Hosalli measures 1,150 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-sale-deed-2004-0001.md",
+      "excerpt": "Manjunatha s/o Eeranna sells Survey No. 40/3, Hosalli to Prabhavathi w/o Gangadhar."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-general-power-of-attorney-gpa-2007-0002.md",
+      "excerpt": "Prabhavathi w/o Gangadhar appoints Raghavendra s/o Puttaswamy to sign documents on their behalf."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-gpa-cancelled-2007-0003.md",
+      "excerpt": "Prabhavathi w/o Gangadhar cancels the power of attorney given earlier."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2008-0004.md",
+      "excerpt": "Prabhavathi w/o Gangadhar sells Survey No. 40/3, Hosalli to Shashikala d/o Lingaraju."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Shashikala d/o Lingaraju offers Survey No. 40/3, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "40/3",
+      "place": "Hosalli",
+      "area": 1150,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "own",
+      "name": "Prabhavathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Gangadhar"
+      }
+    },
+    {
+      "id": "prev",
+      "name": "Manjunatha",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Eeranna"
+      }
+    },
+    {
+      "id": "agt",
+      "name": "Raghavendra",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Puttaswamy"
+      }
+    },
+    {
+      "id": "buy",
+      "name": "Shashikala",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Lingaraju"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "2004-0001",
+      "date": "2004-02-11",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "poa",
+      "type": "POA",
+      "doc_no": "2007-0002",
+      "date": "2007-11-08",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "agt"
+      ],
+      "page": "p003"
+    },
+    {
+      "id": "rev",
+      "type": "Revocation",
+      "doc_no": "2007-0003",
+      "date": "2007-12-27",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "agt"
+      ],
+      "revokes": "poa",
+      "page": "p004"
+    },
+    {
+      "id": "sale",
+      "type": "Sale",
+      "doc_no": "2008-0004",
+      "date": "2008-02-21",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "buy"
+      ],
+      "parcel": "p",
+      "under_poa": "poa",
+      "page": "p005"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

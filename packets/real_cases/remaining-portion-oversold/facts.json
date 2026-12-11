@@ -1,0 +1,156 @@
+{
+  "name": "Survey 90 (west half), Hosalli: the remaining portion was oversold (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b2",
+    "parcel": "p2",
+    "page": "p007"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-90.md",
+      "excerpt": "Survey No. 90, Hosalli measures 5,663 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-subdivision-plan-90-1.md",
+      "excerpt": "Survey No. 90/1, Hosalli measures 4,356 sq ft."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-subdivision-plan-90-2.md",
+      "excerpt": "Survey No. 90/2, Hosalli measures 2,831 sq ft."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-partition-deed-1930-0001.md",
+      "excerpt": "Muniswamy s/o Akkayya divides family land; Survey No. 90, Hosalli goes to Ramanna s/o Muniswamy."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-1941-0002.md",
+      "excerpt": "Ramanna s/o Muniswamy sells Survey No. 90/1, Hosalli to Chennappa s/o Hanumanthappa."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-deed-1952-0003.md",
+      "excerpt": "Ramanna s/o Muniswamy sells Survey No. 90/2, Hosalli to Sarojamma w/o Krishnamurthy."
+    },
+    {
+      "id": "p007",
+      "file": "pages/007-sale-offer-being-checked.md",
+      "excerpt": "Sarojamma w/o Krishnamurthy offers Survey No. 90/2, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "90",
+      "place": "Hosalli",
+      "area": 5663,
+      "parent": null,
+      "page": "p001"
+    },
+    {
+      "id": "p1",
+      "parcel_id": "90/1",
+      "place": "Hosalli",
+      "area": 4356,
+      "parent": "p",
+      "page": "p002"
+    },
+    {
+      "id": "p2",
+      "parcel_id": "90/2",
+      "place": "Hosalli",
+      "area": 2831,
+      "parent": "p",
+      "page": "p003"
+    }
+  ],
+  "parties": [
+    {
+      "id": "prev",
+      "name": "Muniswamy",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Akkayya"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Ramanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Muniswamy"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Chennappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumanthappa"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Sarojamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Krishnamurthy"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1930-0001",
+      "date": "1930-03-10",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "area": 5663,
+      "page": "p004"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "1941-0002",
+      "date": "1941-01-22",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p1",
+      "area": 4356,
+      "page": "p005"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "1952-0003",
+      "date": "1952-05-06",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p2",
+      "area": 2831,
+      "page": "p006"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

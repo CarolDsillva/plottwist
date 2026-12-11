@@ -134,14 +134,14 @@ class Case:
         self.facts["proposed_sale"] = {"seller": seller, "parcel": parcel, "page": page}
 
     # ---- output ------------------------------------------------------------------------
-    def write(self, out: Path) -> None:
+    def write(self, out: Path, banner: str = BANNER) -> None:
         if out.exists():
             shutil.rmtree(out)
         (out / "pages").mkdir(parents=True)
         (out / "facts.json").write_text(json.dumps(self.facts, indent=2, ensure_ascii=False) + "\n",
                                         encoding="utf-8")
         for file, title, lines in self.texts.values():
-            text = f"{BANNER}\n\n# {title}\n\n" + "\n\n".join(lines) + "\n"
+            text = f"{banner}\n\n# {title}\n\n" + "\n\n".join(lines) + "\n"
             (out / file).write_text(text, encoding="utf-8")
 
 

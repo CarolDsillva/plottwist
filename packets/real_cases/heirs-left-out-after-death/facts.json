@@ -1,0 +1,195 @@
+{
+  "name": "CTS 104, Hosalli: a son sold before his sisters signed (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "buy",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-104.md",
+      "excerpt": "Survey No. 104, Hosalli measures 3,586 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-sale-deed-1951-0001.md",
+      "excerpt": "Siddaiah s/o Bettaiah sells Survey No. 104, Hosalli to Kempaiah s/o Siddaiah."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-kempaiah.md",
+      "excerpt": "Kempaiah s/o Siddaiah died on 1966-04-09."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-heirs-of-kempaiah.md",
+      "excerpt": "The legal heirs of the late Kempaiah s/o Siddaiah are: Jayamma w/o Kempaiah, Mahadeva s/o Kempaiah, Rathna d/o Kempaiah, Shobha d/o Kempaiah, Vimala d/o Kempaiah, Parvathi d/o Kempaiah."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-1967-0002.md",
+      "excerpt": "Mahadeva s/o Kempaiah sells Survey No. 104, Hosalli to Narasimha s/o Govindaraju."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Narasimha s/o Govindaraju offers Survey No. 104, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "104",
+      "place": "Hosalli",
+      "area": 3586,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "own",
+      "name": "Kempaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Siddaiah"
+      }
+    },
+    {
+      "id": "prev",
+      "name": "Siddaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Bettaiah"
+      }
+    },
+    {
+      "id": "wid",
+      "name": "Jayamma",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "son",
+      "name": "Mahadeva",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "d1",
+      "name": "Rathna",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "d2",
+      "name": "Shobha",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "d3",
+      "name": "Vimala",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "d4",
+      "name": "Parvathi",
+      "clues": {
+        "relation": "d/o",
+        "relative": "Kempaiah"
+      }
+    },
+    {
+      "id": "buy",
+      "name": "Narasimha",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Govindaraju"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1951-0001",
+      "date": "1951-06-18",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "sale",
+      "type": "Sale",
+      "doc_no": "1967-0002",
+      "date": "1967-12-02",
+      "grantors": [
+        "son"
+      ],
+      "grantees": [
+        "buy"
+      ],
+      "parcel": "p",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "own",
+      "date": "1966-04-09",
+      "page": "p003"
+    }
+  ],
+  "heirs": [
+    {
+      "heir": "wid",
+      "of": "own",
+      "page": "p004"
+    },
+    {
+      "heir": "son",
+      "of": "own",
+      "page": "p004"
+    },
+    {
+      "heir": "d1",
+      "of": "own",
+      "page": "p004"
+    },
+    {
+      "heir": "d2",
+      "of": "own",
+      "page": "p004"
+    },
+    {
+      "heir": "d3",
+      "of": "own",
+      "page": "p004"
+    },
+    {
+      "heir": "d4",
+      "of": "own",
+      "page": "p004"
+    }
+  ]
+}

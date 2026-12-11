@@ -1,0 +1,127 @@
+{
+  "name": "Survey 77, Hosalli: the same plot sold twice in one year (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b2",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-77.md",
+      "excerpt": "Survey No. 77, Hosalli measures 4,356 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1988-0001.md",
+      "excerpt": "Doddanna s/o Bylappa divides family land; Survey No. 77, Hosalli goes to Nanjundappa s/o Doddanna."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-sale-deed-1999-0002.md",
+      "excerpt": "Nanjundappa s/o Doddanna sells Survey No. 77, Hosalli to Sumithra w/o Ravindra."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-deed-1999-0003.md",
+      "excerpt": "Nanjundappa s/o Doddanna sells Survey No. 77, Hosalli to Venkatesha s/o Muniyappa."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Venkatesha s/o Muniyappa offers Survey No. 77, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "77",
+      "place": "Hosalli",
+      "area": 4356,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "prev",
+      "name": "Doddanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Bylappa"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Nanjundappa",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Doddanna"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Sumithra",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Ravindra"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Venkatesha",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Muniyappa"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1988-0001",
+      "date": "1988-09-15",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "1999-0002",
+      "date": "1999-03-04",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "1999-0003",
+      "date": "1999-10-12",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

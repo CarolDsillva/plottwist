@@ -1,0 +1,112 @@
+{
+  "name": "Vacant lot 52, Cedar Bend County: deed signed by an owner already dead (based on a published case)",
+  "fictional": true,
+  "region": "us",
+  "proposed_sale": {
+    "seller": "forger",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-207-118-052.md",
+      "excerpt": "APN 207-118-052, Cedar Bend County measures 7,405 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-warranty-deed-1993-011208.md",
+      "excerpt": "Walter E. Brandt sells APN 207-118-052, Cedar Bend County to Dolores K. Fenwick."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-death-record-dolores-k-fenwick.md",
+      "excerpt": "Dolores K. Fenwick died on 2017-02-03."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-warranty-deed-2020-031577.md",
+      "excerpt": "Dolores K. Fenwick sells APN 207-118-052, Cedar Bend County to Cedar Bend Holdings Trust (fictional)."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Cedar Bend Holdings Trust (fictional) offers APN 207-118-052, Cedar Bend County for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "207-118-052",
+      "place": "Cedar Bend County",
+      "area": 7405,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "prev",
+      "name": "Walter E. Brandt",
+      "clues": {
+        "middle": "E"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Dolores K. Fenwick",
+      "clues": {
+        "middle": "K"
+      }
+    },
+    {
+      "id": "forger",
+      "name": "Cedar Bend Holdings Trust (fictional)"
+    },
+    {
+      "id": "buy",
+      "name": "Tomas R. Avila",
+      "clues": {
+        "middle": "R"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Sale",
+      "doc_no": "1993-011208",
+      "date": "1993-05-14",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "forged",
+      "type": "Sale",
+      "doc_no": "2020-031577",
+      "date": "2020-09-28",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "forger"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "own",
+      "date": "2017-02-03",
+      "page": "p003"
+    }
+  ],
+  "heirs": []
+}

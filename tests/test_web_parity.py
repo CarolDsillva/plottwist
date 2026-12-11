@@ -13,7 +13,9 @@ from plottwist.checks import RULES_DIR, check
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
-PACKETS = sorted(p.name for p in (ROOT / "packets").iterdir() if (p / "facts.json").exists())
+# every packet, including nested ones (packets/real_cases/<slug>, packets/holdout/<slug>)
+PACKETS = sorted(f.parent.relative_to(ROOT / "packets").as_posix()
+                 for f in (ROOT / "packets").glob("**/facts.json"))
 
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
 

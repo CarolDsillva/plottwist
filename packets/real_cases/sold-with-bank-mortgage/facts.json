@@ -1,0 +1,123 @@
+{
+  "name": "House 9, Survey 55, Hosalli: sold while the bank held the deed (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "buy",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-55-9.md",
+      "excerpt": "Survey No. 55/9, Hosalli measures 900 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-gift-deed-1997-0001.md",
+      "excerpt": "Kalavathi w/o Mallesh gives Survey No. 55/9, Hosalli to Ashok s/o Kalavathi as a gift."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-mortgage-2002-0002.md",
+      "excerpt": "Ashok s/o Kalavathi pledges Survey No. 55/9, Hosalli as security for a loan from Hosalli Urban Co-operative Bank (fictional)."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-deed-2003-0003.md",
+      "excerpt": "Ashok s/o Kalavathi sells Survey No. 55/9, Hosalli to Rekha w/o Sudhakar."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Rekha w/o Sudhakar offers Survey No. 55/9, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "55/9",
+      "place": "Hosalli",
+      "area": 900,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "prev",
+      "name": "Kalavathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Mallesh"
+      }
+    },
+    {
+      "id": "own",
+      "name": "Ashok",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Kalavathi"
+      }
+    },
+    {
+      "id": "bank",
+      "name": "Hosalli Urban Co-operative Bank (fictional)"
+    },
+    {
+      "id": "buy",
+      "name": "Rekha",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Sudhakar"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Gift",
+      "doc_no": "1997-0001",
+      "date": "1997-08-30",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "loan",
+      "type": "Lien",
+      "doc_no": "2002-0002",
+      "date": "2002-02-19",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "bank"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "sale",
+      "type": "Sale",
+      "doc_no": "2003-0003",
+      "date": "2003-04-16",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "buy"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}

@@ -1,0 +1,138 @@
+{
+  "name": "Survey 12, Hosalli: agent sold six years after the owner died (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "buy",
+    "parcel": "p",
+    "page": "p006"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-12.md",
+      "excerpt": "Survey No. 12, Hosalli measures 21,780 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-partition-deed-1981-0001.md",
+      "excerpt": "Chikkanna s/o Hanumaiah divides family land; Survey No. 12, Hosalli goes to Thimmaiah s/o Chikkanna."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-general-power-of-attorney-gpa-1996-0002.md",
+      "excerpt": "Thimmaiah s/o Chikkanna appoints Basavaraj s/o Thimmaiah to sign documents on their behalf."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-death-record-thimmaiah.md",
+      "excerpt": "Thimmaiah s/o Chikkanna died on 1996-10-14."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-deed-2002-0003.md",
+      "excerpt": "Thimmaiah s/o Chikkanna sells Survey No. 12, Hosalli to Leelavathi w/o Basavaraj."
+    },
+    {
+      "id": "p006",
+      "file": "pages/006-sale-offer-being-checked.md",
+      "excerpt": "Leelavathi w/o Basavaraj offers Survey No. 12, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "12",
+      "place": "Hosalli",
+      "area": 21780,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "own",
+      "name": "Thimmaiah",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Chikkanna"
+      }
+    },
+    {
+      "id": "agt",
+      "name": "Basavaraj",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Thimmaiah"
+      }
+    },
+    {
+      "id": "prev",
+      "name": "Chikkanna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Hanumaiah"
+      }
+    },
+    {
+      "id": "buy",
+      "name": "Leelavathi",
+      "clues": {
+        "relation": "w/o",
+        "relative": "Basavaraj"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Partition",
+      "doc_no": "1981-0001",
+      "date": "1981-04-02",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "poa",
+      "type": "POA",
+      "doc_no": "1996-0002",
+      "date": "1996-05-20",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "agt"
+      ],
+      "page": "p003"
+    },
+    {
+      "id": "sale",
+      "type": "Sale",
+      "doc_no": "2002-0003",
+      "date": "2002-06-03",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "buy"
+      ],
+      "parcel": "p",
+      "under_poa": "poa",
+      "page": "p005"
+    }
+  ],
+  "deaths": [
+    {
+      "party": "own",
+      "date": "1996-10-14",
+      "page": "p004"
+    }
+  ],
+  "heirs": []
+}

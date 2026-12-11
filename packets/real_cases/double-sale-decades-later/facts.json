@@ -1,0 +1,127 @@
+{
+  "name": "Survey 13/1, Hosalli: sold again 25 years later (based on a published case)",
+  "fictional": true,
+  "region": "in",
+  "proposed_sale": {
+    "seller": "b2",
+    "parcel": "p",
+    "page": "p005"
+  },
+  "pages": [
+    {
+      "id": "p001",
+      "file": "pages/001-parcel-record-13-1.md",
+      "excerpt": "Survey No. 13/1, Hosalli measures 79,500 sq ft."
+    },
+    {
+      "id": "p002",
+      "file": "pages/002-inheritance-mutation-1979-0001.md",
+      "excerpt": "Survey No. 13/1, Hosalli passes from the late Ramachandra s/o Krishnappa to Gopalakrishna s/o Ramachandra."
+    },
+    {
+      "id": "p003",
+      "file": "pages/003-sale-deed-1984-0002.md",
+      "excerpt": "Gopalakrishna s/o Ramachandra sells Survey No. 13/1, Hosalli to Harish s/o Shankarappa."
+    },
+    {
+      "id": "p004",
+      "file": "pages/004-sale-deed-2009-0003.md",
+      "excerpt": "Gopalakrishna s/o Ramachandra sells Survey No. 13/1, Hosalli to Dinesh s/o Ugrappa."
+    },
+    {
+      "id": "p005",
+      "file": "pages/005-sale-offer-being-checked.md",
+      "excerpt": "Dinesh s/o Ugrappa offers Survey No. 13/1, Hosalli for sale."
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p",
+      "parcel_id": "13/1",
+      "place": "Hosalli",
+      "area": 79500,
+      "parent": null,
+      "page": "p001"
+    }
+  ],
+  "parties": [
+    {
+      "id": "own",
+      "name": "Gopalakrishna",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ramachandra"
+      }
+    },
+    {
+      "id": "prev",
+      "name": "Ramachandra",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Krishnappa"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Harish",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Shankarappa"
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Dinesh",
+      "clues": {
+        "relation": "s/o",
+        "relative": "Ugrappa"
+      }
+    }
+  ],
+  "deeds": [
+    {
+      "id": "acq",
+      "type": "Inheritance",
+      "doc_no": "1979-0001",
+      "date": "1979-01-08",
+      "grantors": [
+        "prev"
+      ],
+      "grantees": [
+        "own"
+      ],
+      "parcel": "p",
+      "page": "p002"
+    },
+    {
+      "id": "s1",
+      "type": "Sale",
+      "doc_no": "1984-0002",
+      "date": "1984-11-28",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b1"
+      ],
+      "parcel": "p",
+      "page": "p003"
+    },
+    {
+      "id": "s2",
+      "type": "Sale",
+      "doc_no": "2009-0003",
+      "date": "2009-11-30",
+      "grantors": [
+        "own"
+      ],
+      "grantees": [
+        "b2"
+      ],
+      "parcel": "p",
+      "page": "p004"
+    }
+  ],
+  "deaths": [],
+  "heirs": []
+}
