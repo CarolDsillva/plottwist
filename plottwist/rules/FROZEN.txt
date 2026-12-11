@@ -1,0 +1,16 @@
+# Frozen checks. Written by scripts/freeze_rules.py; checked by tests/test_frozen_rules.py.
+# The hold-out cases (packets/holdout/) were written after this freeze.
+# Files hashed (sorted by path, line endings normalised):
+#   plottwist/checks.py
+#   plottwist/rules/R0_missing_dates.cypher
+#   plottwist/rules/R1_seller_never_owned.cypher
+#   plottwist/rules/R2_sold_twice.cypher
+#   plottwist/rules/R3_poa_after_death.cypher
+#   plottwist/rules/R4_oversold.cypher
+#   plottwist/rules/R5_unpaid_loan.cypher
+#   plottwist/rules/R6_possible_same_person.cypher
+#   plottwist/rules/R7_heir_not_signed.cypher
+#   plottwist/rules/R8_dead_owner_signed.cypher
+sha256: cf6d1b45587bc2694901a0aca8c8994b1744a3dfec0557f73be53888e86da761
+date: 2026-12-11
+rules_version: 1.0.0

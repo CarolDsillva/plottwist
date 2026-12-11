@@ -17,7 +17,7 @@ COVERAGE_QUERY = Path(__file__).parent / "queries" / "coverage.cypher"
 COVERAGE_LABEL = {"supplied": "Supplied", "partial": "Gaps", "not_supplied": "Not supplied",
                   "unverified": "Not verified", "not_needed": "Not needed"}
 COVERAGE_GAPS = ("partial", "not_supplied", "unverified")   # worth asking about; never a finding
-RULES_VERSION = "0.1.0"
+RULES_VERSION = "1.0.0"
 SEVERITY_ORDER = {"high": 0, "medium": 1, "cant_check": 2}
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "cant_check": "CAN'T CHECK"}
 
