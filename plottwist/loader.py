@@ -11,9 +11,15 @@ from .regions import pack, parcel_label
 from .schema import Packet
 
 
+def _number(text: str) -> int | float:
+    f = float(text)
+    return int(f) if f.is_integer() else f
+
+
 def read_packet(packet_dir: str | Path) -> Packet:
     path = Path(packet_dir) / "facts.json"
-    packet = Packet.model_validate(json.loads(path.read_text()))
+    # JSON has one number type: read 2.0 as 2, as the browser does, so "2 ha" prints the same in both.
+    packet = Packet.model_validate(json.loads(path.read_text(), parse_float=_number))
     problems = packet.check_references()
     if problems:
         raise ValueError("Packet has broken references:\n  " + "\n  ".join(problems))
